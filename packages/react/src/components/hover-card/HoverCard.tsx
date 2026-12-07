@@ -20,6 +20,7 @@ export interface HoverCardProps {
   side?: 'top' | 'right' | 'bottom' | 'left'
   align?: 'start' | 'center' | 'end'
   sideOffset?: number
+  collisionPadding?: number | Partial<Record<'top' | 'right' | 'bottom' | 'left', number>>
   openDelay?: number
   closeDelay?: number
   padded?: boolean
@@ -38,6 +39,7 @@ export function HoverCard({
   side = 'bottom',
   align = 'center',
   sideOffset = 8,
+  collisionPadding = 8,
   openDelay = 300,
   closeDelay = 150,
   padded = true,
@@ -86,6 +88,7 @@ export function HoverCard({
                 side={side}
                 align={align}
                 sideOffset={sideOffset}
+                collisionPadding={collisionPadding}
               >
                 <Card
                   ref={contentRef}

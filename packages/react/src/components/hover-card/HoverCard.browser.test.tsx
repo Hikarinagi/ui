@@ -97,4 +97,36 @@ describe('HoverCard', () => {
     open.value = false
     await vi.waitFor(() => expect(panel()).toBeNull())
   })
+
+  it('靠近视口边缘时与边缘保持 collisionPadding 的距离，默认 8px', async () => {
+    const content = '星见书音的资料，'.repeat(12)
+    async function measure(edge: 'left' | 'right', props: Partial<HoverCardProps> = {}) {
+      document.body.innerHTML = ''
+      const w = await mount(
+        <HoverCard openDelay={0} {...props} content={<p>{content}</p>}>
+          <a href="#" style={{ position: 'fixed', top: 120, [edge]: 0 }}>
+            @shion
+          </a>
+        </HoverCard>,
+      )
+      mounted.push(w)
+      const trigger = w.container.querySelector('a') as HTMLElement
+      await userEvent.hover(trigger)
+      await vi.waitFor(() => expect(panel()).toBeTruthy())
+      await Promise.all(
+        panel()!
+          .getAnimations()
+          .map(animation => animation.finished),
+      )
+      const rect = panel()!.getBoundingClientRect()
+      await userEvent.unhover(trigger)
+      await w.unmount()
+      mounted = mounted.filter(item => item !== w)
+      return edge === 'left' ? rect.left : window.innerWidth - rect.right
+    }
+    expect(await measure('left')).toBeGreaterThanOrEqual(7.5)
+    expect(await measure('right')).toBeGreaterThanOrEqual(7.5)
+    expect(await measure('left', { collisionPadding: 24 })).toBeGreaterThanOrEqual(23.5)
+    expect(await measure('left', { collisionPadding: { left: 0 } })).toBeLessThan(1)
+  })
 })

@@ -26,6 +26,8 @@ The hover card gives a link a preview: after the pointer rests on the trigger fo
 
 `side` sets the direction the card floats out on and `align` how it lines up with the trigger, as in [Popover](/components/popover); the default is right below.
 
+Near the viewport edge the card shifts or flips to stay `collisionPadding` pixels away from the edge, 8 by default. Pass an object such as `{ top: 64 }` to set each side separately.
+
 <Demo name="hover-card/placement" />
 
 ### Delays {#delay}
@@ -107,19 +109,20 @@ This example enables `hn-transition-base` when switching anchors while the card 
 
 ### Props {#props}
 
-| Prop                     | Type                                     | Default       | Description                                                          |
-| ------------------------ | ---------------------------------------- | ------------- | -------------------------------------------------------------------- |
-| `anchor`                 | `OverlayAnchor \| null`                  | —             | Positioning element or virtual anchor when the default slot is empty |
-| `updatePositionStrategy` | `'optimized' \| 'always'`                | `'optimized'` | Position update strategy                                             |
-| `side`                   | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'`    | Side the card floats out on                                          |
-| `align`                  | `'start' \| 'center' \| 'end'`           | `'center'`    | Alignment against the trigger                                        |
-| `sideOffset`             | `number`                                 | `8`           | Distance from the trigger in pixels                                  |
-| `openDelay`              | `number`                                 | `300`         | Rest time before opening, in milliseconds                            |
-| `closeDelay`             | `number`                                 | `150`         | Delay after leaving before closing, in ms                            |
-| `padded`                 | `boolean`                                | `true`        | Whether the card has padding                                         |
-| `open`                   | `boolean`                                | —             | Whether it is open, supports two-way binding                         |
-| `class`                  | `string`                                 | —             | Classes appended to the card                                         |
-| `positionerClass`        | `string`                                 | —             | Classes added to the outer positioning element                       |
+| Prop                     | Type                                                                        | Default       | Description                                                          |
+| ------------------------ | --------------------------------------------------------------------------- | ------------- | -------------------------------------------------------------------- |
+| `anchor`                 | `OverlayAnchor \| null`                                                     | —             | Positioning element or virtual anchor when the default slot is empty |
+| `updatePositionStrategy` | `'optimized' \| 'always'`                                                   | `'optimized'` | Position update strategy                                             |
+| `side`                   | `'top' \| 'right' \| 'bottom' \| 'left'`                                    | `'bottom'`    | Side the card floats out on                                          |
+| `align`                  | `'start' \| 'center' \| 'end'`                                              | `'center'`    | Alignment against the trigger                                        |
+| `sideOffset`             | `number`                                                                    | `8`           | Distance from the trigger in pixels                                  |
+| `collisionPadding`       | `number \| Partial<Record<'top' \| 'right' \| 'bottom' \| 'left', number>>` | `8`           | Minimum distance from the viewport edge in pixels                    |
+| `openDelay`              | `number`                                                                    | `300`         | Rest time before opening, in milliseconds                            |
+| `closeDelay`             | `number`                                                                    | `150`         | Delay after leaving before closing, in ms                            |
+| `padded`                 | `boolean`                                                                   | `true`        | Whether the card has padding                                         |
+| `open`                   | `boolean`                                                                   | —             | Whether it is open, supports two-way binding                         |
+| `class`                  | `string`                                                                    | —             | Classes appended to the card                                         |
+| `positionerClass`        | `string`                                                                    | —             | Classes added to the outer positioning element                       |
 
 ### Slots {#slots}
 
