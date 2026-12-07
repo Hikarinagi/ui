@@ -20,7 +20,10 @@ import {
 import { callPanelCallbacks } from '../../../../shared/src/primitives/splitter/callPanelCallbacks'
 import { fuzzyCompareNumbers } from '../../../../shared/src/primitives/splitter/compare'
 import { debounce } from '../../../../shared/src/primitives/splitter/debounce'
-import { getResizeHandleElement } from '../../../../shared/src/primitives/splitter/dom'
+import {
+  getPanelSpaceInPixels,
+  getResizeHandleElement,
+} from '../../../../shared/src/primitives/splitter/dom'
 import {
   getResizeEventCursorPosition,
   isKeyDown,
@@ -146,9 +149,8 @@ export const SplitterGroup = defineComponent({
     function getGroupSizeInPixels() {
       if (groupSizeInPixels.value != null) return groupSizeInPixels.value
       const element = panelGroupElementRef.value
-      if (element && element instanceof HTMLElement) {
-        const rect = element.getBoundingClientRect()
-        const size = direction.value === 'horizontal' ? rect.width : rect.height
+      if (element && element instanceof HTMLElement && element.isConnected) {
+        const size = getPanelSpaceInPixels(element, direction.value)
         if (!Number.isNaN(size)) {
           groupSizeInPixels.value = size
           return size
@@ -204,8 +206,9 @@ export const SplitterGroup = defineComponent({
       groupId,
       layout,
       panelGroupElement: panelGroupElementRef,
-      setLayout,
       getPanelDataWithPercentConstraints,
+      collapsePanel,
+      expandPanel,
     })
 
     watchEffect(onCleanup => {
@@ -216,7 +219,11 @@ export const SplitterGroup = defineComponent({
         const entry = entries[0]
         if (!entry) return
         const { height, width } = entry.contentRect
-        const nextSize = direction.value === 'horizontal' ? width : height
+        const nextSize = getPanelSpaceInPixels(
+          element as HTMLElement,
+          direction.value,
+          direction.value === 'horizontal' ? width : height,
+        )
         if (!Number.isNaN(nextSize)) groupSizeInPixels.value = nextSize
       })
       if (element instanceof HTMLElement) resizeObserver.observe(element)
@@ -247,6 +254,7 @@ export const SplitterGroup = defineComponent({
       const panelIndex = findPanelDataIndex(panelDataArray, panelData)
       return computePanelFlexBoxStyle({
         defaultSize,
+        sizeUnit: panelData.constraints.sizeUnit,
         dragState: dragState.value,
         layout: layout.value,
         panelData: panelDataArray,
@@ -374,16 +382,21 @@ export const SplitterGroup = defineComponent({
     }
 
     function resizePanel(panelData: PanelData, unsafePanelSize: number) {
-      const { layout: prevLayout, panelDataArray } = eagerValuesRef.value
-      const panelConstraintsArray = getPanelConstraintsInPercent()
-      if (!panelConstraintsArray) return
-      const panelIndex = findPanelDataIndex(panelDataArray, panelData)
       const panelUnit = panelData.constraints.sizeUnit ?? '%'
       let sizeInPercent = unsafePanelSize
       if (panelUnit === 'px') {
         const groupSize = getGroupSizeInPixels()
-        if (groupSize != null) sizeInPercent = (unsafePanelSize / groupSize) * 100
+        if (groupSize == null) return
+        sizeInPercent = (unsafePanelSize / groupSize) * 100
       }
+      resizePanelToPercent(panelData, sizeInPercent)
+    }
+
+    function resizePanelToPercent(panelData: PanelData, sizeInPercent: number) {
+      const { layout: prevLayout, panelDataArray } = eagerValuesRef.value
+      const panelConstraintsArray = getPanelConstraintsInPercent()
+      if (!panelConstraintsArray) return
+      const panelIndex = findPanelDataIndex(panelDataArray, panelData)
       const { panelSize, pivotIndices } = panelDataHelper(
         panelDataArray,
         panelData,
@@ -422,9 +435,9 @@ export const SplitterGroup = defineComponent({
       const nextMaxSize = nextConstraints?.maxSize ?? 100
       const nextMinSize = nextConstraints?.minSize ?? 0
       if (nextConstraints?.collapsible && isPanelCollapsed(panelData)) {
-        if (prevPanelSize !== nextCollapsedSize) resizePanel(panelData, nextCollapsedSize)
-      } else if (prevPanelSize! < nextMinSize) resizePanel(panelData, nextMinSize)
-      else if (prevPanelSize! > nextMaxSize) resizePanel(panelData, nextMaxSize)
+        if (prevPanelSize !== nextCollapsedSize) resizePanelToPercent(panelData, nextCollapsedSize)
+      } else if (prevPanelSize! < nextMinSize) resizePanelToPercent(panelData, nextMinSize)
+      else if (prevPanelSize! > nextMaxSize) resizePanelToPercent(panelData, nextMaxSize)
     }
 
     function startDragging(dragHandleId: string, event: ResizeEvent) {

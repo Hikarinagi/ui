@@ -22,7 +22,7 @@ The container needs a definite size. A horizontal splitter needs a height; a ver
 
 <Demo name="splitter/basic" />
 
-Pane sizes are always percentages between 0 and 100. Pixel values are not accepted.
+Pane sizes are percentages between 0 and 100 by default. Setting `sizeUnit` to `'px'` switches a pane to pixels.
 
 ## Examples {#examples}
 
@@ -34,7 +34,7 @@ Pane sizes are always percentages between 0 and 100. Pixel values are not accept
 
 ### Size constraints {#sizes}
 
-`defaultSize` is a pane's initial share; `minSize` and `maxSize` bound how far it can be dragged. All three are percentages. Panes without a `defaultSize` share the remaining space evenly.
+`defaultSize` is a pane's initial share; `minSize` and `maxSize` bound how far it can be dragged. All three use the pane's `sizeUnit`, percentages by default. Panes without a `defaultSize` share the remaining space evenly.
 
 Constraints keep a pane from being dragged to an unusable width — a contents pane too narrow to read the entries, for instance.
 
@@ -49,6 +49,14 @@ Within one group, either give every pane a `defaultSize` or give none of them on
 This is not the same as `minSize`: `minSize` is the floor during a drag, while `collapsible` snaps to the collapsed state once that floor is crossed.
 
 <Demo name="splitter/collapsible" />
+
+### Pixel sizes and control from code {#pixel}
+
+With `sizeUnit` set to `'px'`, `defaultSize`, `minSize`, `maxSize` and `collapsedSize` are pixels. The pane keeps its pixel width when the container resizes; panes in percentages share the rest.
+
+The pane ref exposes `collapse()`, `expand()`, `resize(size)`, `getSize()` and `isCollapsed()`. `resize` and `getSize` use the pane's own unit. `expand()` restores the size the pane had before it collapsed. `collapse`, `expand` and `resize` events fire for changes from dragging, the keyboard and code alike.
+
+<Demo name="splitter/pixel" />
 
 ### Nesting {#nested}
 
@@ -93,18 +101,34 @@ The divider carries an accessible name in the interface language. When a page ho
 
 ### SplitterPanel {#panel}
 
-| Prop            | Type      | Default | Description                                 |
-| --------------- | --------- | ------- | ------------------------------------------- |
-| `defaultSize`   | `number`  | —       | Initial share, as a percentage              |
-| `minSize`       | `number`  | —       | Lower bound while dragging, as a percentage |
-| `maxSize`       | `number`  | `100`   | Upper bound while dragging, as a percentage |
-| `collapsible`   | `boolean` | `false` | Whether it snaps shut past the lower bound  |
-| `collapsedSize` | `number`  | `0`     | Share when collapsed, as a percentage       |
-| `class`         | `string`  | —       | Classes appended to the root                |
+| Prop            | Type          | Default | Description                                |
+| --------------- | ------------- | ------- | ------------------------------------------ |
+| `defaultSize`   | `number`      | —       | Initial size, in `sizeUnit`                |
+| `minSize`       | `number`      | —       | Lower bound while dragging, in `sizeUnit`  |
+| `maxSize`       | `number`      | `100%`  | Upper bound while dragging, in `sizeUnit`  |
+| `collapsible`   | `boolean`     | `false` | Whether it snaps shut past the lower bound |
+| `collapsedSize` | `number`      | `0`     | Size when collapsed, in `sizeUnit`         |
+| `sizeUnit`      | `'%' \| 'px'` | `'%'`   | Unit of the four sizes above               |
+| `class`         | `string`      | —       | Classes appended to the root               |
 
 | Slot      | Description  |
 | --------- | ------------ |
 | `default` | Pane content |
+
+| Event      | Payload                                         | Description                      |
+| ---------- | ----------------------------------------------- | -------------------------------- |
+| `collapse` | —                                               | The pane collapsed               |
+| `expand`   | —                                               | The pane expanded from collapsed |
+| `resize`   | `(size: number, prevSize: number \| undefined)` | The size changed, in `sizeUnit`  |
+
+| Expose        | Type                       | Description                                      |
+| ------------- | -------------------------- | ------------------------------------------------ |
+| `element`     | `HTMLElement \| undefined` | Root element                                     |
+| `collapse`    | `() => void`               | Collapse to `collapsedSize`; needs `collapsible` |
+| `expand`      | `() => void`               | Restore the size from before collapsing          |
+| `resize`      | `(size: number) => void`   | Set the size, in `sizeUnit`, within the bounds   |
+| `getSize`     | `() => number`             | Current size, in `sizeUnit`                      |
+| `isCollapsed` | `() => boolean`            | Whether the pane is collapsed                    |
 
 ### SplitterHandle {#handle}
 
