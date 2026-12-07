@@ -123,3 +123,42 @@ describe('collapsible · 内容区不可滚动', () => {
     w.unmount()
   })
 })
+
+describe('collapsible · 静止时不裁切', () => {
+  it('只在开合动画期间裁切,展开后贴边的输入框聚焦环完整可见', async () => {
+    const open = ref(false)
+    const w = mount(
+      defineComponent({
+        setup: () => () =>
+          h('div', { style: 'width: 480px' }, [
+            h(
+              Collapsible,
+              { open: open.value, 'onUpdate:open': (v: boolean) => (open.value = v) },
+              () =>
+                h(CollapsibleContent, { 'data-content': '' }, () =>
+                  h('input', { 'data-field': '', class: 'hn-focus-ring block w-full' }),
+                ),
+            ),
+          ]),
+      }),
+      { attachTo: document.body },
+    )
+    mounted.push(w)
+    open.value = true
+    await nextTick()
+    const content = document.querySelector<HTMLElement>('[data-content]')!
+    await vi.waitFor(() => expect(content.getAnimations()).toHaveLength(1))
+    expect(getComputedStyle(content).overflow).toBe('clip')
+    await vi.waitFor(() => expect(content.getAnimations()).toHaveLength(0))
+    expect(getComputedStyle(content).overflow).toBe('visible')
+
+    const field = content.querySelector<HTMLElement>('[data-field]')!
+    field.focus()
+    expect(getComputedStyle(field).outlineStyle).toBe('solid')
+
+    open.value = false
+    await nextTick()
+    await vi.waitFor(() => expect(content.getAnimations()).toHaveLength(1))
+    expect(getComputedStyle(content).overflow).toBe('clip')
+  })
+})

@@ -63,6 +63,7 @@ The component forwards no appearance props: a disclosure toggle only has to expr
 ## Behaviour {#behavior}
 
 - The content's height animates as it opens and closes, both directions on the same step.
+- The content is clipped only while it animates. Once open, focus rings and shadows of its children extend past its edges.
 - While closed the content leaves the accessibility tree, so the keyboard never lands inside it.
 
 ## API {#api}

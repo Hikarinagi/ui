@@ -101,3 +101,42 @@ describe('collapsible · 内容区不可滚动', () => {
     expect(content.scrollTop).toBe(0)
   })
 })
+
+describe('collapsible · 静止时不裁切', () => {
+  it('只在开合动画期间裁切,展开后贴边的输入框聚焦环完整可见', async () => {
+    const open = signal(false)
+    function Harness() {
+      const value = open.use()
+      return (
+        <div style={{ width: '480px' }}>
+          <Collapsible open={value} onOpenChange={next => (open.value = next)}>
+            <CollapsibleContent data-content="">
+              <input data-field="" className="hn-focus-ring block w-full" />
+            </CollapsibleContent>
+          </Collapsible>
+        </div>
+      )
+    }
+    await mount(<Harness />)
+    open.value = true
+    await tick()
+    const content = await vi.waitFor(() => {
+      const element = document.querySelector<HTMLElement>('[data-content]')
+      expect(element).not.toBeNull()
+      return element!
+    })
+    await vi.waitFor(() => expect(content.getAnimations()).toHaveLength(1))
+    expect(getComputedStyle(content).overflow).toBe('clip')
+    await vi.waitFor(() => expect(content.getAnimations()).toHaveLength(0))
+    expect(getComputedStyle(content).overflow).toBe('visible')
+
+    const field = content.querySelector<HTMLElement>('[data-field]')!
+    field.focus()
+    expect(getComputedStyle(field).outlineStyle).toBe('solid')
+
+    open.value = false
+    await tick()
+    await vi.waitFor(() => expect(content.getAnimations()).toHaveLength(1))
+    expect(getComputedStyle(content).overflow).toBe('clip')
+  })
+})
