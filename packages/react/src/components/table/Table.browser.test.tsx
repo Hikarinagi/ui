@@ -8,6 +8,7 @@ import { TableRow } from './TableRow'
 import { TableHead } from './TableHead'
 import { TableCell } from './TableCell'
 import { Prose } from '../prose/Prose'
+import { Panel } from '../panel/Panel'
 import '../../../test/browser.css'
 
 let mounted: Array<{ unmount: () => void | Promise<void> }> = []
@@ -305,5 +306,56 @@ describe('table · 样式表族', () => {
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(
       document.documentElement.clientWidth + 1,
     )
+  })
+
+  it('无内边距的 Panel 里,首列与末列的内边距取面板内边距,与标题对齐', async () => {
+    const panel = await mount(
+      <Panel title="成员" padded={false}>
+        <Table variant="secondary" caption="对照">
+          <TableHeader>
+            <TableRow>
+              <TableHead>名称</TableHead>
+              <TableHead>角色</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell>甲</TableCell>
+              <TableCell>乙</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </Panel>,
+      attach(480),
+    )
+    const heading = panel.querySelector('h2')!
+    const cells = Array.from(panel.querySelectorAll<HTMLElement>('th, td'))
+    const { left, right } = panel.getBoundingClientRect()
+    const panelPadding = heading.getBoundingClientRect().left - left - 1
+    expect(panelPadding).toBeGreaterThan(12)
+    for (const cell of cells.filter((_, index) => index % 2 === 0)) {
+      expect(getComputedStyle(cell).paddingLeft).toBe(`${panelPadding}px`)
+      expect(cell.getBoundingClientRect().left).toBeCloseTo(left + 1, 0)
+    }
+    for (const cell of cells.filter((_, index) => index % 2 === 1)) {
+      expect(getComputedStyle(cell).paddingRight).toBe(`${panelPadding}px`)
+      expect(cell.getBoundingClientRect().right).toBeCloseTo(right - 1, 0)
+    }
+    const caption = panel.querySelector('caption')!
+    expect(caption.querySelector('span')!.getBoundingClientRect().left).toBeCloseTo(
+      left + 1 + panelPadding,
+      0,
+    )
+
+    const standalone = await mount(
+      <Table>
+        <TableBody>
+          <TableRow>
+            <TableCell>甲</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
+    )
+    expect(getComputedStyle(standalone.querySelector('td')!).paddingLeft).toBe('10.5px')
   })
 })

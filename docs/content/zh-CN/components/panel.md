@@ -44,6 +44,10 @@ import { Panel } from '@hina-ui/vue'
 
 <Demo name="panel/unpadded" />
 
+放在无内边距正文中的 `Table`，首列与末列的行内内边距取面板内边距，与标题对齐。此时使用 `secondary` 变体。
+
+<Demo name="panel/table" />
+
 ### 标题层级 {#level}
 
 `level` 决定标题渲染为 `h2`、`h3` 还是 `h4`，默认 `h2`；页面中只有一个 `h1`，面板的标题从二级开始，嵌套在另一个区块内时再降一级。

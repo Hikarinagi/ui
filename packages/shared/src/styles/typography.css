@@ -101,11 +101,19 @@
     padding: 0.5em 0.75em;
   }
 
+  & :where(tr > :first-child) {
+    padding-inline-start: var(--hn-table-edge, 0.75em);
+  }
+
+  & :where(tr > :last-child) {
+    padding-inline-end: var(--hn-table-edge, 0.75em);
+  }
+
   & caption {
     caption-side: top;
     color: var(--hn-fg-muted);
     text-align: start;
-    padding: 0.75em 0.75em 0.5em;
+    padding: 0.75em var(--hn-table-edge, 0.75em) 0.5em;
   }
 }
 

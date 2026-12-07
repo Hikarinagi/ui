@@ -76,6 +76,30 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 
 <Demo name="table/density" />
 
+### 首末列内边距 {#edge}
+
+首列与末列的行内内边距读取 `--hn-table-edge`，默认 `0.75em`。无内边距的 `Panel` 正文会把它设为面板内边距；在任意容器上设置它，可让表格与周围内容对齐。
+
+::: vue
+
+```vue
+<Card :padded="false" class="[--hn-table-edge:var(--hn-panel-p)]">
+  <Table variant="secondary">…</Table>
+</Card>
+```
+
+:::
+
+::: react
+
+```tsx
+<Card padded={false} className="[--hn-table-edge:var(--hn-panel-p)]">
+  <Table variant="secondary">…</Table>
+</Card>
+```
+
+:::
+
 ## 无障碍 {#a11y}
 
 - 结构使用原生表格元素，屏幕阅读器可按行列关系导航，并播报所在的行列位置。

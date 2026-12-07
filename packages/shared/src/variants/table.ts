@@ -4,7 +4,7 @@ export const tableWrapper = tv({
   base: [
     'max-w-full rounded-lg',
     '[&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h)',
-    '[&_caption>span]:sticky [&_caption>span]:start-[0.75em] [&_caption>span]:inline-block',
+    '[&_caption>span]:sticky [&_caption>span]:start-(--hn-table-edge,0.75em) [&_caption>span]:inline-block',
     '[&_tbody_tr:last-child_td]:border-b-0',
   ],
   variants: {
