@@ -16,7 +16,7 @@ export default function Demo() {
         </Text>
         <Inline justify="between" align="center">
           <Text size="sm" tone="faint">
-            Downloaded {downloads} times
+            Downloads: {downloads}
           </Text>
           <Button
             size="sm"

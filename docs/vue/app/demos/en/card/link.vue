@@ -13,7 +13,7 @@
       </Heading>
       <Text tone="muted" size="sm">Revenue, churn and support volume from July to September.</Text>
       <Inline justify="between" align="center">
-        <Text size="sm" tone="faint">Downloaded {{ downloads }} times</Text>
+        <Text size="sm" tone="faint">Downloads: {{ downloads }}</Text>
         <Button size="sm" variant="outline" tone="neutral" @click="downloads++">Download</Button>
       </Inline>
     </Stack>
