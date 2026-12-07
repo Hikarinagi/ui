@@ -14908,7 +14908,7 @@
     "  <!--[-->",
     "  <!--]-->",
     "  <div class=\"relative min-h-0\">",
-    "    <div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-w-full rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-(--hn-table-edge,0.75em) [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 [&_thead_th]:bg-inset [&_thead_th:first-child]:rounded-ss-md [&_thead_th:last-child]:rounded-se-md [--hn-table-bg:var(--hn-bg-canvas)] [--hn-table-head-bg:var(--hn-bg-inset)] border-dashed\">",
+    "    <div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-w-full rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-(--hn-table-edge,0.75em) [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 [&_thead_th]:bg-inset [&_thead_th:first-child]:rounded-ss-(--hn-table-head-radius,var(--radius-md)) [&_thead_th:last-child]:rounded-se-(--hn-table-head-radius,var(--radius-md)) [--hn-table-bg:var(--hn-bg-canvas)] [--hn-table-head-bg:var(--hn-bg-inset)] border-dashed\">",
     "      <div style=\"\" data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\">",
     "        <div data-overlayscrollbars-contents=\"\">",
     "          <!--[-->",

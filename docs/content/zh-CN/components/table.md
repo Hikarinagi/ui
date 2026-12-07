@@ -78,12 +78,12 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 
 ### 首末列内边距 {#edge}
 
-首列与末列的行内内边距读取 `--hn-table-edge`，默认 `0.75em`。无内边距的 `Panel` 正文会把它设为面板内边距；在任意容器上设置它，可让表格与周围内容对齐。
+首列与末列的行内内边距读取 `--hn-table-edge`，默认 `0.75em`；`secondary` 变体的表头圆角读取 `--hn-table-head-radius`。无内边距的 `Panel` 正文把内边距设为面板内边距、把圆角设为 `0px`；在任意容器上设置它们，可让表格与周围内容对齐。
 
 ::: vue
 
 ```vue
-<Card :padded="false" class="[--hn-table-edge:var(--hn-panel-p)]">
+<Card :padded="false" class="[--hn-table-edge:var(--hn-panel-p)] [--hn-table-head-radius:0px]">
   <Table variant="secondary">…</Table>
 </Card>
 ```
@@ -93,7 +93,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 ::: react
 
 ```tsx
-<Card padded={false} className="[--hn-table-edge:var(--hn-panel-p)]">
+<Card padded={false} className="[--hn-table-edge:var(--hn-panel-p)] [--hn-table-head-radius:0px]">
   <Table variant="secondary">…</Table>
 </Card>
 ```

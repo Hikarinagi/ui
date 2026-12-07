@@ -44,7 +44,7 @@ With `padded` set to `false` the body has no padding, so lists and tables that c
 
 <Demo name="panel/unpadded" />
 
-A `Table` placed in an unpadded body takes the panel padding as the inline padding of its first and last columns, lining them up with the title. Use the `secondary` variant there.
+A `Table` placed in an unpadded body takes the panel padding as the inline padding of its first and last columns, lining them up with the title, and its header corners become square. Use the `secondary` variant there.
 
 <Demo name="panel/table" />
 

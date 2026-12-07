@@ -12,7 +12,7 @@ export const tableWrapper = tv({
       primary:
         'bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)]',
       secondary:
-        '[&_thead_th]:bg-inset [&_thead_th:first-child]:rounded-ss-md [&_thead_th:last-child]:rounded-se-md [--hn-table-bg:var(--hn-bg-canvas)] [--hn-table-head-bg:var(--hn-bg-inset)]',
+        '[&_thead_th]:bg-inset [&_thead_th:first-child]:rounded-ss-(--hn-table-head-radius,var(--radius-md)) [&_thead_th:last-child]:rounded-se-(--hn-table-head-radius,var(--radius-md)) [--hn-table-bg:var(--hn-bg-canvas)] [--hn-table-head-bg:var(--hn-bg-inset)]',
     },
     hover: {
       true: '[&_tbody_tr]:hn-state-layer',

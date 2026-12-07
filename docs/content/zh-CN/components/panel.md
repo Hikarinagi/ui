@@ -44,7 +44,7 @@ import { Panel } from '@hina-ui/vue'
 
 <Demo name="panel/unpadded" />
 
-放在无内边距正文中的 `Table`，首列与末列的行内内边距取面板内边距，与标题对齐。此时使用 `secondary` 变体。
+放在无内边距正文中的 `Table`，首列与末列的行内内边距取面板内边距，与标题对齐，表头圆角变为直角。此时使用 `secondary` 变体。
 
 <Demo name="panel/table" />
 

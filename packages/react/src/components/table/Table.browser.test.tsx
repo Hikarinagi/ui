@@ -346,6 +346,8 @@ describe('table · 样式表族', () => {
       left + 1 + panelPadding,
       0,
     )
+    expect(getComputedStyle(cells[0]!).borderStartStartRadius).toBe('0px')
+    expect(getComputedStyle(cells[1]!).borderStartEndRadius).toBe('0px')
 
     const standalone = await mount(
       <Table>

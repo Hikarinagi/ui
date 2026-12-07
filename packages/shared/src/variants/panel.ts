@@ -26,7 +26,7 @@ export const panelBody = tv({
   variants: {
     padded: {
       true: 'px-(--hn-panel-p) pb-(--hn-panel-p)',
-      false: '[--hn-table-edge:var(--hn-panel-p)]',
+      false: '[--hn-table-edge:var(--hn-panel-p)] [--hn-table-head-radius:0px]',
     },
   },
   defaultVariants: { padded: true },
