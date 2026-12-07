@@ -226,6 +226,17 @@ export function Lightbox({
     motion.reset(rotation.rotationOf(live.current.items[index]))
   }, [index])
 
+  useEffect(() => {
+    const current = stageEl.current
+    if (!current || phase.current() !== 'open') return
+    const active = document.activeElement
+    const lost =
+      !active ||
+      active === document.body ||
+      (current.contains(active) && active.matches(':disabled'))
+    if (lost) current.focus({ preventScroll: true })
+  }, [index, zoom.zoomed, zoom.canZoomIn, zoom.atOriginal])
+
   const previousCount = useRef(count)
   useEffect(() => {
     if (previousCount.current === count) return

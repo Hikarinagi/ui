@@ -641,6 +641,45 @@ describe('lightbox · 分组与翻页', () => {
     expect(prev.disabled).toBe(true)
   })
 
+  it('点击翻到尽头、按钮随之禁用后焦点留在预览层,方向键继续翻页,Tab 不出层', async () => {
+    await openGroup(1)
+    const next = dialog()!.querySelector('[aria-label="下一页"]') as HTMLButtonElement
+    await userEvent.click(next)
+    await vi.waitFor(() => expect(title()).toBe('第三张'))
+    await vi.waitFor(() => expect(next.disabled).toBe(true))
+    await vi.waitFor(() => expect(dialog()!.contains(document.activeElement)).toBe(true))
+
+    await userEvent.keyboard('{ArrowLeft}')
+    await vi.waitFor(() => expect(title()).toBe('第二张'))
+    await userEvent.keyboard('{ArrowLeft}')
+    await vi.waitFor(() => expect(title()).toBe('第一张'))
+    await userEvent.keyboard('{ArrowRight}')
+    await vi.waitFor(() => expect(title()).toBe('第二张'))
+
+    const prev = dialog()!.querySelector('[aria-label="上一页"]') as HTMLButtonElement
+    await userEvent.click(prev)
+    await vi.waitFor(() => expect(title()).toBe('第一张'))
+    await vi.waitFor(() => expect(prev.disabled).toBe(true))
+    await vi.waitFor(() => expect(dialog()!.contains(document.activeElement)).toBe(true))
+    for (let index = 0; index < 12; index += 1) {
+      await userEvent.keyboard('{Tab}')
+      expect(dialog()!.contains(document.activeElement)).toBe(true)
+    }
+    await userEvent.keyboard('{Shift>}{Tab}{/Shift}')
+    expect(dialog()!.contains(document.activeElement)).toBe(true)
+  })
+
+  it('工具栏按钮点击后自身禁用时焦点留在预览层,方向键继续翻页', async () => {
+    await openGroup(1)
+    await userEvent.click(tool('放大')!)
+    await vi.waitFor(() => expect(tool('适应窗口')!.disabled).toBe(false))
+    await userEvent.click(tool('适应窗口')!)
+    await vi.waitFor(() => expect(tool('适应窗口')!.disabled).toBe(true), { timeout: 2000 })
+    await vi.waitFor(() => expect(dialog()!.contains(document.activeElement)).toBe(true))
+    await userEvent.keyboard('{ArrowRight}')
+    await vi.waitFor(() => expect(title()).toBe('第三张'))
+  })
+
   it('缩略图有悬停薄墨与按下波纹,墨在图片之上', async () => {
     await openGroup(0)
     const thumb = thumbButtons()[2]!
