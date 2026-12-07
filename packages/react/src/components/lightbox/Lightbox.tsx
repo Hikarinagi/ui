@@ -8,6 +8,7 @@ import {
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react'
+import { flushSync } from 'react-dom'
 import { motion as Motion, type MotionStyle } from 'motion/react'
 import { DialogContent, DialogPortal, DialogRoot, DialogTitle } from '../../primitives/dialog'
 import { useBodyScrollLock } from '../../primitives/body-scroll-lock'
@@ -164,7 +165,7 @@ export function Lightbox({
       rotation.clear()
       return frames.read(currentOf)
     },
-    layout: () => measure(true),
+    layout: () => flushSync(() => measure(true)),
   })
 
   const close = phase.close
