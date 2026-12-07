@@ -77,7 +77,8 @@ describe('icon button · 图标按钮惯例内置', () => {
       </IconButton>,
     )
     const btn = w.container.querySelector('button')!
-    expect(btn.hasAttribute('disabled')).toBe(true)
+    expect(btn.getAttribute('aria-disabled')).toBe('true')
+    expect(btn.hasAttribute('disabled')).toBe(false)
     expect(btn.querySelector('[role="status"]')).not.toBeNull()
   })
 })

@@ -278,7 +278,7 @@
     "  <!--]-->"
   ],
   "loading": [
-    "<button type=\"button\" disabled=\"\" aria-busy=\"true\" data-loading=\"\" class=\"hn-interactive isolate inline-flex shrink-0 items-center justify-center gap-[var(--hn-control-gap)] border border-transparent font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 hn-state-layer text-base bg-accent text-accent-on hn-float-button z-20 max-w-full shadow-md [&>span]:min-w-0 relative rounded-full h-12 [&_svg]:size-5 aspect-square px-0\" data-hn-float-button=\"\" aria-label=\"新建项目\" data-position=\"static\" data-placement=\"bottom-end\" style=\"--hn-float-offset:12px;\">",
+    "<button type=\"button\" data-disabled=\"\" aria-disabled=\"true\" aria-busy=\"true\" data-loading=\"\" class=\"hn-interactive isolate inline-flex shrink-0 items-center justify-center gap-[var(--hn-control-gap)] border border-transparent font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 hn-state-layer text-base bg-accent text-accent-on hn-float-button z-20 max-w-full shadow-md [&>span]:min-w-0 relative rounded-full h-12 [&_svg]:size-5 aspect-square px-0\" data-hn-float-button=\"\" aria-label=\"新建项目\" data-position=\"static\" data-placement=\"bottom-end\" style=\"--hn-float-offset:12px;\">",
     "  <!--[-->",
     "  <div aria-hidden=\"true\" class=\"hn-ripple\">",
     "    <div class=\"hn-ripple-surface\">",
@@ -297,7 +297,7 @@
     "  <!--]-->"
   ],
   "extended loading": [
-    "<button type=\"button\" disabled=\"\" aria-busy=\"true\" data-loading=\"\" class=\"hn-interactive isolate inline-flex shrink-0 items-center justify-center gap-[var(--hn-control-gap)] border border-transparent font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 hn-state-layer text-base bg-accent text-accent-on hn-float-button z-20 max-w-full shadow-md [&>span]:min-w-0 relative rounded-full h-12 [&_svg]:size-5 px-5\" data-hn-float-button=\"\" aria-label=\"新建项目\" data-position=\"static\" data-placement=\"bottom-end\" style=\"--hn-float-offset:12px;\">",
+    "<button type=\"button\" data-disabled=\"\" aria-disabled=\"true\" aria-busy=\"true\" data-loading=\"\" class=\"hn-interactive isolate inline-flex shrink-0 items-center justify-center gap-[var(--hn-control-gap)] border border-transparent font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 hn-state-layer text-base bg-accent text-accent-on hn-float-button z-20 max-w-full shadow-md [&>span]:min-w-0 relative rounded-full h-12 [&_svg]:size-5 px-5\" data-hn-float-button=\"\" aria-label=\"新建项目\" data-position=\"static\" data-placement=\"bottom-end\" style=\"--hn-float-offset:12px;\">",
     "  <!--[-->",
     "  <div aria-hidden=\"true\" class=\"hn-ripple\">",
     "    <div class=\"hn-ripple-surface\">",

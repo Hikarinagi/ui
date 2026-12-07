@@ -83,11 +83,11 @@ describe('useFormHandle', () => {
     await userEvent.click(button('save'))
     await vi.waitFor(() => expect(state().submitting).toBe(true))
     expect(state()).toMatchObject({ invalid: false, errors: {} })
-    expect(button('save').disabled).toBe(true)
+    expect(button('save').getAttribute('aria-disabled')).toBe('true')
 
     gate.resolve()
     await vi.waitFor(() => expect(state().submitting).toBe(false))
-    expect(button('save').disabled).toBe(false)
+    expect(button('save').hasAttribute('aria-disabled')).toBe(false)
   })
 
   it('ref 句柄上可以读到调用时刻的状态', async () => {
@@ -184,7 +184,7 @@ describe.each(overlays)('%s 跟随内部 Form 的提交状态', (_, Overlay) => 
 
     await userEvent.click(button('save'))
     await vi.waitFor(() => expect(button('cancel').disabled).toBe(true))
-    expect(button('save').disabled).toBe(true)
+    expect(button('save').getAttribute('aria-disabled')).toBe('true')
     expect(userLocked()).toBe(true)
     await userEvent.keyboard('{Escape}')
     await pause()

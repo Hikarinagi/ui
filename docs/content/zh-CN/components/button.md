@@ -85,7 +85,7 @@ accent 用于主操作，neutral 用于次要操作与取消，danger 用于不�
 
 ### 状态 {#states}
 
-设置 `loading` 显示加载指示器并阻止点击，设置 `disabled` 禁用按钮。
+设置 `loading` 显示加载指示器，并拦截点击、键盘激活与表单提交，按钮保留焦点并留在 Tab 序列中；设置 `disabled` 禁用按钮。
 
 <Playground
   name="Button"
@@ -236,17 +236,17 @@ export function GetStarted() {
 
 ### 状态属性 {#state-attrs}
 
-渲染为原生 `button` 时直接使用原生的 `disabled`。渲染为其他元素时不具备原生的禁用语义，改由以下属性表示状态。
+原生 `button` 设置 `disabled` 时使用原生的 `disabled`。加载中的按钮以及其他元素由以下属性表示状态。
 
-| 属性            | 含义                         |
-| --------------- | ---------------------------- |
-| `data-loading`  | 加载中                       |
-| `aria-busy`     | 加载中，供屏幕阅读器播报     |
-| `data-disabled` | 不可用                       |
-| `aria-disabled` | 不可用，供屏幕阅读器播报     |
-| `tabindex="-1"` | 不可用，键盘不会聚焦到该按钮 |
+| 属性            | 含义                                   |
+| --------------- | -------------------------------------- |
+| `data-loading`  | 加载中                                 |
+| `aria-busy`     | 加载中，供屏幕阅读器播报               |
+| `data-disabled` | 加载中或不可用                         |
+| `aria-disabled` | 加载中或不可用，供屏幕阅读器播报       |
+| `tabindex="-1"` | 不可用的非 `button` 元素，键盘不会聚焦 |
 
-加载中的按钮同样视为不可用。
+加载中的按钮不使用原生禁用：它保留焦点并留在 Tab 序列中。
 
 ### 悬停与按下 {#interaction}
 
@@ -257,7 +257,7 @@ export function GetStarted() {
 ## 无障碍 {#a11y}
 
 - 仅包含图标的按钮必须提供无障碍名称，未提供时开发环境将输出告警。建议直接使用 `IconButton`。
-- 加载中的按钮带有 `aria-busy`，屏幕阅读器会播报忙碌状态。
+- 加载中的按钮带有 `aria-busy` 与 `aria-disabled`，屏幕阅读器会播报忙碌与不可用状态。加载期间焦点保留在按钮上。
 
 ## API {#api}
 

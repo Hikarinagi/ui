@@ -44,12 +44,14 @@
   const withRipple = computed(() => props.ripple && props.variant !== 'link')
 
   const nativeAttrs = computed(() => {
+    const busy = props.loading && !props.disabled
     if (isNativeButton.value) {
-      return { type: props.type, disabled: isDisabled.value }
+      return busy
+        ? { type: props.type, 'data-disabled': '', 'aria-disabled': 'true' }
+        : { type: props.type, disabled: props.disabled }
     }
-    return isDisabled.value
-      ? { 'data-disabled': '', 'aria-disabled': 'true', tabindex: -1 }
-      : undefined
+    if (props.disabled) return { 'data-disabled': '', 'aria-disabled': 'true', tabindex: -1 }
+    return busy ? { 'data-disabled': '', 'aria-disabled': 'true' } : undefined
   })
 
   const spinnerSize = computed<'sm' | 'md'>(() => (props.size === 'lg' ? 'md' : 'sm'))

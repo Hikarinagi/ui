@@ -199,7 +199,8 @@ it('fixes to the viewport and allows placement changes', async () => {
 it.each(['disabled', 'loading'] as const)('blocks activation while %s', async state => {
   const s = await setup({ position: 'static', [state]: true } as Options)
   s.button().click()
-  expect(s.button().disabled).toBe(true)
+  expect(s.button().disabled).toBe(state === 'disabled')
+  expect(s.button().getAttribute('aria-disabled')).toBe(state === 'loading' ? 'true' : null)
   expect(s.click).not.toHaveBeenCalled()
 })
 

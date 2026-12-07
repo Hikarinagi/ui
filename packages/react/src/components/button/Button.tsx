@@ -61,11 +61,14 @@ export function Button({
   const spinnerSize = size === 'lg' ? 'md' : 'sm'
   const iconBox = buttonIconBox({ size })
 
-  const nativeAttrs = isNativeButton
-    ? { type, disabled: isDisabled }
-    : isDisabled
-      ? { 'data-disabled': '', 'aria-disabled': true, tabIndex: -1 }
-      : undefined
+  const busy = !!loading && !disabled
+  const nativeAttrs = busy
+    ? { ...(isNativeButton ? { type } : null), 'data-disabled': '', 'aria-disabled': true }
+    : isNativeButton
+      ? { type, disabled }
+      : disabled
+        ? { 'data-disabled': '', 'aria-disabled': true, tabIndex: -1 }
+        : undefined
 
   function guard(event: MouseEvent<HTMLElement>) {
     if (isDisabled) {

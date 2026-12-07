@@ -140,7 +140,8 @@ it.each(['disabled', 'loading'] as const)(
       ...(state === 'disabled' ? { disabled: true } : { loading: true }),
     })
     await scroll(s, 300)
-    expect(s.button()!.disabled).toBe(true)
+    expect(s.button()!.disabled).toBe(state === 'disabled')
+    expect(s.button()!.getAttribute('aria-disabled')).toBe(state === 'loading' ? 'true' : null)
     s.button()!.click()
     s.component.current!.scrollToTop()
     expect(s.scroller.scrollTop).toBe(300)

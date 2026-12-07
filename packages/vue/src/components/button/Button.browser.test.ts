@@ -75,6 +75,45 @@ describe('键盘可达性', () => {
     await userEvent.keyboard('{Enter}')
     expect(onClick).not.toHaveBeenCalled()
   })
+
+  it('进入 loading 时保留焦点,点击、Enter、Space 与表单提交都被拦下', async () => {
+    const onClick = vi.fn()
+    const onSubmit = vi.fn((event: Event) => event.preventDefault())
+    const form = document.createElement('form')
+    form.addEventListener('submit', onSubmit)
+    const input = document.createElement('input')
+    form.appendChild(input)
+    document.body.appendChild(form)
+    const w = mount(Button, {
+      props: { type: 'submit', onClick },
+      slots: { default: () => '保存' },
+      attachTo: form,
+    })
+    const button = w.element as HTMLButtonElement
+    button.focus()
+    await w.setProps({ loading: true })
+    expect(document.activeElement).toBe(button)
+    expect(button.disabled).toBe(false)
+    expect(button.getAttribute('aria-disabled')).toBe('true')
+    await vi.waitFor(() => expect(getComputedStyle(button).opacity).toBe('0.5'))
+
+    await userEvent.keyboard('{Enter}')
+    await userEvent.keyboard(' ')
+    button.click()
+    input.focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onClick).not.toHaveBeenCalled()
+    expect(onSubmit).not.toHaveBeenCalled()
+
+    await userEvent.tab()
+    expect(document.activeElement).toBe(button)
+
+    await w.setProps({ loading: false })
+    expect(document.activeElement).toBe(button)
+    await userEvent.keyboard('{Enter}')
+    expect(onClick).toHaveBeenCalledOnce()
+    expect(onSubmit).toHaveBeenCalledOnce()
+  })
 })
 
 describe('尺寸', () => {
