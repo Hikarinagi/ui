@@ -67,6 +67,18 @@
   const selected = computed(() =>
     flattenOptions(props.options).find(option => option.value === model.value),
   )
+  const nativeOptions = computed(() =>
+    (props.virtualize
+      ? selected.value
+        ? [selected.value]
+        : []
+      : flattenOptions(props.options)
+    ).map(option => ({
+      value: option.value,
+      disabled: option.disabled,
+      textContent: option.label,
+    })),
+  )
   const clearing = computed(
     () => !!props.clearable && model.value != null && model.value !== '' && !disabled.value,
   )
@@ -89,6 +101,7 @@
     :name="props.name"
     :required="props.required"
     :autocomplete="props.autocomplete"
+    :native-options="nativeOptions"
   >
     <div
       ref="host"

@@ -500,3 +500,134 @@ describe('select · 清除', () => {
     expect(listbox()).toBeNull()
   })
 })
+
+describe('select · 关闭时不渲染选项', () => {
+  it.each([false, true])(
+    '关闭时不渲染任何选项，打开才渲染，关闭后卸载（virtualize=%s）',
+    async virtualize => {
+      let renders = 0
+      const { trigger, w } = await mountSelect({
+        value: 'cd',
+        virtualize,
+        renderOption: ({ option }) => {
+          renders++
+          return option.label
+        },
+      })
+      await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 50)))
+      expect(renders).toBe(0)
+      expect(document.querySelectorAll('[role="option"]')).toHaveLength(0)
+      expect(trigger.textContent?.trim()).toBe('音乐 CD')
+
+      await userEvent.click(trigger)
+      await vi.waitFor(() => expect(optionsOf().length).toBeGreaterThan(0))
+      expect(renders).toBeGreaterThan(0)
+      await vi.waitFor(() => expect(document.activeElement?.textContent?.trim()).toBe('音乐 CD'))
+
+      await userEvent.keyboard('{Escape}')
+      await vi.waitFor(() => expect(listbox()).toBeNull())
+      await new Promise(resolve => setTimeout(resolve, 50))
+      const after = renders
+      await w.setProps({ value: 'gal' })
+      expect(renders).toBe(after)
+      expect(document.querySelectorAll('[role="option"]')).toHaveLength(0)
+    },
+  )
+
+  it('原生 select 在关闭时就带全部选项：提交、自动填充与 required 都可用', async () => {
+    const form = document.createElement('form')
+    document.body.appendChild(form)
+    const value = signal<SelectValue>(null)
+    function Harness() {
+      const current = value.use()
+      return (
+        <Select
+          options={options}
+          name="kind"
+          required
+          value={current}
+          onValueChange={next => (value.value = next)}
+          aria-label="类型"
+        />
+      )
+    }
+    const screen = await render(<Harness />, { container: form })
+    mounted.push(screen)
+    const native = form.querySelector('select') as HTMLSelectElement
+    await vi.waitFor(() => expect(native.options.length).toBe(6))
+    expect(Array.from(native.options, option => option.value)).toEqual([
+      '',
+      'gal',
+      'ln',
+      'manga',
+      'cd',
+      'book',
+    ])
+    expect(Array.from(native.options, option => option.textContent)).toEqual([
+      '',
+      'Galgame',
+      '轻小说',
+      '漫画',
+      '音乐 CD',
+      '设定集',
+    ])
+    expect(native.options[3]!.disabled).toBe(true)
+    expect(form.checkValidity()).toBe(false)
+
+    native.value = 'book'
+    native.dispatchEvent(new Event('input', { bubbles: true }))
+    await vi.waitFor(() => expect(value.value).toBe('book'))
+    const trigger = form.querySelector('[data-hn-select-trigger]') as HTMLElement
+    await vi.waitFor(() => expect(trigger.textContent?.trim()).toBe('设定集'))
+    expect(new FormData(form).get('kind')).toBe('book')
+    expect(form.checkValidity()).toBe(true)
+
+    await userEvent.click(trigger)
+    await vi.waitFor(() => expect(optionsOf().length).toBeGreaterThan(0))
+    await userEvent.click(optionsOf().find(option => option.textContent?.trim() === '轻小说')!)
+    await vi.waitFor(() => expect(listbox()).toBeNull())
+    expect(value.value).toBe('ln')
+    await vi.waitFor(() => expect(new FormData(form).get('kind')).toBe('ln'))
+    expect(native.options).toHaveLength(5)
+  })
+
+  it('键盘移动高亮后关闭，退场期间高亮墨不消失', async () => {
+    const { trigger } = await mountSelect({ value: 'ln' })
+    await userEvent.click(trigger)
+    await vi.waitFor(() => expect(optionsOf().length).toBeGreaterThan(0))
+    await userEvent.keyboard('{ArrowDown}')
+    const content = () => document.querySelector('[data-hn-select-content]')
+    await vi.waitFor(() => expect(content()?.hasAttribute('data-hn-fresh')).toBe(false))
+    await userEvent.keyboard('{Escape}')
+    const seen: boolean[] = []
+    while (content()) {
+      seen.push(content()!.hasAttribute('data-hn-fresh'))
+      await new Promise(resolve => requestAnimationFrame(resolve))
+    }
+    expect(seen.length).toBeGreaterThan(1)
+    expect(seen.every(fresh => !fresh)).toBe(true)
+  })
+
+  it('打开后按字符预选：高亮跳到匹配项，Enter 选中', async () => {
+    const fruits = [
+      { value: 'apple', label: 'Apple' },
+      { value: 'banana', label: 'Banana' },
+      { value: 'cherry', label: 'Cherry' },
+    ]
+    const { trigger, value } = await mountSelect({ options: fruits })
+    await userEvent.tab()
+    expect(document.activeElement).toBe(trigger)
+    await userEvent.keyboard('{Enter}')
+    await vi.waitFor(() => expect(optionsOf().length).toBeGreaterThan(0))
+    await userEvent.keyboard('c')
+    await vi.waitFor(() =>
+      expect(
+        optionsOf()
+          .find(option => option.hasAttribute('data-highlighted'))
+          ?.textContent?.trim(),
+      ).toBe('Cherry'),
+    )
+    await userEvent.keyboard('{Enter}')
+    await vi.waitFor(() => expect(value.value).toBe('cherry'))
+  })
+})
