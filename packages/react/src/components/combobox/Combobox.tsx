@@ -63,6 +63,7 @@ export interface ComboboxProps<T extends SelectOption = SelectOption> extends Om
   onOpenChange?: (open: boolean) => void
   onClear?: () => void
   renderOption?: (props: { option: T }) => ReactNode
+  empty?: ReactNode
   ref?: Ref<HTMLInputElement>
   [attribute: `data-${string}`]: string | undefined
 }
@@ -90,6 +91,7 @@ export function Combobox<T extends SelectOption = SelectOption>({
   onOpenChange,
   onClear,
   renderOption,
+  empty,
   className,
   onInput,
   ref,
@@ -228,6 +230,7 @@ export function Combobox<T extends SelectOption = SelectOption>({
         keyboard={keyboard}
         virtualize={virtualize}
         renderOption={renderOption}
+        empty={empty}
       />
     </ComboboxRoot>
   )

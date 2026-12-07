@@ -135,9 +135,10 @@ Inside a [FormField](/components/form-field) the label points at the input, and 
 
 ### Slots {#slots}
 
-| Slot     | Payload         | Description                     |
-| -------- | --------------- | ------------------------------- |
-| `option` | `{ option: T }` | Content of each row in the list |
+| Slot     | Payload         | Description                        |
+| -------- | --------------- | ---------------------------------- |
+| `option` | `{ option: T }` | Content of each row in the list    |
+| `empty`  | —               | Message shown when nothing matches |
 
 ### Events {#events}
 

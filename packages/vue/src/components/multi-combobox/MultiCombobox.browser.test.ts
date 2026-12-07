@@ -273,4 +273,25 @@ describe('multi-combobox · 独立选中项资料', () => {
     await vi.waitFor(() => expect(chips()[0]!.textContent?.trim()).toBe('Updated name'))
     expect(optionsOf()[0]!.textContent?.trim()).toBe('Candidate')
   })
+
+  it('empty 插槽替换无匹配时的空态文字', async () => {
+    const w = mount(MultiCombobox, {
+      props: { options, modelValue: [] },
+      slots: { empty: () => h('span', { 'data-custom-empty': '' }, '没有这家公司') },
+      attrs: { 'aria-label': '制作公司' },
+      attachTo: attach(),
+      global: { stubs: { transition: false } },
+    })
+    mounted.push(w)
+    const input = w.find('input[role="combobox"]').element as HTMLInputElement
+    await userEvent.click(input)
+    await vi.waitFor(() => expect(listbox()).toBeTruthy())
+    await userEvent.keyboard('zz')
+    await vi.waitFor(() => expect(document.querySelectorAll('[role="option"]')).toHaveLength(0))
+    const content = document.querySelector('[data-hn-combobox-content]') as HTMLElement
+    await vi.waitFor(() =>
+      expect(content.querySelector('[data-custom-empty]')?.textContent).toBe('没有这家公司'),
+    )
+    expect(content.textContent).not.toContain('无匹配项')
+  })
 })

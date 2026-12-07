@@ -374,4 +374,26 @@ describe('combobox · 独立选中项资料', () => {
     await userEvent.keyboard('{Escape}')
     expect(value.value).toBeNull()
   })
+
+  it.each([false, true])('empty 替换无匹配时的空态文字（virtualize=%s）', async virtualize => {
+    const { input } = await mountBox({
+      virtualize,
+      empty: <span data-custom-empty="">没有找到，换个词试试</span>,
+    })
+    await userEvent.click(input)
+    await vi.waitFor(() => expect(labels()).toContain('Galgame'))
+    expect(document.querySelector('[data-custom-empty]')).toBeNull()
+    await userEvent.keyboard('zz')
+    await vi.waitFor(() => expect(labels()).toEqual([]))
+    const content = document.querySelector('[data-hn-combobox-content]') as HTMLElement
+    await vi.waitFor(() =>
+      expect(content.querySelector('[data-custom-empty]')?.textContent).toBe(
+        '没有找到，换个词试试',
+      ),
+    )
+    expect(content.textContent).not.toContain('无匹配项')
+    await userEvent.keyboard('{Backspace}{Backspace}')
+    await vi.waitFor(() => expect(labels()).toContain('Galgame'))
+    expect(document.querySelector('[data-custom-empty]')).toBeNull()
+  })
 })
