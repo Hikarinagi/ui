@@ -192,7 +192,6 @@
   "rtl popover aligned start mirrors the transform-origin": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <button type=\"button\" class=\"hn-interactive relative isolate inline-flex shrink-0 items-center justify-center gap-[var(--hn-control-gap)] rounded-md border border-transparent font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 hn-state-layer h-[var(--hn-control-h-md)] px-[var(--hn-control-px-md)] text-base [&_svg]:size-4 bg-accent text-accent-on\" id=\"reka-popover-trigger-v-1\" aria-haspopup=\"dialog\" aria-expanded=\"true\" data-state=\"open\" style=\"transform-origin: left center; position: fixed; left: #px; top: #px;\" aria-controls=\"reka-popover-content-v-2\">",
     "    <div aria-hidden=\"true\" class=\"hn-ripple\">",
@@ -209,13 +208,11 @@
     "    <p>",
     "      \"Panel\"",
     "    <button type=\"button\">",
-    "      \"Action\"",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      \"Action\""
   ],
   "rtl popover aligned end mirrors the transform-origin": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <button type=\"button\" class=\"hn-interactive relative isolate inline-flex shrink-0 items-center justify-center gap-[var(--hn-control-gap)] rounded-md border border-transparent font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 hn-state-layer h-[var(--hn-control-h-md)] px-[var(--hn-control-px-md)] text-base [&_svg]:size-4 bg-accent text-accent-on\" id=\"reka-popover-trigger-v-1\" aria-haspopup=\"dialog\" aria-expanded=\"true\" data-state=\"open\" style=\"transform-origin: right center; position: fixed; left: #px; top: #px;\" aria-controls=\"reka-popover-content-v-2\">",
     "    <div aria-hidden=\"true\" class=\"hn-ripple\">",
@@ -232,8 +229,7 @@
     "    <p>",
     "      \"Panel\"",
     "    <button type=\"button\">",
-    "      \"Action\"",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      \"Action\""
   ],
   "rtl dropdown menu from the config provider aligned start": [
     "<html-root style=\"\">",
@@ -304,7 +300,6 @@
   "popover at the block end edge flips to the top": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <button type=\"button\" class=\"hn-interactive relative isolate inline-flex shrink-0 items-center justify-center gap-[var(--hn-control-gap)] rounded-md border border-transparent font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 hn-state-layer h-[var(--hn-control-h-md)] px-[var(--hn-control-px-md)] text-base [&_svg]:size-4 bg-accent text-accent-on\" id=\"reka-popover-trigger-v-1\" aria-haspopup=\"dialog\" aria-expanded=\"true\" data-state=\"open\" style=\"transform-origin: center center; position: fixed; left: #px; top: #px;\" aria-controls=\"reka-popover-content-v-2\">",
     "    <div aria-hidden=\"true\" class=\"hn-ripple\">",
@@ -321,13 +316,11 @@
     "    <p>",
     "      \"Panel\"",
     "    <button type=\"button\">",
-    "      \"Action\"",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      \"Action\""
   ],
   "popover at the block start edge flips to the bottom": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <button type=\"button\" class=\"hn-interactive relative isolate inline-flex shrink-0 items-center justify-center gap-[var(--hn-control-gap)] rounded-md border border-transparent font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 hn-state-layer h-[var(--hn-control-h-md)] px-[var(--hn-control-px-md)] text-base [&_svg]:size-4 bg-accent text-accent-on\" id=\"reka-popover-trigger-v-1\" aria-haspopup=\"dialog\" aria-expanded=\"true\" data-state=\"open\" style=\"transform-origin: center center; position: fixed; left: #px; top: #px;\" aria-controls=\"reka-popover-content-v-2\">",
     "    <div aria-hidden=\"true\" class=\"hn-ripple\">",
@@ -344,13 +337,11 @@
     "    <p>",
     "      \"Panel\"",
     "    <button type=\"button\">",
-    "      \"Action\"",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      \"Action\""
   ],
   "sideFlip false keeps the requested side at the edge": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <button type=\"button\" class=\"hn-interactive relative isolate inline-flex shrink-0 items-center justify-center gap-[var(--hn-control-gap)] rounded-md border border-transparent font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 hn-state-layer h-[var(--hn-control-h-md)] px-[var(--hn-control-px-md)] text-base [&_svg]:size-4 bg-accent text-accent-on\" id=\"reka-popover-trigger-v-1\" aria-haspopup=\"dialog\" aria-expanded=\"true\" data-state=\"open\" style=\"transform-origin: center center; position: fixed; left: #px; top: #px;\" aria-controls=\"reka-popover-content-v-2\">",
     "    <div aria-hidden=\"true\" class=\"hn-ripple\">",
@@ -367,13 +358,11 @@
     "    <p>",
     "      \"Panel\"",
     "    <button type=\"button\">",
-    "      \"Action\"",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      \"Action\""
   ],
   "prioritized popover at the inline end edge flips its alignment": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <button type=\"button\" class=\"hn-interactive relative isolate inline-flex shrink-0 items-center justify-center gap-[var(--hn-control-gap)] rounded-md border border-transparent font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 hn-state-layer h-[var(--hn-control-h-md)] px-[var(--hn-control-px-md)] text-base [&_svg]:size-4 bg-accent text-accent-on\" id=\"reka-popover-trigger-v-1\" aria-haspopup=\"dialog\" aria-expanded=\"true\" data-state=\"open\" style=\"transform-origin: left center; position: fixed; left: #px; top: #px;\" aria-controls=\"reka-popover-content-v-2\">",
     "    <div aria-hidden=\"true\" class=\"hn-ripple\">",
@@ -390,13 +379,11 @@
     "    <p>",
     "      \"Panel\"",
     "    <button type=\"button\">",
-    "      \"Action\"",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      \"Action\""
   ],
   "prioritized popover with alignFlip false shifts instead": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <button type=\"button\" class=\"hn-interactive relative isolate inline-flex shrink-0 items-center justify-center gap-[var(--hn-control-gap)] rounded-md border border-transparent font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 hn-state-layer h-[var(--hn-control-h-md)] px-[var(--hn-control-px-md)] text-base [&_svg]:size-4 bg-accent text-accent-on\" id=\"reka-popover-trigger-v-1\" aria-haspopup=\"dialog\" aria-expanded=\"true\" data-state=\"open\" style=\"transform-origin: left center; position: fixed; left: #px; top: #px;\" aria-controls=\"reka-popover-content-v-2\">",
     "    <div aria-hidden=\"true\" class=\"hn-ripple\">",
@@ -413,13 +400,11 @@
     "    <p>",
     "      \"Panel\"",
     "    <button type=\"button\">",
-    "      \"Action\"",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      \"Action\""
   ],
   "prioritized popover in the bottom corner flips its side before shifting": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <button type=\"button\" class=\"hn-interactive relative isolate inline-flex shrink-0 items-center justify-center gap-[var(--hn-control-gap)] rounded-md border border-transparent font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 hn-state-layer h-[var(--hn-control-h-md)] px-[var(--hn-control-px-md)] text-base [&_svg]:size-4 bg-accent text-accent-on\" id=\"reka-popover-trigger-v-1\" aria-haspopup=\"dialog\" aria-expanded=\"true\" data-state=\"open\" style=\"transform-origin: right center; position: fixed; left: #px; top: #px;\" aria-controls=\"reka-popover-content-v-2\">",
     "    <div aria-hidden=\"true\" class=\"hn-ripple\">",
@@ -436,8 +421,7 @@
     "    <p>",
     "      \"Panel\"",
     "    <button type=\"button\">",
-    "      \"Action\"",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      \"Action\""
   ],
   "dropdown menu on the right at the inline end edge flips to the left": [
     "<html-root style=\"\">",
@@ -475,7 +459,6 @@
   "virtual reference in the bottom inline end corner": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <!--v-if-->",
     "  <!--teleport start-->",
@@ -485,8 +468,7 @@
     "    <p>",
     "      \"Panel\"",
     "    <button type=\"button\">",
-    "      \"Action\"",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      \"Action\""
   ],
   "prioritized virtual point reference near the inline end edge": [
     "<html-root style=\"\">",
@@ -512,7 +494,6 @@
   "hideWhenDetached hides the content once the page scrolls the anchor out of view": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <div style=\"position: relative; height: #px;\">",
     "    <button type=\"button\" class=\"hn-interactive relative isolate inline-flex shrink-0 items-center justify-center gap-[var(--hn-control-gap)] rounded-md border border-transparent font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 hn-state-layer h-[var(--hn-control-h-md)] px-[var(--hn-control-px-md)] text-base [&_svg]:size-4 bg-accent text-accent-on\" id=\"reka-popover-trigger-v-1\" aria-haspopup=\"dialog\" aria-expanded=\"true\" data-state=\"open\" style=\"transform-origin: center center; position: absolute; left: #px; top: #px;\" aria-controls=\"reka-popover-content-v-2\">",
@@ -530,13 +511,11 @@
     "    <p>",
     "      \"Panel\"",
     "    <button type=\"button\">",
-    "      \"Action\"",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      \"Action\""
   ],
   "hideWhenDetached keeps the content while a scroll container clips an anchor still in the viewport": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <div data-scroller=\"\" style=\"position: fixed; left: #px; top: #px; width: #px; height: #px; overflow: auto;\">",
     "    <div style=\"height: #px; padding-top: #px;\">",
@@ -555,7 +534,6 @@
     "    <p>",
     "      \"Panel\"",
     "    <button type=\"button\">",
-    "      \"Action\"",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      \"Action\""
   ]
 }

@@ -4239,9 +4239,7 @@
     "    <!--v-if-->",
     "    <!--teleport start-->",
     "    <!--teleport end-->",
-    "<div>",
-    "  <!--teleport start-->",
-    "  <!--teleport end-->"
+    "<!--v-if-->"
   ],
   "row editing validation error": [
     "<html-root style=\"\">",

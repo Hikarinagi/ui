@@ -319,7 +319,6 @@
   "hover opens the previous pages popup": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <div style=\"padding: #px #px; width: #px;\">",
     "    <div data-hn-pagination=\"\" class=\"max-w-full\">",
@@ -510,13 +509,11 @@
     "      <!--v-if-->",
     "      <!--v-if-->",
     "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\">",
-    "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\" data-visible=\"\">",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\" data-visible=\"\">"
   ],
   "hover opens the next pages popup on a large range": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <div style=\"padding: #px #px; width: #px;\">",
     "    <div data-hn-pagination=\"\" class=\"max-w-full\">",
@@ -761,13 +758,11 @@
     "      <!--v-if-->",
     "      <!--v-if-->",
     "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\">",
-    "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\" data-visible=\"\">",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\" data-visible=\"\">"
   ],
   "keyboard opens the list on the first hidden page": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <div style=\"padding: #px #px; width: #px;\">",
     "    <div data-hn-pagination=\"\" class=\"max-w-full\">",
@@ -958,13 +953,11 @@
     "      <!--v-if-->",
     "      <!--v-if-->",
     "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\">",
-    "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\" data-visible=\"\">",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\" data-visible=\"\">"
   ],
   "keyboard End reaches the last hidden page of a large range": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <div style=\"padding: #px #px; width: #px;\">",
     "    <div data-hn-pagination=\"\" class=\"max-w-full\">",
@@ -1209,8 +1202,7 @@
     "      <!--v-if-->",
     "      <!--v-if-->",
     "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\">",
-    "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\" data-visible=\"\">",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\" data-visible=\"\">"
   ],
   "escape closes the list and restores focus": [
     "<html-root style=\"\">",
@@ -1552,7 +1544,6 @@
   "touch opens the popup without skipping": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <div style=\"padding: #px #px; width: #px;\">",
     "    <div data-hn-pagination=\"\" class=\"max-w-full\">",
@@ -1743,8 +1734,7 @@
     "      <!--v-if-->",
     "      <!--v-if-->",
     "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\">",
-    "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\" data-visible=\"\">",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\" data-visible=\"\">"
   ],
   "pending blocks the open popup": [
     "<html-root style=\"\">",
@@ -2163,9 +2153,7 @@
     "              <!--v-if-->",
     "              <!--v-if-->",
     "              <!--v-if-->",
-    "<div>",
-    "  <!--teleport start-->",
-    "  <!--teleport end-->"
+    "<!--v-if-->"
   ],
   "jump commits on Enter": [
     "<html-root style=\"\">",
