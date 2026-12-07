@@ -208,4 +208,36 @@ describe('drawer · 边缘工具面', () => {
     await userEvent.click(panel()!.querySelector('[aria-label="关闭"]') as HTMLElement)
     await vi.waitFor(() => expect(panel()).toBeNull())
   })
+
+  it('modal=false：关闭时焦点已在页面别处就留在原处，焦点在抽屉内就回到打开它的按钮', async () => {
+    await page.viewport(1024, 720)
+    const w = await mount(
+      <div style={{ padding: '120px' }}>
+        <input data-field="" aria-label="页面输入" />
+        <Drawer title="检查器" modal={false} renderContent={() => <p>抽屉正文</p>}>
+          <Button variant="outline" tone="neutral">
+            打开抽屉
+          </Button>
+        </Drawer>
+      </div>,
+    )
+    mounted.push(w)
+    const trigger = w.container.querySelector('button') as HTMLElement
+    const field = w.container.querySelector('[data-field]') as HTMLInputElement
+
+    await userEvent.click(trigger)
+    await vi.waitFor(() => expect(panel()!.contains(document.activeElement)).toBe(true))
+    await userEvent.click(field)
+    expect(document.activeElement).toBe(field)
+    await userEvent.keyboard('{Escape}')
+    await vi.waitFor(() => expect(panel()).toBeNull())
+    await new Promise(r => setTimeout(r, 50))
+    expect(document.activeElement).toBe(field)
+
+    await userEvent.click(trigger)
+    await vi.waitFor(() => expect(panel()!.contains(document.activeElement)).toBe(true))
+    await userEvent.keyboard('{Escape}')
+    await vi.waitFor(() => expect(panel()).toBeNull())
+    await vi.waitFor(() => expect(document.activeElement).toBe(trigger))
+  })
 })

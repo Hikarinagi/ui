@@ -217,4 +217,45 @@ describe('drawer · 边缘工具面', () => {
     await userEvent.click(panel()!.querySelector('[aria-label="关闭"]') as HTMLElement)
     await vi.waitFor(() => expect(panel()).toBeNull())
   })
+
+  it('modal=false：关闭时焦点已在页面别处就留在原处，焦点在抽屉内就回到打开它的按钮', async () => {
+    await page.viewport(1024, 720)
+    const host = document.createElement('div')
+    document.body.appendChild(host)
+    const w = mount(
+      defineComponent({
+        setup: () => () =>
+          h('div', { style: 'padding: 120px' }, [
+            h('input', { 'data-field': '', 'aria-label': '页面输入' }),
+            h(
+              Drawer,
+              { title: '检查器', modal: false },
+              {
+                default: () => h(Button, { variant: 'outline', tone: 'neutral' }, () => '打开抽屉'),
+                content: () => h('p', '抽屉正文'),
+              },
+            ),
+          ]),
+      }),
+      { attachTo: host },
+    )
+    mounted.push(w)
+    const trigger = w.find('button').element as HTMLElement
+    const field = host.querySelector('[data-field]') as HTMLInputElement
+
+    await userEvent.click(trigger)
+    await vi.waitFor(() => expect(panel()!.contains(document.activeElement)).toBe(true))
+    await userEvent.click(field)
+    expect(document.activeElement).toBe(field)
+    await userEvent.keyboard('{Escape}')
+    await vi.waitFor(() => expect(panel()).toBeNull())
+    await new Promise(r => setTimeout(r, 50))
+    expect(document.activeElement).toBe(field)
+
+    await userEvent.click(trigger)
+    await vi.waitFor(() => expect(panel()!.contains(document.activeElement)).toBe(true))
+    await userEvent.keyboard('{Escape}')
+    await vi.waitFor(() => expect(panel()).toBeNull())
+    await vi.waitFor(() => expect(document.activeElement).toBe(trigger))
+  })
 })
