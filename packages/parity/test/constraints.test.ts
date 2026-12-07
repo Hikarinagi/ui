@@ -73,8 +73,10 @@ describe('样式必须取自 token', () => {
     expect(findAll(/\bdark:\S/)).toEqual([])
   })
 
-  it('字重只用 400 / 500 / 600', () => {
-    expect(findAll(/font-(bold|extrabold|black)\b|font-weight:\s*[789]00/)).toEqual([])
+  it('组件自身字重只用 400 / 500 / 600;700 只作为 Text 的 bold 档对外提供', () => {
+    expect(findAll(/font-(bold|extrabold|black)\b|font-weight:\s*[789]00/)).toEqual([
+      'shared/src/variants/text.ts: font-bold',
+    ])
   })
 
   it('模态遮罩只有 hn-scrim 一个词,组件不许手拼 bg-scrim', () => {

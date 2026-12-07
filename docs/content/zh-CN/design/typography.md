@@ -33,7 +33,7 @@ description: 用字号、字重和留白建立层次，让中西文在同一套�
 
 ## 字重与等宽内容 {#weight}
 
-Hina 提供 `normal`（400）、`medium`（500）、`semibold`（600）三档字重。需要修改字体时覆盖 `--hn-font-sans` 与 `--hn-font-mono`，并加载实际使用的字重，避免依赖浏览器合成。
+Hina 提供 `normal`（400）、`medium`（500）、`semibold`（600）、`bold`（700）四档字重。需要修改字体时覆盖 `--hn-font-sans` 与 `--hn-font-mono`，并加载实际使用的字重，避免依赖浏览器合成。
 
 行内代码使用 [Code](/components/code)，多行代码使用 [CodeBlock](/components/code-block)。数字列可添加 `tabular-nums` 保持数位对齐，不需要将整列正文改成等宽字体。
 

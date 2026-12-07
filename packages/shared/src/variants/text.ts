@@ -22,11 +22,14 @@ export const text = tv({
       warning: 'text-warning-text',
       danger: 'text-danger-text',
       info: 'text-info-text',
+      inherit: 'text-inherit',
     },
     weight: {
       normal: 'font-normal',
       medium: 'font-medium',
       semibold: 'font-semibold',
+      bold: 'font-bold',
+      inherit: '[font-weight:inherit]',
     },
     truncate: {
       true: 'truncate',

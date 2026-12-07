@@ -26,13 +26,15 @@ Seven steps, from 13 pixels to 30. `base` is body text, `md` suits a lead paragr
 
 <Demo name="text/sizes" />
 
-### Inherited size {#inherit}
+### Inheriting from the parent {#inherit}
 
 `size="inherit"` inherits the parent's font size and line height, following changes to the parent's typography. Pair it with `as="span"` for inline text; changing `as` alone does not change the size.
 
-Colour and weight remain controlled by `tone` and `weight`. Omitting `size` still uses `base`.
-
 <Demo name="text/inherit" />
+
+`tone="inherit"` inherits the parent's colour and `weight="inherit"` its weight. A nested `Text` without them uses its own defaults: `base`, `default` and `normal`.
+
+<Demo name="text/inherit-style" />
 
 ### Tones {#tones}
 
@@ -42,7 +44,7 @@ Colour and weight remain controlled by `tone` and `weight`. Omitting `size` stil
 
 ### Weight {#weight}
 
-Three weights. Body text is regular, table headers and labels are medium, and semibold is for emphasis.
+Four weights. Body text is regular, table headers and labels are medium, semibold is for emphasis and bold is for strong emphasis.
 
 <Demo name="text/weight" />
 
@@ -67,15 +69,15 @@ With `truncate`, text wider than its container ends in an ellipsis and never wra
 
 ### Props {#props}
 
-| Prop       | Type                                                                                                        | Default     | Description                                   |
-| ---------- | ----------------------------------------------------------------------------------------------------------- | ----------- | --------------------------------------------- |
-| `size`     | `'xs' \| 'sm' \| 'base' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| 'inherit'`                                      | `'base'`    | Font size                                     |
-| `tone`     | `'default' \| 'muted' \| 'faint' \| 'disabled' \| 'accent' \| 'success' \| 'warning' \| 'danger' \| 'info'` | `'default'` | Tone                                          |
-| `weight`   | `'normal' \| 'medium' \| 'semibold'`                                                                        | `'normal'`  | Font weight                                   |
-| `truncate` | `boolean`                                                                                                   | `false`     | Truncate to one line with an ellipsis         |
-| `as`       | `string \| Component`                                                                                       | `'p'`       | Element or component to render                |
-| `asChild`  | `boolean`                                                                                                   | `false`     | Render nothing, merging into the single child |
-| `class`    | `string`                                                                                                    | —           | Classes appended to the root                  |
+| Prop       | Type                                                                                                                     | Default     | Description                                   |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------ | ----------- | --------------------------------------------- |
+| `size`     | `'xs' \| 'sm' \| 'base' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| 'inherit'`                                                   | `'base'`    | Font size                                     |
+| `tone`     | `'default' \| 'muted' \| 'faint' \| 'disabled' \| 'accent' \| 'success' \| 'warning' \| 'danger' \| 'info' \| 'inherit'` | `'default'` | Tone                                          |
+| `weight`   | `'normal' \| 'medium' \| 'semibold' \| 'bold' \| 'inherit'`                                                              | `'normal'`  | Font weight                                   |
+| `truncate` | `boolean`                                                                                                                | `false`     | Truncate to one line with an ellipsis         |
+| `as`       | `string \| Component`                                                                                                    | `'p'`       | Element or component to render                |
+| `asChild`  | `boolean`                                                                                                                | `false`     | Render nothing, merging into the single child |
+| `class`    | `string`                                                                                                                 | —           | Classes appended to the root                  |
 
 ### Slots {#slots}
 
