@@ -56,7 +56,7 @@ runs:
       run: |
         sudo rm -f /var/lib/man-db/auto-update
         if ! compgen -G "$HOME/.cache/playwright-packages/*.deb" > /dev/null ||
-          ! sudo dpkg -i ~/.cache/playwright-packages/*.deb; then
+          ! sudo apt-get install -y --no-download ~/.cache/playwright-packages/*.deb; then
           pnpm --filter "$PACKAGE" exec playwright install-deps $BROWSERS
         fi
         pnpm --filter "$PACKAGE" exec playwright install $BROWSERS
