@@ -870,3 +870,89 @@ it.each(['div', 'figure'])('开关灯箱时保留外层 %s 的圆角形变', asy
   await vi.waitFor(() => expect(corner()).toBeGreaterThan(0))
   await vi.waitFor(() => expect(dialog()).toBeNull())
 })
+
+function insetOf(clipPath: string) {
+  const body = /inset\(([^)]*?)(?: round|\))/.exec(clipPath)?.[1] ?? '0px'
+  const values = body.trim().split(/\s+/).map(Number.parseFloat)
+  const [top = 0, right = top, bottom = top, left = right] = values
+  return { top, right, bottom, left }
+}
+
+function visibleCrop() {
+  const el = frame()!
+  const width = el.offsetWidth
+  const height = el.offsetHeight
+  const rect = el.getBoundingClientRect()
+  const inset = insetOf(getComputedStyle(el).clipPath)
+  const scale = rect.width / width
+  return {
+    crop: {
+      x0: inset.left / width,
+      x1: 1 - inset.right / width,
+      y0: inset.top / height,
+      y1: 1 - inset.bottom / height,
+    },
+    rect: {
+      x: rect.x + inset.left * scale,
+      y: rect.y + inset.top * scale,
+      width: (width - inset.left - inset.right) * scale,
+      height: (height - inset.top - inset.bottom) * scale,
+    },
+  }
+}
+
+it.each([
+  ['top', [1220, 2440], { x0: 0, x1: 1, y0: 0, y1: 0.5 }],
+  ['left 20% bottom 0%', [2440, 1220], { x0: 0.1, x1: 0.6, y0: 0, y1: 1 }],
+] as const)(
+  'object-position: %s 的缩略图,开场与收场姿态都落在它实际显示的裁切上',
+  async (position, [width, height], expected) => {
+    const src = picture(width, height)
+    const w = await mount(
+      <div style={{ padding: '80px' }}>
+        <Image
+          src={src}
+          alt="偏移裁切"
+          lazy={false}
+          preview
+          className="size-48"
+          imageStyle={{ objectPosition: position }}
+        />
+      </div>,
+    )
+    mounted.push(w)
+    const img = w.container.querySelector('img') as HTMLImageElement
+    await vi.waitFor(() => expect(img.naturalWidth).toBe(width))
+    const thumb = img.getBoundingClientRect()
+    const samples: ReturnType<typeof visibleCrop>[] = []
+    const sample = () => {
+      const el = frame()
+      if (el && el.offsetWidth > 0 && getComputedStyle(el).transform !== 'none')
+        samples.push(visibleCrop())
+    }
+    const observer = new MutationObserver(sample)
+    observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['style'] })
+
+    await open(w.container.querySelector('button') as HTMLElement)
+    await settled()
+    const opening = samples[0]!
+    for (const key of ['x0', 'x1', 'y0', 'y1'] as const)
+      expect(opening.crop[key]).toBeCloseTo(expected[key], 1)
+    expect(Math.abs(opening.rect.x - thumb.x)).toBeLessThan(3)
+    expect(Math.abs(opening.rect.y - thumb.y)).toBeLessThan(3)
+    expect(Math.abs(opening.rect.width - thumb.width)).toBeLessThan(3)
+    expect(Math.abs(opening.rect.height - thumb.height)).toBeLessThan(3)
+
+    samples.length = 0
+    await userEvent.keyboard('{Escape}')
+    await vi.waitFor(() => expect(dialog()).toBeNull(), { timeout: 3000 })
+    observer.disconnect()
+    const closing = samples.at(-1)!
+    for (const key of ['x0', 'x1', 'y0', 'y1'] as const)
+      expect(closing.crop[key]).toBeCloseTo(expected[key], 2)
+    expect(Math.abs(closing.rect.x - thumb.x)).toBeLessThan(1)
+    expect(Math.abs(closing.rect.y - thumb.y)).toBeLessThan(1)
+    expect(Math.abs(closing.rect.width - thumb.width)).toBeLessThan(1)
+    expect(Math.abs(closing.rect.height - thumb.height)).toBeLessThan(1)
+  },
+)

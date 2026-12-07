@@ -43,6 +43,8 @@ function createLightboxPhase(options: LightboxPhaseOptions, notify: () => void) 
     await options.nextTick()
     if (run !== generation) return
     options.layout()
+    await options.nextTick()
+    if (run !== generation) return
     await motion.enter(options.pose())
     if (run === generation) set('open')
   }

@@ -64,6 +64,40 @@ describe('renderedRect', () => {
     expect(renderedRect(box, natural, 'scale-down')).toEqual(renderedRect(box, natural, 'contain'))
   })
 
+  it('按 object-position 定位渲染区域,溢出与留白都偏向指定一侧', () => {
+    expect(renderedRect(box, natural, 'cover', '0% 50%')).toEqual({
+      x: 100,
+      y: 100,
+      width: 400,
+      height: 200,
+    })
+    expect(renderedRect(box, natural, 'cover', '100% 50%')).toEqual({
+      x: -100,
+      y: 100,
+      width: 400,
+      height: 200,
+    })
+    expect(renderedRect(box, natural, 'cover', '20% 100%').x).toBeCloseTo(60)
+    expect(renderedRect(box, natural, 'contain', '50% 0%')).toEqual({
+      x: 100,
+      y: 100,
+      width: 200,
+      height: 100,
+    })
+    expect(renderedRect(box, natural, 'contain', 'calc(100% - 10px) calc(100% - 5px)')).toEqual({
+      x: 90,
+      y: 195,
+      width: 200,
+      height: 100,
+    })
+  })
+
+  it('无法解析的 object-position 按居中处理', () => {
+    expect(renderedRect(box, natural, 'cover', 'bogus')).toEqual(
+      renderedRect(box, natural, 'cover'),
+    )
+  })
+
   it('原始尺寸缺失时退化为盒子', () => {
     expect(renderedRect(box, { width: 0, height: 0 }, 'cover')).toEqual(box)
   })
@@ -102,6 +136,17 @@ describe('openPose', () => {
     expect(visibleHeight).toBeCloseTo(box.height)
     expect(centerX - visibleWidth / 2).toBeCloseTo(box.x)
     expect(centerY - visibleHeight / 2).toBeCloseTo(box.y)
+  })
+
+  it('cover 缩略图贴左裁切时,裁掉的是右侧,可见区域仍与缩略图盒子重合', () => {
+    const pose = openPose(frame, box, natural, 'cover', 0, box, '0% 50%')
+    expect(pose.scale).toBeCloseTo(0.4)
+    expect(pose.x).toBeCloseTo(-200)
+    expect(pose.y).toBeCloseTo(-200)
+    expect(pose.clipPath).toBe('inset(0px 500px 0px 0px round 0px 0px 0px 0px / 0px 0px 0px 0px)')
+    const right = openPose(frame, box, natural, 'cover', 0, box, '100% 50%')
+    expect(right.x).toBeCloseTo(-400)
+    expect(right.clipPath).toBe('inset(0px 0px 0px 500px round 0px 0px 0px 0px / 0px 0px 0px 0px)')
   })
 
   it('contain 缩略图不裁切', () => {
