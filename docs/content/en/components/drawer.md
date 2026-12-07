@@ -172,13 +172,30 @@ With `locked`, neither Escape nor a click on the scrim closes the drawer, and an
 
 <Demo name="drawer/locked" />
 
+### Non-modal {#modal}
+
+::: vue
+
+With `:modal="false"` the drawer opens without a scrim. The page keeps scrolling and stays interactive, focus is not trapped inside the panel, and pressing or focusing outside does not close the drawer; `interactOutside` still fires. Escape with focus inside the drawer and the close button close it.
+
+:::
+
+::: react
+
+With `modal={false}` the drawer opens without a scrim. The page keeps scrolling and stays interactive, focus is not trapped inside the panel, and pressing or focusing outside does not close the drawer; `onInteractOutside` still fires. Escape with focus inside the drawer and the close button close it.
+
+:::
+
+<Demo name="drawer/non-modal" />
+
 ## Behaviour {#behavior}
 
 ::: vue
 
 - Overlays stack in opening order, with the latest above earlier overlays, regardless of component mount order. Closing preserves the full exit animation before removing the overlay.
-- The page is locked from scrolling while the drawer is open, focus is trapped inside the panel, and it returns to the trigger on close.
+- In the default modal mode the page is locked from scrolling while the drawer is open, focus is trapped inside the panel, and it returns to the trigger on close.
 - Escape or a click on the scrim closes the drawer; `locked` disables both.
+- Escape fires `escapeKeyDown` first; calling `preventDefault()` keeps it open.
 - A press on the scrim or focus moving outside fires `interactOutside` first; calling `preventDefault()` keeps it open. Content inside an [OverlayBranch](/components/overlay-branch) does not count as outside.
 - The default body uses [ScrollArea](/components/scroll-area); a `body` slot controls its own scrolling.
 
@@ -187,8 +204,9 @@ With `locked`, neither Escape nor a click on the scrim closes the drawer, and an
 ::: react
 
 - Overlays stack in opening order, with the latest above earlier overlays, regardless of component mount order. Closing preserves the full exit animation before removing the overlay.
-- The page is locked from scrolling while the drawer is open, focus is trapped inside the panel, and it returns to the trigger on close.
+- In the default modal mode the page is locked from scrolling while the drawer is open, focus is trapped inside the panel, and it returns to the trigger on close.
 - Escape or a click on the scrim closes the drawer; `locked` disables both.
+- Escape fires `escapeKeyDown` first; calling `preventDefault()` keeps it open.
 - A press on the scrim or focus moving outside fires `interactOutside` first; calling `preventDefault()` keeps it open. Content inside an [OverlayBranch](/components/overlay-branch) does not count as outside.
 - The default body uses [ScrollArea](/components/scroll-area); content from `renderBody` controls its own scrolling.
 
@@ -225,6 +243,7 @@ With `locked`, neither Escape nor a click on the scrim closes the drawer, and an
 | `header`      | `boolean`              | `true`  | Show the header; preserve the accessible name and description when hidden |
 | `closable`    | `boolean`              | `true`  | Show the close button in the header                                       |
 | `locked`      | `boolean`              | `false` | Whether the user is kept from closing                                     |
+| `modal`       | `boolean`              | `true`  | Show the scrim, lock scrolling, trap focus and close on outside presses   |
 | `open`        | `boolean`              | —       | Whether it is open; supports v-model                                      |
 | `class`       | `string`               | —       | Classes appended to the panel                                             |
 
@@ -242,6 +261,7 @@ With `locked`, neither Escape nor a click on the scrim closes the drawer, and an
 | Event             | Payload                                        | Description                                                         |
 | ----------------- | ---------------------------------------------- | ------------------------------------------------------------------- |
 | `interactOutside` | `PointerDownOutsideEvent \| FocusOutsideEvent` | Fires on a press or focus outside; `preventDefault()` keeps it open |
+| `escapeKeyDown`   | `KeyboardEvent`                                | Fires on Escape; `preventDefault()` keeps it open                   |
 
 ### Exposed instance {#expose}
 

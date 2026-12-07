@@ -142,13 +142,30 @@ import { Drawer } from '@hina-ui/vue'
 
 <Demo name="drawer/locked" />
 
+### 非模态 {#modal}
+
+::: vue
+
+设置 `:modal="false"` 后抽屉打开时没有遮罩。页面照常滚动、可以交互，焦点不被限制在面板内，在外部按下或聚焦都不会关闭抽屉，`interactOutside` 照常触发。焦点在抽屉内时按 Esc，或者点击关闭按钮，都会关闭抽屉。
+
+:::
+
+::: react
+
+设置 `modal={false}` 后抽屉打开时没有遮罩。页面照常滚动、可以交互，焦点不被限制在面板内，在外部按下或聚焦都不会关闭抽屉，`onInteractOutside` 照常触发。焦点在抽屉内时按 Esc，或者点击关闭按钮，都会关闭抽屉。
+
+:::
+
+<Demo name="drawer/non-modal" />
+
 ## 行为 {#behavior}
 
 ::: vue
 
 - 多个浮层按打开顺序叠放，后打开的在上方；组件的挂载先后不影响叠放。关闭后保留完整退场动画，再移除浮层。
-- 抽屉打开期间页面停止滚动，焦点被限制在面板内部，关闭后回到触发器。
+- 默认的模态模式下，抽屉打开期间页面停止滚动，焦点被限制在面板内部，关闭后回到触发器。
 - 按 Esc 或点击遮罩关闭抽屉，`locked` 会同时禁用这两种方式。
+- 按 Esc 时先触发 `escapeKeyDown`，调用 `preventDefault()` 后不关闭。
 - 点击遮罩或焦点移到外部时先触发 `interactOutside`，调用 `preventDefault()` 后不关闭。[OverlayBranch](/components/overlay-branch) 里的内容不算外部。
 - 默认正文区域使用 [ScrollArea](/components/scroll-area)；`body` 的滚动由调用方控制。
 
@@ -157,8 +174,9 @@ import { Drawer } from '@hina-ui/vue'
 ::: react
 
 - 多个浮层按打开顺序叠放，后打开的在上方；组件的挂载先后不影响叠放。关闭后保留完整退场动画，再移除浮层。
-- 抽屉打开期间页面停止滚动，焦点被限制在面板内部，关闭后回到触发器。
+- 默认的模态模式下，抽屉打开期间页面停止滚动，焦点被限制在面板内部，关闭后回到触发器。
 - 按 Esc 或点击遮罩关闭抽屉，`locked` 会同时禁用这两种方式。
+- 按 Esc 时先触发 `escapeKeyDown`，调用 `preventDefault()` 后不关闭。
 - 点击遮罩或焦点移到外部时先触发 `interactOutside`，调用 `preventDefault()` 后不关闭。[OverlayBranch](/components/overlay-branch) 里的内容不算外部。
 - 默认正文区域使用 [ScrollArea](/components/scroll-area)；`renderBody` 的滚动由调用方控制。
 
@@ -186,17 +204,18 @@ import { Drawer } from '@hina-ui/vue'
 
 ### Drawer {#props}
 
-| 属性          | 类型                   | 默认值  | 说明                                       |
-| ------------- | ---------------------- | ------- | ------------------------------------------ |
-| `title`       | `string`               | —       | 必填。抽屉标题                             |
-| `description` | `string`               | —       | 标题下面的说明                             |
-| `side`        | `'start' \| 'end'`     | `'end'` | 从哪一侧滑入                               |
-| `size`        | `'sm' \| 'md' \| 'lg'` | `'md'`  | 抽屉的宽度                                 |
-| `header`      | `boolean`              | `true`  | 是否显示标题栏，隐藏时保留无障碍名称与说明 |
-| `closable`    | `boolean`              | `true`  | 是否显示标题栏中的关闭按钮                 |
-| `locked`      | `boolean`              | `false` | 是否禁止用户关闭                           |
-| `open`        | `boolean`              | —       | 是否打开，支持双向绑定                     |
-| `class`       | `string`               | —       | 追加到面板上的类名                         |
+| 属性          | 类型                   | 默认值  | 说明                                                 |
+| ------------- | ---------------------- | ------- | ---------------------------------------------------- |
+| `title`       | `string`               | —       | 必填。抽屉标题                                       |
+| `description` | `string`               | —       | 标题下面的说明                                       |
+| `side`        | `'start' \| 'end'`     | `'end'` | 从哪一侧滑入                                         |
+| `size`        | `'sm' \| 'md' \| 'lg'` | `'md'`  | 抽屉的宽度                                           |
+| `header`      | `boolean`              | `true`  | 是否显示标题栏，隐藏时保留无障碍名称与说明           |
+| `closable`    | `boolean`              | `true`  | 是否显示标题栏中的关闭按钮                           |
+| `locked`      | `boolean`              | `false` | 是否禁止用户关闭                                     |
+| `modal`       | `boolean`              | `true`  | 是否显示遮罩、锁定滚动、限制焦点，并在外部按下时关闭 |
+| `open`        | `boolean`              | —       | 是否打开，支持双向绑定                               |
+| `class`       | `string`               | —       | 追加到面板上的类名                                   |
 
 | 插槽      | 参数                    | 说明                                       |
 | --------- | ----------------------- | ------------------------------------------ |
@@ -212,6 +231,7 @@ import { Drawer } from '@hina-ui/vue'
 | 事件              | 参数                                           | 说明                                                  |
 | ----------------- | ---------------------------------------------- | ----------------------------------------------------- |
 | `interactOutside` | `PointerDownOutsideEvent \| FocusOutsideEvent` | 外部按下或焦点移出时触发，`preventDefault()` 后不关闭 |
+| `escapeKeyDown`   | `KeyboardEvent`                                | 按 Esc 时触发，`preventDefault()` 后不关闭            |
 
 ### 实例 {#expose}
 
