@@ -370,7 +370,7 @@ function PopoverContentImpl({
   const dir = usePopperDirection(props.dir)
   const anchor = (reference ?? context.anchor ?? undefined) as PopperContentProps['reference']
   const closeAutoFocus = useCallbackRef(onCloseAutoFocus)
-  useFocusGuards()
+  useFocusGuards(context.modal)
 
   useLayoutEffect(() => {
     const container = layer.current

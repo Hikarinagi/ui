@@ -50,7 +50,7 @@ const PopoverContentImpl = defineComponent({
     )
     const { forwardRef } = useForwardExpose()
     const rootContext = injectPopoverRootContext()
-    useFocusGuards()
+    useFocusGuards(rootContext.modal)
 
     return () =>
       h(
