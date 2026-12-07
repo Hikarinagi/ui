@@ -1,6 +1,6 @@
 {
   "inline with groups, icons and hints": [
-    "<div class=\"bg-surface border-line rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
+    "<div class=\"bg-surface border-line hn-link-box rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
     "  <!--[-->",
     "  <!--[-->",
     "  <!--]-->",
@@ -110,7 +110,7 @@
     "  <!--]-->"
   ],
   "inline search highlights the matched fragment": [
-    "<div class=\"bg-surface border-line rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
+    "<div class=\"bg-surface border-line hn-link-box rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
     "  <!--[-->",
     "  <!--[-->",
     "  <!--]-->",
@@ -181,7 +181,7 @@
     "  <!--]-->"
   ],
   "inline keyword match without a fragment": [
-    "<div class=\"bg-surface border-line rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
+    "<div class=\"bg-surface border-line hn-link-box rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
     "  <!--[-->",
     "  <!--[-->",
     "  <!--]-->",
@@ -238,7 +238,7 @@
     "  <!--]-->"
   ],
   "inline empty state": [
-    "<div class=\"bg-surface border-line rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
+    "<div class=\"bg-surface border-line hn-link-box rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
     "  <!--[-->",
     "  <!--[-->",
     "  <!--]-->",
@@ -273,7 +273,7 @@
     "  <!--]-->"
   ],
   "inline ignore filter": [
-    "<div class=\"bg-surface border-line rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
+    "<div class=\"bg-surface border-line hn-link-box rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
     "  <!--[-->",
     "  <!--[-->",
     "  <!--]-->",
@@ -383,7 +383,7 @@
     "  <!--]-->"
   ],
   "inline custom label, placeholder and attributes": [
-    "<div class=\"bg-surface border-line rounded-lg border shadow-sm flex w-full flex-col overflow-hidden outline-none max-w-md\" data-testid=\"palette\" data-hn-command-palette=\"\">",
+    "<div class=\"bg-surface border-line hn-link-box rounded-lg border shadow-sm flex w-full flex-col overflow-hidden outline-none max-w-md\" data-testid=\"palette\" data-hn-command-palette=\"\">",
     "  <!--[-->",
     "  <!--[-->",
     "  <!--]-->",
@@ -517,7 +517,7 @@
     "  <!--]-->"
   ],
   "inline virtualized": [
-    "<div class=\"bg-surface border-line rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
+    "<div class=\"bg-surface border-line hn-link-box rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
     "  <!--[-->",
     "  <!--[-->",
     "  <!--]-->",
@@ -775,7 +775,7 @@
     "  <!--]-->"
   ],
   "inline custom item content with data and match": [
-    "<div class=\"bg-surface border-line rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
+    "<div class=\"bg-surface border-line hn-link-box rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
     "  <!--[-->",
     "  <!--[-->",
     "  <!--]-->",
@@ -849,7 +849,7 @@
     "  <!--]-->"
   ],
   "inline custom item without a label match": [
-    "<div class=\"bg-surface border-line rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
+    "<div class=\"bg-surface border-line hn-link-box rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
     "  <!--[-->",
     "  <!--[-->",
     "  <!--]-->",
@@ -913,7 +913,7 @@
     "  <!--]-->"
   ],
   "inline custom input row": [
-    "<div class=\"bg-surface border-line rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
+    "<div class=\"bg-surface border-line hn-link-box rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
     "  <!--[-->",
     "  <!--[-->",
     "  <!--]-->",
@@ -1026,7 +1026,7 @@
     "  <!--]-->"
   ],
   "custom input placeholder wins over the palette placeholder": [
-    "<div class=\"bg-surface border-line rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
+    "<div class=\"bg-surface border-line hn-link-box rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
     "  <!--[-->",
     "  <!--[-->",
     "  <!--]-->",
@@ -1136,7 +1136,7 @@
     "  <!--]-->"
   ],
   "inline loading without items": [
-    "<div class=\"bg-surface border-line rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
+    "<div class=\"bg-surface border-line hn-link-box rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
     "  <!--[-->",
     "  <!--[-->",
     "  <!--]-->",
@@ -1171,7 +1171,7 @@
     "  <!--]-->"
   ],
   "inline loading with items keeps the list and adds a status row": [
-    "<div class=\"bg-surface border-line rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
+    "<div class=\"bg-surface border-line hn-link-box rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
     "  <!--[-->",
     "  <!--[-->",
     "  <!--]-->",
@@ -1284,7 +1284,7 @@
     "  <!--]-->"
   ],
   "inline custom loading content": [
-    "<div class=\"bg-surface border-line rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
+    "<div class=\"bg-surface border-line hn-link-box rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
     "  <!--[-->",
     "  <!--[-->",
     "  <!--]-->",
@@ -1321,7 +1321,7 @@
     "  <!--]-->"
   ],
   "inline custom empty content with the search text": [
-    "<div class=\"bg-surface border-line rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
+    "<div class=\"bg-surface border-line hn-link-box rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
     "  <!--[-->",
     "  <!--[-->",
     "  <!--]-->",
@@ -1358,7 +1358,7 @@
     "  <!--]-->"
   ],
   "inline virtualized loading without items": [
-    "<div class=\"bg-surface border-line rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
+    "<div class=\"bg-surface border-line hn-link-box rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
     "  <!--[-->",
     "  <!--[-->",
     "  <!--]-->",
@@ -1396,7 +1396,7 @@
     "  <!--]-->"
   ],
   "inline custom group heading with an action": [
-    "<div class=\"bg-surface border-line rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
+    "<div class=\"bg-surface border-line hn-link-box rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
     "  <!--[-->",
     "  <!--[-->",
     "  <!--]-->",
@@ -1529,7 +1529,7 @@
     "  <!--]-->"
   ],
   "inline custom group heading with an action, virtualized": [
-    "<div class=\"bg-surface border-line rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
+    "<div class=\"bg-surface border-line hn-link-box rounded-lg border shadow-sm flex w-full max-w-xl flex-col overflow-hidden outline-none\" data-hn-command-palette=\"\">",
     "  <!--[-->",
     "  <!--[-->",
     "  <!--]-->",

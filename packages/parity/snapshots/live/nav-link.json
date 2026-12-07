@@ -83,7 +83,7 @@
     "<!---->",
     "<!---->",
     "<div data-state=\"open\" class=\"hn-scrim\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"pointer-events: auto;\">",
-    "<div class=\"bg-surface border-line border overflow-hidden hn-anim-drawer pointer-events-auto fixed inset-y-0 z-(--hn-z-overlay) flex flex-col max-w-[calc(100vw-3rem)] rounded-none shadow-lg outline-none start-0 w-72 lg:hidden\" data-dismissable-layer=\"\" tabindex=\"-1\" id=\"\" role=\"dialog\" aria-labelledby=\"reka-dialog-title-v-1\" data-state=\"open\" data-hn-side=\"start\" style=\"pointer-events: auto;\">",
+    "<div class=\"bg-surface border-line hn-link-box border overflow-hidden hn-anim-drawer pointer-events-auto fixed inset-y-0 z-(--hn-z-overlay) flex flex-col max-w-[calc(100vw-3rem)] rounded-none shadow-lg outline-none start-0 w-72 lg:hidden\" data-dismissable-layer=\"\" tabindex=\"-1\" id=\"\" role=\"dialog\" aria-labelledby=\"reka-dialog-title-v-1\" data-state=\"open\" data-hn-side=\"start\" style=\"pointer-events: auto;\">",
     "  <h2 class=\"text-fg text-xl font-semibold tracking-tight sr-only\" id=\"reka-dialog-title-v-1\">",
     "    \"侧边导航\"",
     "  <!--v-if-->",

@@ -221,6 +221,7 @@ export type {
   SegmentedItemVariants,
 } from './components/segmented-control/segmented-control.variants'
 export { default as Card } from './components/card/Card.vue'
+export { default as CardLink } from './components/card/CardLink.vue'
 export type { CardVariants } from './components/card/card.variants'
 export { default as VisuallyHidden } from './components/visually-hidden/VisuallyHidden.vue'
 export { default as Text } from './components/text/Text.vue'

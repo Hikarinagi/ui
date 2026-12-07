@@ -265,6 +265,70 @@
   --hn-press-scale: 1;
 }
 
+@utility hn-link-box {
+  &:has(.hn-card-link) {
+    position: relative;
+    isolation: isolate;
+  }
+
+  &:has(.hn-card-link:focus-visible):not(:has(.hn-link-box .hn-card-link:focus-visible)) {
+    outline: var(--hn-focus-ring-width) solid var(--hn-focus-ring);
+    outline-offset: var(--hn-focus-ring-offset);
+  }
+
+  :where(&:has(.hn-card-link))
+    :where(
+      a[href],
+      button,
+      input,
+      select,
+      textarea,
+      label,
+      summary,
+      [tabindex]:not([tabindex='-1'])
+    ):where(:not(.hn-card-link)) {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+@utility hn-card-link {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+  cursor: pointer;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--hn-card-link-radius, calc(var(--hn-radius-lg) - 1px));
+  }
+
+  &::after {
+    z-index: 1;
+  }
+
+  &::before {
+    z-index: -1;
+    background-color: var(--hn-state-color, var(--hn-fg-default));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--hn-duration-fast) var(--hn-ease-enter);
+  }
+
+  @media (hover: hover) {
+    &:hover::before {
+      opacity: var(--hn-state-hover-opacity);
+    }
+  }
+
+  &:active::before {
+    opacity: var(--hn-state-press-opacity);
+  }
+}
+
 @utility hn-focus-ring {
   &:focus-visible {
     outline: var(--hn-focus-ring-width) solid var(--hn-focus-ring);
