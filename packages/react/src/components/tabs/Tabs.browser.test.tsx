@@ -1,5 +1,8 @@
 import { describe, expect, it, beforeEach, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
+import { act } from 'react'
+import { hydrateRoot } from 'react-dom/client'
+import { renderToString } from 'react-dom/server'
 import { Tabs, type TabsProps } from './Tabs'
 import { TabsList } from './TabsList'
 import { TabsTrigger } from './TabsTrigger'
@@ -225,5 +228,80 @@ describe('tabs · 分页签', () => {
     await userEvent.keyboard('{ArrowRight}')
     expect(document.activeElement).not.toBe(locked)
     expect(locked!.hasAttribute('disabled')).toBe(true)
+  })
+})
+
+describe('tabs · 服务端首帧到滚动区初始化', () => {
+  const labels = ['Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon', 'Zeta', 'Eta', 'Theta']
+  const frame = () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
+
+  it.each([
+    ['underline', 'horizontal'],
+    ['soft', 'horizontal'],
+    ['underline', 'vertical'],
+    ['soft', 'vertical'],
+  ] as const)('%s %s:服务端首帧与初始化之后的布局逐像素一致', async (variant, orientation) => {
+    const app = (
+      <div
+        style={
+          orientation === 'horizontal'
+            ? { width: '220px' }
+            : { display: 'flex', gap: '12px', height: '140px', width: '400px' }
+        }
+      >
+        <Tabs defaultValue="Gamma" variant={variant} orientation={orientation}>
+          <TabsList label="首帧">
+            {labels.map(label => (
+              <TabsTrigger key={label} value={label}>
+                {label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+          <TabsContent value="Gamma">
+            <p data-probe="">Gamma</p>
+          </TabsContent>
+        </Tabs>
+        <p data-after="">After</p>
+      </div>
+    )
+    const host = document.createElement('div')
+    host.innerHTML = renderToString(app)
+    document.body.appendChild(host)
+    const shifts: PerformanceEntry[] = []
+    const observer = new PerformanceObserver(list => shifts.push(...list.getEntries()))
+    observer.observe({ type: 'layout-shift' })
+    await frame()
+    await frame()
+    const snapshot = () =>
+      [
+        '[role="tablist"]',
+        '[role="tab"][data-state="active"]',
+        '[role="tab"]:last-child',
+        '[data-hn-highlight]',
+        '[data-probe]',
+        '[data-after]',
+      ].map(selector => {
+        const box = host.querySelector(selector)!.getBoundingClientRect()
+        return [selector, box.x, box.y, box.width, box.height]
+      })
+    const painted = snapshot()
+    expect(host.querySelector('[data-overlayscrollbars]')).toBeNull()
+
+    const active = Reflect.get(globalThis, 'IS_REACT_ACT_ENVIRONMENT')
+    Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', true)
+    let root!: ReturnType<typeof hydrateRoot>
+    await act(async () => {
+      root = hydrateRoot(host, app)
+    })
+    Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', active)
+    await vi.waitFor(() =>
+      expect(host.querySelector('[data-overlayscrollbars="host"]')).not.toBeNull(),
+    )
+    await frame()
+    await frame()
+    expect(snapshot()).toEqual(painted)
+    observer.disconnect()
+    expect(shifts).toEqual([])
+    root.unmount()
   })
 })
