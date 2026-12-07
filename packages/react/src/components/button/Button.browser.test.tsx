@@ -104,6 +104,62 @@ describe('键盘可达性', () => {
   })
 })
 
+describe('edge 贴齐内容边缘', () => {
+  const sizes = ['xs', 'sm', 'md', 'lg'] as const
+
+  async function row(edge: 'start' | 'end', size: (typeof sizes)[number], iconOnly: boolean) {
+    const button = (
+      <Button variant="ghost" size={size} edge={edge} iconOnly={iconOnly} aria-label="更多">
+        {iconOnly ? <svg viewBox="0 0 16 16" /> : '查看全部'}
+      </Button>
+    )
+    const w = await mount(
+      <div style={{ display: 'flex', width: 320, justifyContent: 'space-between' }}>
+        {edge === 'end' && <span />}
+        {button}
+        {edge === 'start' && <span />}
+      </div>,
+    )
+    return { host: w.element, element: w.element.querySelector('button') as HTMLElement }
+  }
+
+  it.each(sizes)('size=%s 的文字按钮,文字与容器边缘对齐', async size => {
+    for (const edge of ['start', 'end'] as const) {
+      const { host, element } = await row(edge, size, false)
+      const box = element.getBoundingClientRect()
+      const bounds = host.getBoundingClientRect()
+      const style = getComputedStyle(element)
+      const border = Number.parseFloat(style.borderLeftWidth)
+      if (edge === 'start')
+        expect(box.left + Number.parseFloat(style.paddingLeft) + border).toBeCloseTo(bounds.left, 1)
+      else
+        expect(box.right - Number.parseFloat(style.paddingRight) - border).toBeCloseTo(
+          bounds.right,
+          1,
+        )
+    }
+  })
+
+  it.each(sizes)('size=%s 的图标按钮,图标与容器边缘对齐', async size => {
+    for (const edge of ['start', 'end'] as const) {
+      const { host, element } = await row(edge, size, true)
+      const icon = element.querySelector('svg')!.getBoundingClientRect()
+      const bounds = host.getBoundingClientRect()
+      if (edge === 'start') expect(icon.left).toBeCloseTo(bounds.left, 1)
+      else expect(icon.right).toBeCloseTo(bounds.right, 1)
+    }
+  })
+
+  it('link 变体没有内边距,edge 不改变外边距', async () => {
+    const w = await mount(
+      <Button variant="link" edge="end">
+        链接
+      </Button>,
+    )
+    expect(getComputedStyle(w.element).marginInlineEnd).toBe('0px')
+  })
+})
+
 describe('尺寸', () => {
   const height = async (size: 'xs' | 'sm' | 'md' | 'lg', density?: string) => {
     const w = await mount(

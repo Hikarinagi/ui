@@ -58,21 +58,22 @@ The tooltip relies on a `TooltipProvider` at the application root. Without one t
 
 ### Props {#props}
 
-| Prop       | Type                                                  | Default     | Description                                      |
-| ---------- | ----------------------------------------------------- | ----------- | ------------------------------------------------ |
-| `label`    | `string`                                              | —           | Required. Accessible name, also the tooltip text |
-| `tooltip`  | `boolean`                                             | `true`      | Whether to show a tooltip on hover               |
-| `side`     | `'top' \| 'right' \| 'bottom' \| 'left'`              | `'top'`     | Where the tooltip appears                        |
-| `as`       | `string \| Component`                                 | `'button'`  | Element or component to render                   |
-| `asChild`  | `boolean`                                             | `false`     | Render nothing, merging into the single child    |
-| `variant`  | `'solid' \| 'soft' \| 'outline' \| 'ghost' \| 'link'` | `'ghost'`   | Visual style                                     |
-| `tone`     | `'accent' \| 'neutral' \| 'danger'`                   | `'neutral'` | Semantic tone                                    |
-| `size`     | `'xs' \| 'sm' \| 'md' \| 'lg'`                        | `'md'`      | Size                                             |
-| `type`     | `'button' \| 'submit' \| 'reset'`                     | `'button'`  | Native button type                               |
-| `pill`     | `boolean`                                             | `false`     | Render as a circle                               |
-| `loading`  | `boolean`                                             | `false`     | Whether it is loading                            |
-| `disabled` | `boolean`                                             | `false`     | Whether it is disabled                           |
-| `class`    | `string`                                              | —           | Classes appended to the root                     |
+| Prop       | Type                                                  | Default     | Description                                       |
+| ---------- | ----------------------------------------------------- | ----------- | ------------------------------------------------- |
+| `label`    | `string`                                              | —           | Required. Accessible name, also the tooltip text  |
+| `tooltip`  | `boolean`                                             | `true`      | Whether to show a tooltip on hover                |
+| `side`     | `'top' \| 'right' \| 'bottom' \| 'left'`              | `'top'`     | Where the tooltip appears                         |
+| `as`       | `string \| Component`                                 | `'button'`  | Element or component to render                    |
+| `asChild`  | `boolean`                                             | `false`     | Render nothing, merging into the single child     |
+| `variant`  | `'solid' \| 'soft' \| 'outline' \| 'ghost' \| 'link'` | `'ghost'`   | Visual style                                      |
+| `tone`     | `'accent' \| 'neutral' \| 'danger'`                   | `'neutral'` | Semantic tone                                     |
+| `size`     | `'xs' \| 'sm' \| 'md' \| 'lg'`                        | `'md'`      | Size                                              |
+| `type`     | `'button' \| 'submit' \| 'reset'`                     | `'button'`  | Native button type                                |
+| `pill`     | `boolean`                                             | `false`     | Render as a circle                                |
+| `edge`     | `'start' \| 'end'`                                    | —           | Align the icon with the content edge on that side |
+| `loading`  | `boolean`                                             | `false`     | Whether it is loading                             |
+| `disabled` | `boolean`                                             | `false`     | Whether it is disabled                            |
+| `class`    | `string`                                              | —           | Classes appended to the root                      |
 
 ### Slots {#slots}
 

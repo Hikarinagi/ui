@@ -135,6 +135,12 @@ A click moves the button into the loading state, during which further clicks are
 
 When the button's width is limited (for example with `max-w-full`), a `<Text truncate>` in the default slot is cut off with an ellipsis inside the button.
 
+### Edge alignment {#edge}
+
+`edge="start"` or `edge="end"` adds a negative margin on that side equal to the button's inline padding and border, so the label lines up with the content edge while the hover layer keeps its full size. On an icon-only button the margin equals the space between the box and the icon. It applies to every size and has no effect on the `link` variant.
+
+<Demo name="button/edge" />
+
 ### As a link {#link}
 
 ::: vue
@@ -274,6 +280,7 @@ A loading button is never natively disabled: it keeps focus and stays in the tab
 | `iconOnly` | `boolean`                                             | `false`    | Square button holding only an icon            |
 | `block`    | `boolean`                                             | `false`    | Fill the width of the container               |
 | `pill`     | `boolean`                                             | `false`    | Render with rounded ends                      |
+| `edge`     | `'start' \| 'end'`                                    | —          | Cancel the inline padding on that side        |
 | `loading`  | `boolean`                                             | `false`    | Whether it is loading                         |
 | `disabled` | `boolean`                                             | `false`    | Whether it is disabled                        |
 | `ripple`   | `boolean`                                             | `true`     | Enable the press ripple; no effect on `link`  |

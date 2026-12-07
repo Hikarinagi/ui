@@ -99,6 +99,113 @@ export const button = tv({
   },
 })
 
+export const buttonEdge = tv({
+  variants: {
+    edge: { start: '', end: '' },
+    size: { xs: '', sm: '', md: '', lg: '' },
+    iconOnly: { true: '', false: '' },
+  },
+  compoundVariants: [
+    {
+      edge: 'start',
+      iconOnly: false,
+      size: 'xs',
+      class: '-ms-[calc(var(--hn-control-px-xs)_+_1px)]',
+    },
+    {
+      edge: 'start',
+      iconOnly: false,
+      size: 'sm',
+      class: '-ms-[calc(var(--hn-control-px-sm)_+_1px)]',
+    },
+    {
+      edge: 'start',
+      iconOnly: false,
+      size: 'md',
+      class: '-ms-[calc(var(--hn-control-px-md)_+_1px)]',
+    },
+    {
+      edge: 'start',
+      iconOnly: false,
+      size: 'lg',
+      class: '-ms-[calc(var(--hn-control-px-lg)_+_1px)]',
+    },
+    {
+      edge: 'end',
+      iconOnly: false,
+      size: 'xs',
+      class: '-me-[calc(var(--hn-control-px-xs)_+_1px)]',
+    },
+    {
+      edge: 'end',
+      iconOnly: false,
+      size: 'sm',
+      class: '-me-[calc(var(--hn-control-px-sm)_+_1px)]',
+    },
+    {
+      edge: 'end',
+      iconOnly: false,
+      size: 'md',
+      class: '-me-[calc(var(--hn-control-px-md)_+_1px)]',
+    },
+    {
+      edge: 'end',
+      iconOnly: false,
+      size: 'lg',
+      class: '-me-[calc(var(--hn-control-px-lg)_+_1px)]',
+    },
+    {
+      edge: 'start',
+      iconOnly: true,
+      size: 'xs',
+      class: '-ms-[calc((var(--hn-control-h-xs)_-_0.875rem)/2)]',
+    },
+    {
+      edge: 'start',
+      iconOnly: true,
+      size: 'sm',
+      class: '-ms-[calc((var(--hn-control-h-sm)_-_0.875rem)/2)]',
+    },
+    {
+      edge: 'start',
+      iconOnly: true,
+      size: 'md',
+      class: '-ms-[calc((var(--hn-control-h-md)_-_1rem)/2)]',
+    },
+    {
+      edge: 'start',
+      iconOnly: true,
+      size: 'lg',
+      class: '-ms-[calc((var(--hn-control-h-lg)_-_1.125rem)/2)]',
+    },
+    {
+      edge: 'end',
+      iconOnly: true,
+      size: 'xs',
+      class: '-me-[calc((var(--hn-control-h-xs)_-_0.875rem)/2)]',
+    },
+    {
+      edge: 'end',
+      iconOnly: true,
+      size: 'sm',
+      class: '-me-[calc((var(--hn-control-h-sm)_-_0.875rem)/2)]',
+    },
+    {
+      edge: 'end',
+      iconOnly: true,
+      size: 'md',
+      class: '-me-[calc((var(--hn-control-h-md)_-_1rem)/2)]',
+    },
+    {
+      edge: 'end',
+      iconOnly: true,
+      size: 'lg',
+      class: '-me-[calc((var(--hn-control-h-lg)_-_1.125rem)/2)]',
+    },
+  ],
+  defaultVariants: { size: 'md', iconOnly: false },
+})
+
 export const buttonIconBox = tv({
   base: 'relative inline-flex shrink-0 items-center justify-center',
   variants: {
@@ -113,3 +220,4 @@ export const buttonIconBox = tv({
 })
 
 export type ButtonVariants = VariantProps<typeof button>
+export type ButtonEdgeVariants = VariantProps<typeof buttonEdge>

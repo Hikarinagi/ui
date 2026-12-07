@@ -70,6 +70,7 @@ import { IconButton } from '@hina-ui/vue'
 | `size`     | `'xs' \| 'sm' \| 'md' \| 'lg'`                        | `'md'`      | 尺寸                               |
 | `type`     | `'button' \| 'submit' \| 'reset'`                     | `'button'`  | 原生 button 类型                   |
 | `pill`     | `boolean`                                             | `false`     | 是否呈圆形                         |
+| `edge`     | `'start' \| 'end'`                                    | —           | 使图标与该侧内容边缘对齐           |
 | `loading`  | `boolean`                                             | `false`     | 是否处于加载状态                   |
 | `disabled` | `boolean`                                             | `false`     | 是否禁用                           |
 | `class`    | `string`                                              | —           | 追加至根元素的类名                 |

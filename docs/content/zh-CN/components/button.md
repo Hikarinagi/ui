@@ -135,6 +135,12 @@ accent 用于主操作，neutral 用于次要操作与取消，danger 用于不�
 
 按钮宽度受限时（例如加上 `max-w-full`），默认插槽里的 `<Text truncate>` 在按钮内以省略号截断。
 
+### 贴齐边缘 {#edge}
+
+`edge="start"` 或 `edge="end"` 在对应一侧加上与行内内边距和边框等宽的负外边距，文字与内容边缘对齐，悬停层保持完整大小。仅图标的按钮取外框与图标之间的距离。适用于所有尺寸，对 `link` 变体不生效。
+
+<Demo name="button/edge" />
+
 ### 作为链接 {#link}
 
 ::: vue
@@ -274,6 +280,7 @@ export function GetStarted() {
 | `iconOnly` | `boolean`                                             | `false`    | 是否为正方形且仅包含图标          |
 | `block`    | `boolean`                                             | `false`    | 是否占满容器宽度                  |
 | `pill`     | `boolean`                                             | `false`    | 是否呈胶囊形                      |
+| `edge`     | `'start' \| 'end'`                                    | —          | 抵消该侧的行内内边距              |
 | `loading`  | `boolean`                                             | `false`    | 是否处于加载状态                  |
 | `disabled` | `boolean`                                             | `false`    | 是否禁用                          |
 | `ripple`   | `boolean`                                             | `true`     | 是否启用按下波纹，link 变体不生效 |

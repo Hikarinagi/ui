@@ -2,7 +2,7 @@
   import { computed, useSlots } from 'vue'
   import { cn } from '../../lib/cn'
   import { useAccessibleName } from '../../lib/a11y'
-  import { button, buttonIconBox, type ButtonVariants } from './button.variants'
+  import { button, buttonEdge, buttonIconBox, type ButtonVariants } from './button.variants'
   import IconSlot from './IconSlot.vue'
   import Ripple from '../ripple/Ripple.vue'
   import Spinner from '../spinner/Spinner.vue'
@@ -21,6 +21,7 @@
         iconOnly?: boolean
         block?: boolean
         pill?: boolean
+        edge?: 'start' | 'end'
         loading?: boolean
         disabled?: boolean
         ripple?: boolean
@@ -81,6 +82,9 @@
           block: props.block,
           pill: props.pill,
         }),
+        props.edge &&
+          props.variant !== 'link' &&
+          buttonEdge({ edge: props.edge, size: props.size, iconOnly: !!props.iconOnly }),
         props.class,
       )
     "

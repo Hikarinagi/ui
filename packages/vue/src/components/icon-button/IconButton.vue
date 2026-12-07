@@ -19,6 +19,7 @@
         size?: ButtonVariants['size']
         type?: 'button' | 'submit' | 'reset'
         pill?: boolean
+        edge?: 'start' | 'end'
         loading?: boolean
         disabled?: boolean
         class?: string
@@ -50,6 +51,7 @@
       :size="props.size"
       :type="props.type"
       :pill="props.pill"
+      :edge="props.edge"
       :loading="props.loading"
       :disabled="props.disabled"
       :aria-label="props.label"
