@@ -621,7 +621,7 @@
     "          \"取消\"",
     "        <!--v-if-->",
     "        <!--v-if-->",
-    "      <button type=\"button\" class=\"hn-interactive relative isolate inline-flex shrink-0 items-center justify-center gap-[var(--hn-control-gap)] rounded-md border border-transparent font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 hn-state-layer h-[var(--hn-control-h-sm)] px-[var(--hn-control-px-sm)] text-sm [&_svg]:size-3.5 bg-accent text-accent-on\" disabled=\"\" aria-busy=\"true\" data-loading=\"\">",
+    "      <button type=\"button\" class=\"hn-interactive relative isolate inline-flex shrink-0 items-center justify-center gap-[var(--hn-control-gap)] rounded-md border border-transparent font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 hn-state-layer h-[var(--hn-control-h-sm)] px-[var(--hn-control-px-sm)] text-sm [&_svg]:size-3.5 bg-accent text-accent-on\" aria-busy=\"true\" data-loading=\"\" data-disabled=\"\" aria-disabled=\"true\">",
     "        <div aria-hidden=\"true\" class=\"hn-ripple\">",
     "          <div class=\"hn-ripple-surface\">",
     "        <!--v-if-->",
