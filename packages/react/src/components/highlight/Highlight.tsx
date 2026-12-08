@@ -1,11 +1,11 @@
 'use client'
 
 import { motion, type HTMLMotionProps } from 'motion/react'
-import type { Ref } from 'react'
+import type { HTMLAttributes, Ref } from 'react'
 import { cn } from '../../lib/cn'
 import { useHighlightMotion } from './hooks/useHighlightMotion'
 
-export interface HighlightProps extends Omit<HTMLMotionProps<'div'>, 'id' | 'ref'> {
+export interface HighlightProps extends Omit<HTMLAttributes<HTMLElement>, 'id'> {
   id?: string
   axis?: 'x' | 'y' | 'both'
   as?: 'div' | 'li'
@@ -32,7 +32,7 @@ export function Highlight({
       data-hn-highlight=""
       transition={transition}
       transformTemplate={transformTemplate}
-      {...attrs}
+      {...(attrs as HTMLMotionProps<'div'>)}
       className={cn('pointer-events-none', className)}
     />
   )
