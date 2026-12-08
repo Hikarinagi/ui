@@ -1,5 +1,40 @@
 # @hina-ui/react
 
+## [1.7.17](https://github.com/Hikarinagi/ui/compare/@hina-ui/react@1.7.16...@hina-ui/react@1.7.17) (2026-12-08)
+
+### Added
+
+- **CardLink** Add CardLink, a whole-card click layer: a click anywhere on the nearest Card follows the link, while buttons, links and form controls inside the card keep working on their own.
+- **HoverCard** Add collisionPadding, the minimum distance between the card and the viewport edge, defaulting to 8 pixels.
+- **Combobox** Add an empty prop for the message shown when nothing matches, also on MultiCombobox.
+- **Button** Add an edge prop (start or end) that cancels the inline padding on that side, lining a ghost button's label or an IconButton's icon up with the content edge.
+- **Table** Read the inline padding of the first and last columns from --hn-table-edge and the secondary header corners from --hn-table-head-radius. A Table in an unpadded Panel body lines its first and last columns up with the panel padding and squares its header corners.
+- **Prose** Add an html prop that renders an HTML string as the content, including during server-side rendering.
+- **Drawer** Add modal. With modal set to false the drawer opens without a scrim, scroll lock or focus trap, and presses outside do not close it.
+- **Splitter** Add sizeUnit to SplitterPanel for pixel sizes, collapse, expand and resize events, and an exposed collapse(), expand(), resize(), getSize() and isCollapsed().
+- **Drawer** Add an escapeKeyDown event; calling preventDefault() keeps the drawer open.
+- **Text** Add inherit to tone and weight: a nested Text with them keeps the parent's colour and weight. Add a bold weight and the --hn-weight-bold token.
+
+### Changed
+
+- **Splitter** The SplitterPanel ref is now a SplitterPanelExpose handle; read the root element from its element property.
+- **Highlight** HighlightProps now extends HTML attributes instead of Motion's HTMLMotionProps, matching the Vue component. The published types no longer import motion, so projects with skipLibCheck: false type-check again with csstype 3.2.4. Motion-only props such as initial or whileHover are no longer accepted.
+
+### Fixed
+
+- **Button** Keep focus on a button while it is loading: loading now sets aria-disabled instead of the native disabled attribute, and the button stays in the tab order while clicks, keyboard activation and form submission are still blocked.
+- **Lightbox** Keep focus inside the preview and the arrow keys working after the focused previous, next or toolbar button becomes disabled.
+- **Popover** Stop inserting tabbable focus guards into the page while a non-modal Popover is open.
+- **Collapsible** Clip the content only while it opens or closes, so focus rings and shadows of its children are no longer cut off once it is open. Accordion content behaves the same.
+- **asChild** Fix asChild components failing to render in a Next.js dev server when a server-rendered child arrives as a lazy reference that resolves to another one.
+- **Splitter** Collapsing or expanding a pane with Enter on the divider now fires the collapse and expand events, updates its collapsed state and restores the size it had before collapsing.
+- **Lightbox** Paint the first frame of the open morph at the thumbnail instead of skipping it.
+- **Select** Stop rendering every option while the list is closed; the hidden native select now takes its options from options.
+- **Highlight** Stop an x- or y-constrained highlight from throwing when a parent layout animation starts from zero size, which halted every motion animation on the page.
+- **Lightbox** Start and end the open and close morph on the thumbnail's visible crop, following its computed object-fit and object-position instead of a centred crop.
+- **Splitter** Measure pixel panes and drags against the space left after the dividers: a 200px pane renders 200px wide and a drag follows the pointer exactly.
+- **Splitter** Render pixel panes at their pixel size in server-rendered markup and before the first measurement.
+
 ## [1.7.16](https://github.com/Hikarinagi/ui/compare/@hina-ui/react@1.7.15...@hina-ui/react@1.7.16) (2026-10-19)
 
 ### Fixed
