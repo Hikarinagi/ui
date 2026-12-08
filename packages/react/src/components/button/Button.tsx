@@ -6,7 +6,7 @@ import { useAccessibleName } from '../../lib/a11y'
 import { hasContent } from '../../lib/content'
 import { Primitive, type PrimitiveProps } from '../../lib/primitive'
 import { Transition } from '../../lib/transition/Transition'
-import { button, buttonIconBox, type ButtonVariants } from './button.variants'
+import { button, buttonEdge, buttonIconBox, type ButtonVariants } from './button.variants'
 import { IconSlot } from './IconSlot'
 import { Ripple } from '../ripple/Ripple'
 import { Spinner } from '../spinner/Spinner'
@@ -23,6 +23,7 @@ export interface ButtonProps
   iconOnly?: boolean
   block?: boolean
   pill?: boolean
+  edge?: 'start' | 'end'
   loading?: boolean
   disabled?: boolean
   ripple?: boolean
@@ -42,6 +43,7 @@ export function Button({
   iconOnly,
   block,
   pill,
+  edge,
   loading,
   disabled,
   ripple = true,
@@ -61,11 +63,14 @@ export function Button({
   const spinnerSize = size === 'lg' ? 'md' : 'sm'
   const iconBox = buttonIconBox({ size })
 
-  const nativeAttrs = isNativeButton
-    ? { type, disabled: isDisabled }
-    : isDisabled
-      ? { 'data-disabled': '', 'aria-disabled': true, tabIndex: -1 }
-      : undefined
+  const busy = !!loading && !disabled
+  const nativeAttrs = busy
+    ? { ...(isNativeButton ? { type } : null), 'data-disabled': '', 'aria-disabled': true }
+    : isNativeButton
+      ? { type, disabled }
+      : disabled
+        ? { 'data-disabled': '', 'aria-disabled': true, tabIndex: -1 }
+        : undefined
 
   function guard(event: MouseEvent<HTMLElement>) {
     if (isDisabled) {
@@ -85,7 +90,11 @@ export function Button({
       aria-busy={loading || undefined}
       data-loading={loading ? '' : undefined}
       {...attrs}
-      className={cn(button({ variant, tone, size, iconOnly, block, pill }), className)}
+      className={cn(
+        button({ variant, tone, size, iconOnly, block, pill }),
+        edge && variant !== 'link' && buttonEdge({ edge, size, iconOnly: !!iconOnly }),
+        className,
+      )}
       onClickCapture={guard}
     >
       {asChild ? (

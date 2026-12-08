@@ -37,9 +37,19 @@ describe('Text', () => {
     expect(mount(<Text tone="disabled" />).classes()).toContain('text-disabled')
   })
 
-  it('weight 只有三档', () => {
+  it('weight 四档并可继承父级', () => {
     expect(mount(<Text weight="medium" />).classes()).toContain('font-medium')
     expect(mount(<Text weight="semibold" />).classes()).toContain('font-semibold')
+    expect(mount(<Text weight="bold" />).classes()).toContain('font-bold')
+    const inherit = mount(<Text weight="inherit" />).classes()
+    expect(inherit).toContain('[font-weight:inherit]')
+    expect(inherit.some(name => /^font-(normal|medium|semibold|bold)$/.test(name))).toBe(false)
+  })
+
+  it('tone="inherit" 继承父级颜色,不输出语义色', () => {
+    const classes = mount(<Text tone="inherit" />).classes()
+    expect(classes).toContain('text-inherit')
+    expect(classes).not.toContain('text-fg')
   })
 
   it('truncate 单行截断', () => {

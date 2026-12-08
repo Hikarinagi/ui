@@ -85,7 +85,7 @@ accent 用于主操作，neutral 用于次要操作与取消，danger 用于不�
 
 ### 状态 {#states}
 
-设置 `loading` 显示加载指示器并阻止点击，设置 `disabled` 禁用按钮。
+设置 `loading` 显示加载指示器，并拦截点击、键盘激活与表单提交，按钮保留焦点并留在 Tab 序列中；设置 `disabled` 禁用按钮。
 
 <Playground
   name="Button"
@@ -134,6 +134,12 @@ accent 用于主操作，neutral 用于次要操作与取消，danger 用于不�
 />
 
 按钮宽度受限时（例如加上 `max-w-full`），默认插槽里的 `<Text truncate>` 在按钮内以省略号截断。
+
+### 贴齐边缘 {#edge}
+
+`edge="start"` 或 `edge="end"` 在对应一侧加上与行内内边距和边框等宽的负外边距，文字与内容边缘对齐，悬停层保持完整大小。仅图标的按钮取外框与图标之间的距离。适用于所有尺寸，对 `link` 变体不生效。
+
+<Demo name="button/edge" />
 
 ### 作为链接 {#link}
 
@@ -236,17 +242,17 @@ export function GetStarted() {
 
 ### 状态属性 {#state-attrs}
 
-渲染为原生 `button` 时直接使用原生的 `disabled`。渲染为其他元素时不具备原生的禁用语义，改由以下属性表示状态。
+原生 `button` 设置 `disabled` 时使用原生的 `disabled`。加载中的按钮以及其他元素由以下属性表示状态。
 
-| 属性            | 含义                         |
-| --------------- | ---------------------------- |
-| `data-loading`  | 加载中                       |
-| `aria-busy`     | 加载中，供屏幕阅读器播报     |
-| `data-disabled` | 不可用                       |
-| `aria-disabled` | 不可用，供屏幕阅读器播报     |
-| `tabindex="-1"` | 不可用，键盘不会聚焦到该按钮 |
+| 属性            | 含义                                   |
+| --------------- | -------------------------------------- |
+| `data-loading`  | 加载中                                 |
+| `aria-busy`     | 加载中，供屏幕阅读器播报               |
+| `data-disabled` | 加载中或不可用                         |
+| `aria-disabled` | 加载中或不可用，供屏幕阅读器播报       |
+| `tabindex="-1"` | 不可用的非 `button` 元素，键盘不会聚焦 |
 
-加载中的按钮同样视为不可用。
+加载中的按钮不使用原生禁用：它保留焦点并留在 Tab 序列中。
 
 ### 悬停与按下 {#interaction}
 
@@ -257,7 +263,7 @@ export function GetStarted() {
 ## 无障碍 {#a11y}
 
 - 仅包含图标的按钮必须提供无障碍名称，未提供时开发环境将输出告警。建议直接使用 `IconButton`。
-- 加载中的按钮带有 `aria-busy`，屏幕阅读器会播报忙碌状态。
+- 加载中的按钮带有 `aria-busy` 与 `aria-disabled`，屏幕阅读器会播报忙碌与不可用状态。加载期间焦点保留在按钮上。
 
 ## API {#api}
 
@@ -274,6 +280,7 @@ export function GetStarted() {
 | `iconOnly` | `boolean`                                             | `false`    | 是否为正方形且仅包含图标          |
 | `block`    | `boolean`                                             | `false`    | 是否占满容器宽度                  |
 | `pill`     | `boolean`                                             | `false`    | 是否呈胶囊形                      |
+| `edge`     | `'start' \| 'end'`                                    | —          | 抵消该侧的行内内边距              |
 | `loading`  | `boolean`                                             | `false`    | 是否处于加载状态                  |
 | `disabled` | `boolean`                                             | `false`    | 是否禁用                          |
 | `ripple`   | `boolean`                                             | `true`     | 是否启用按下波纹，link 变体不生效 |

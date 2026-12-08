@@ -58,7 +58,12 @@ function positionAxes(value: string) {
   return axes
 }
 
-function positionAxis(value: string) {
+export interface PositionAxis {
+  ratio: number
+  offset: number
+}
+
+function positionAxis(value: string): PositionAxis | null {
   const body = value.startsWith('calc(') && value.endsWith(')') ? value.slice(5, -1) : value
   let ratio = 0
   let offset = 0
@@ -74,12 +79,13 @@ function positionAxis(value: string) {
   return { ratio, offset }
 }
 
-function settleOrigin(
-  axis: { ratio: number; offset: number },
-  box: number,
-  from: number,
-  to: number,
-) {
+export function objectPositionAxes(value: string): [PositionAxis, PositionAxis] | null {
+  const axes = positionAxes(value).map(positionAxis)
+  const [x, y] = axes
+  return axes.length === 2 && x && y ? [x, y] : null
+}
+
+function settleOrigin(axis: PositionAxis, box: number, from: number, to: number) {
   const scale = to / from
   if (Math.abs(scale - 1) < 1e-9) return axis.ratio * box + axis.offset
   const start = axis.ratio * (box - from) + axis.offset
@@ -98,9 +104,9 @@ export function settleScale(input: {
   if (fit !== 'contain' && fit !== 'scale-down') return null
   if (!box.width || !box.height || !image.width || !image.height) return null
   if (!thumb.width || !thumb.height) return null
-  const axes = positionAxes(input.position).map(positionAxis)
+  const axes = objectPositionAxes(input.position)
+  if (!axes) return null
   const [x, y] = axes
-  if (axes.length !== 2 || !x || !y) return null
 
   let scale = Math.min(box.width / image.width, box.height / image.height)
   if (fit === 'scale-down') scale = Math.min(scale, 1)

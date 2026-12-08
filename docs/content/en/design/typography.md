@@ -33,7 +33,7 @@ Use `--hn-text-*` and `--hn-leading-*`, or the matching `text-*` utilities. Use 
 
 ## Weights and monospaced text {#weight}
 
-Hina provides normal (400), medium (500) and semibold (600) weights. Override `--hn-font-sans` and `--hn-font-mono` to customize fonts, and load the weights you use instead of relying on synthetic bold.
+Hina provides normal (400), medium (500), semibold (600) and bold (700) weights. Override `--hn-font-sans` and `--hn-font-mono` to customize fonts, and load the weights you use instead of relying on synthetic bold.
 
 Use [Code](/components/code) for inline code and [CodeBlock](/components/code-block) for blocks. Add `tabular-nums` to numeric columns to align digits without changing all the text to a monospaced font.
 

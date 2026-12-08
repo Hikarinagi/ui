@@ -1,5 +1,5 @@
 import { assert } from './assert'
-import { getPanelGroupElement, getResizeHandleElement } from './dom'
+import { getPanelGroupElement, getPanelSpaceInPixels, getResizeHandleElement } from './dom'
 import { getResizeEventCursorPosition, isKeyDown } from './events'
 import type { Direction, DragState, PanelData, ResizeEvent } from './types'
 
@@ -20,9 +20,13 @@ function calculateDragOffsetPercentage(
   const groupElement = getPanelGroupElement(groupId, panelGroupElement)
   assert(groupElement)
   const groupRect = groupElement.getBoundingClientRect()
-  const groupSizeInPixels = isHorizontal ? groupRect.width : groupRect.height
+  const scale =
+    (isHorizontal
+      ? groupRect.width / groupElement.offsetWidth
+      : groupRect.height / groupElement.offsetHeight) || 1
+  const panelSpace = getPanelSpaceInPixels(groupElement, direction) * scale
   const offsetPixels = cursorPosition - initialCursorPosition
-  const offsetPercentage = (offsetPixels / groupSizeInPixels) * 100
+  const offsetPercentage = panelSpace > 0 ? (offsetPixels / panelSpace) * 100 : 0
   return offsetPercentage
 }
 

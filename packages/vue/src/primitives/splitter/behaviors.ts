@@ -9,8 +9,6 @@ import {
   getResizeHandleElementsForGroup,
   getResizeHandlePanelIds,
 } from '../../../../shared/src/primitives/splitter/dom'
-import { adjustLayoutByDelta } from '../../../../shared/src/primitives/splitter/layout'
-import { determinePivotIndices } from '../../../../shared/src/primitives/splitter/pivot'
 import type { PanelData, ResizeHandler } from '../../../../shared/src/primitives/splitter/types'
 
 export interface EagerValues {
@@ -24,15 +22,17 @@ export function useWindowSplitterPanelGroupBehavior({
   groupId,
   layout,
   panelGroupElement,
-  setLayout,
   getPanelDataWithPercentConstraints,
+  collapsePanel,
+  expandPanel,
 }: {
   eagerValuesRef: Ref<EagerValues>
   groupId: string
   layout: Ref<number[]>
   panelGroupElement: Ref<ParentNode | null | undefined>
-  setLayout: (value: number[]) => void
   getPanelDataWithPercentConstraints: () => PanelData[] | null
+  collapsePanel: (panelData: PanelData) => void
+  expandPanel: (panelData: PanelData) => void
 }) {
   watchEffect(onCleanup => {
     const groupElement = panelGroupElement.value
@@ -99,18 +99,11 @@ export function useWindowSplitterPanelGroupBehavior({
         const panelData = panels[index]
         assert(panelData)
         const size = layout.value[index]
-        const { collapsedSize = 0, collapsible, minSize = 0 } = panelData.constraints
-        if (size == null || !collapsible) return
-        const nextLayout = adjustLayoutByDelta({
-          delta: fuzzyNumbersEqual(size, collapsedSize)
-            ? minSize - collapsedSize
-            : collapsedSize - size,
-          layout: layout.value,
-          panelConstraints: panels.map(panel => panel.constraints),
-          pivotIndices: determinePivotIndices(groupId, handleId, groupElement),
-          trigger: 'keyboard',
-        })
-        if (layout.value !== nextLayout) setLayout(nextLayout)
+        const { collapsedSize = 0, collapsible } = panelData.constraints
+        const original = panelDataArray.find(panel => panel.id === panelData.id)
+        if (size == null || !collapsible || !original) return
+        if (fuzzyNumbersEqual(size, collapsedSize)) expandPanel(original)
+        else collapsePanel(original)
       }
       handle.addEventListener('keydown', onKeyDown)
       return () => handle.removeEventListener('keydown', onKeyDown)

@@ -118,10 +118,12 @@
   from {
     height: 0;
     margin-block-end: calc(var(--hn-collapse-gap, 0px) * -1);
+    overflow: clip;
   }
   to {
     height: var(--hn-collapse-h, auto);
     margin-block-end: 0;
+    overflow: clip;
   }
 }
 
@@ -129,10 +131,12 @@
   from {
     height: var(--hn-collapse-h, auto);
     margin-block-end: 0;
+    overflow: clip;
   }
   to {
     height: 0;
     margin-block-end: calc(var(--hn-collapse-gap, 0px) * -1);
+    overflow: clip;
   }
 }
 
@@ -517,7 +521,6 @@
 }
 
 @utility hn-anim-collapse {
-  overflow: clip;
   &[data-state='open'] {
     animation: hn-collapse-in var(--hn-duration-base) var(--hn-ease-move);
   }

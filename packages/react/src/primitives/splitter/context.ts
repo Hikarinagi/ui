@@ -11,11 +11,14 @@ import type {
 } from '../../../../shared/src/primitives/splitter/types'
 
 export interface PanelGroupApi {
+  collapsePanel: (panelData: PanelData) => void
+  expandPanel: (panelData: PanelData) => void
+  getPanelSize: (panelData: PanelData) => number
   getPanelStyle: (
     panelData: PanelData,
     defaultSize: number | undefined,
   ) => {
-    flexBasis: number
+    flexBasis: number | string
     flexGrow: string
     flexShrink: number
     overflow: 'hidden'

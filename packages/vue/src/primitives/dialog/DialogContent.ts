@@ -13,6 +13,7 @@ import {
 } from 'vue'
 import {
   createNonModalOutsideTracker,
+  focusMovedAway,
   isContextPointerDown,
 } from '../../../../shared/src/primitives/dialog'
 import { Presence } from '../presence'
@@ -107,7 +108,8 @@ const DialogContentNonModal = defineComponent({
       () => props.present,
       (isPresent, wasPresent) => {
         if (!isPresent && wasPresent) {
-          if (!outside.interacted) rootContext.triggerElement.value?.focus()
+          if (!outside.interacted && !focusMovedAway(rootContext.contentElement.value))
+            rootContext.triggerElement.value?.focus()
           outside.reset()
         }
       },
@@ -115,7 +117,8 @@ const DialogContentNonModal = defineComponent({
 
     const onCloseAutoFocus = (event: Event) => {
       if (!event.defaultPrevented) {
-        if (!outside.interacted) rootContext.triggerElement.value?.focus()
+        if (!outside.interacted && !focusMovedAway(rootContext.contentElement.value))
+          rootContext.triggerElement.value?.focus()
         event.preventDefault()
       }
       outside.reset()

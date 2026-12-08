@@ -4,7 +4,7 @@ export const tableWrapper = tv({
   base: [
     'max-w-full rounded-lg',
     '[&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h)',
-    '[&_caption>span]:sticky [&_caption>span]:start-[0.75em] [&_caption>span]:inline-block',
+    '[&_caption>span]:sticky [&_caption>span]:start-(--hn-table-edge,0.75em) [&_caption>span]:inline-block',
     '[&_tbody_tr:last-child_td]:border-b-0',
   ],
   variants: {
@@ -12,7 +12,7 @@ export const tableWrapper = tv({
       primary:
         'bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)]',
       secondary:
-        '[&_thead_th]:bg-inset [&_thead_th:first-child]:rounded-ss-md [&_thead_th:last-child]:rounded-se-md [--hn-table-bg:var(--hn-bg-canvas)] [--hn-table-head-bg:var(--hn-bg-inset)]',
+        '[&_thead_th]:bg-inset [&_thead_th:first-child]:rounded-ss-(--hn-table-head-radius,var(--radius-md)) [&_thead_th:last-child]:rounded-se-(--hn-table-head-radius,var(--radius-md)) [--hn-table-bg:var(--hn-bg-canvas)] [--hn-table-head-bg:var(--hn-bg-inset)]',
     },
     hover: {
       true: '[&_tbody_tr]:hn-state-layer',

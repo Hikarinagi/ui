@@ -140,6 +140,21 @@
     motion.reset(rotation.rotationOf(props.items[to]))
   })
 
+  function keepFocus() {
+    const stage = stageEl.value
+    if (!stage || phase.current() !== 'open') return
+    const active = document.activeElement
+    const lost =
+      !active || active === document.body || (stage.contains(active) && active.matches(':disabled'))
+    if (lost) stage.focus({ preventScroll: true })
+  }
+
+  watch(
+    () => [index.value, zoom.zoomed.value, zoom.canZoomIn.value, zoom.atOriginal.value],
+    keepFocus,
+    { flush: 'post' },
+  )
+
   watch(count, () => {
     const clamped = clampIndex(index.value, count.value)
     if (clamped !== index.value) index.value = clamped

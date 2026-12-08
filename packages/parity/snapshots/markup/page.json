@@ -74,7 +74,7 @@
     "  <!--]-->"
   ],
   "basic demo": [
-    "<div class=\"bg-surface border-line block rounded-lg border shadow-sm w-full overflow-hidden\">",
+    "<div class=\"bg-surface border-line hn-link-box block rounded-lg border shadow-sm w-full overflow-hidden\">",
     "  <!--[-->",
     "  <div class=\"mx-auto w-full px-4 sm:px-6 max-w-3xl py-8\">",
     "    <!--[-->",

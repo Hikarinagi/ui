@@ -68,6 +68,7 @@ export interface MultiComboboxProps<T extends SelectOption = SelectOption> exten
   onOpenChange?: (open: boolean) => void
   onClear?: () => void
   renderOption?: (props: { option: T }) => ReactNode
+  empty?: ReactNode
   ref?: Ref<HTMLInputElement>
   [attribute: `data-${string}`]: string | undefined
 }
@@ -96,6 +97,7 @@ export function MultiCombobox<T extends SelectOption = SelectOption>({
   onOpenChange,
   onClear,
   renderOption,
+  empty,
   className,
   onKeyDown,
   ref,
@@ -237,6 +239,7 @@ export function MultiCombobox<T extends SelectOption = SelectOption>({
         keyboard={keyboard}
         virtualize={virtualize}
         renderOption={renderOption}
+        empty={empty}
       />
     </ComboboxRoot>
   )

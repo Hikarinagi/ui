@@ -76,6 +76,30 @@ Row height comes from the density tokens, so setting `data-density="compact"` on
 
 <Demo name="table/density" />
 
+### Edge padding {#edge}
+
+The inline padding of the first and last columns reads `--hn-table-edge`, defaulting to `0.75em`, and the header corners of the `secondary` variant read `--hn-table-head-radius`. An unpadded `Panel` body sets the padding to the panel padding and the corners to `0px`; set them on any container to line the table up with surrounding content.
+
+::: vue
+
+```vue
+<Card :padded="false" class="[--hn-table-edge:var(--hn-panel-p)] [--hn-table-head-radius:0px]">
+  <Table variant="secondary">…</Table>
+</Card>
+```
+
+:::
+
+::: react
+
+```tsx
+<Card padded={false} className="[--hn-table-edge:var(--hn-panel-p)] [--hn-table-head-radius:0px]">
+  <Table variant="secondary">…</Table>
+</Card>
+```
+
+:::
+
 ## Accessibility {#a11y}
 
 - The structure uses native table elements, so screen readers can navigate by row and column and announce the current position.

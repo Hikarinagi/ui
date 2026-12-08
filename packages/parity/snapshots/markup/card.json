@@ -1,0 +1,42 @@
+{
+  "default": [
+    "<div class=\"bg-surface border-line hn-link-box block rounded-lg border shadow-sm p-[var(--hn-panel-p)]\">",
+    "  <!--[-->",
+    "  \"内容\"",
+    "  <!--]-->"
+  ],
+  "unpadded": [
+    "<article class=\"bg-surface border-line hn-link-box block rounded-lg border shadow-sm overflow-hidden\">",
+    "  <!--[-->",
+    "  \"内容\"",
+    "  <!--]-->"
+  ],
+  "with a card link and a button": [
+    "<div class=\"bg-surface border-line hn-link-box block rounded-lg border shadow-sm p-[var(--hn-panel-p)]\">",
+    "  <!--[-->",
+    "  <h3>",
+    "    <a data-hn-card-link=\"\" class=\"hn-card-link\" href=\"/reports/q3\">",
+    "      <!--[-->",
+    "      \"季度报告\"",
+    "      <!--]-->",
+    "  <button type=\"button\">",
+    "    \"下载\"",
+    "  <!--]-->"
+  ],
+  "card link as a button with merged class": [
+    "<div class=\"bg-surface border-line hn-link-box block rounded-lg border shadow-sm p-[var(--hn-panel-p)]\">",
+    "  <!--[-->",
+    "  <button data-hn-card-link=\"\" class=\"hn-card-link font-medium\" type=\"button\">",
+    "    <!--[-->",
+    "    \"打开\"",
+    "    <!--]-->",
+    "  <!--]-->"
+  ],
+  "card link as child": [
+    "<div class=\"bg-surface border-line hn-link-box block rounded-lg border shadow-sm p-[var(--hn-panel-p)]\">",
+    "  <!--[-->",
+    "  <a data-hn-card-link=\"\" class=\"hn-card-link\" href=\"/reports/q3\">",
+    "    \"季度报告\"",
+    "  <!--]-->"
+  ]
+}

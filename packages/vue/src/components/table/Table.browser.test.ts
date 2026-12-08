@@ -8,6 +8,7 @@ import TableRow from './TableRow.vue'
 import TableHead from './TableHead.vue'
 import TableCell from './TableCell.vue'
 import Prose from '../prose/Prose.vue'
+import Panel from '../panel/Panel.vue'
 import '../../../test/browser.css'
 
 let mounted: VueWrapper[] = []
@@ -285,5 +286,54 @@ describe('table · 样式表族', () => {
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(
       document.documentElement.clientWidth + 1,
     )
+  })
+
+  it('无内边距的 Panel 里,首列与末列的内边距取面板内边距,与标题对齐', async () => {
+    const w = mount(
+      defineComponent({
+        setup: () => () =>
+          h(Panel, { title: '成员', padded: false }, () =>
+            h(Table, { variant: 'secondary', caption: '对照' }, () => [
+              h(TableHeader, () => [
+                h(TableRow, () => [h(TableHead, () => '名称'), h(TableHead, () => '角色')]),
+              ]),
+              h(TableBody, () => [
+                h(TableRow, () => [h(TableCell, () => '甲'), h(TableCell, () => '乙')]),
+              ]),
+            ]),
+          ),
+      }),
+      { attachTo: attach(480) },
+    )
+    mounted.push(w)
+    const panel = w.element as HTMLElement
+    const heading = panel.querySelector('h2')!
+    const cells = Array.from(panel.querySelectorAll<HTMLElement>('th, td'))
+    const { left, right } = panel.getBoundingClientRect()
+    const panelPadding = heading.getBoundingClientRect().left - left - 1
+    expect(panelPadding).toBeGreaterThan(12)
+    for (const cell of cells.filter((_, index) => index % 2 === 0)) {
+      expect(getComputedStyle(cell).paddingLeft).toBe(`${panelPadding}px`)
+      expect(cell.getBoundingClientRect().left).toBeCloseTo(left + 1, 0)
+    }
+    for (const cell of cells.filter((_, index) => index % 2 === 1)) {
+      expect(getComputedStyle(cell).paddingRight).toBe(`${panelPadding}px`)
+      expect(cell.getBoundingClientRect().right).toBeCloseTo(right - 1, 0)
+    }
+    const caption = panel.querySelector('caption')!
+    expect(caption.querySelector('span')!.getBoundingClientRect().left).toBeCloseTo(
+      left + 1 + panelPadding,
+      0,
+    )
+    expect(getComputedStyle(cells[0]!).borderStartStartRadius).toBe('0px')
+    expect(getComputedStyle(cells[1]!).borderStartEndRadius).toBe('0px')
+
+    const standalone = mount(Table, {
+      slots: { default: () => h(TableBody, () => [h(TableRow, () => [h(TableCell, () => '甲')])]) },
+      attachTo: attach(),
+    })
+    mounted.push(standalone)
+    const cell = standalone.element.querySelector('td')!
+    expect(getComputedStyle(cell).paddingLeft).toBe('10.5px')
   })
 })

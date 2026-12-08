@@ -19,6 +19,7 @@ import {
 import { debounce } from '../../../../shared/src/primitives/splitter/debounce'
 import {
   getPanelGroupElement,
+  getPanelSpaceInPixels,
   getResizeHandleElement,
   getResizeHandleElementsForGroup,
   getResizeHandlePanelIds,
@@ -128,9 +129,8 @@ function createPanelGroup(
   function getGroupSizeInPixels() {
     if (store.groupSizeInPixels != null) return store.groupSizeInPixels
     const el = element.current
-    if (el && el instanceof HTMLElement) {
-      const rect = el.getBoundingClientRect()
-      const size = settings().direction === 'horizontal' ? rect.width : rect.height
+    if (el && el instanceof HTMLElement && el.isConnected) {
+      const size = getPanelSpaceInPixels(el, settings().direction)
       if (!Number.isNaN(size)) {
         store.groupSizeInPixels = size
         return size
@@ -208,6 +208,7 @@ function createPanelGroup(
     const panelIndex = findPanelDataIndex(panelDataArray, panelData)
     return computePanelFlexBoxStyle({
       defaultSize,
+      sizeUnit: panelData.constraints.sizeUnit,
       dragState: store.dragState,
       layout: store.layout,
       panelData: panelDataArray,
@@ -339,16 +340,21 @@ function createPanelGroup(
   }
 
   function resizePanel(panelData: PanelData, unsafePanelSize: number) {
-    const { layout: prevLayout, panelDataArray } = store.eager
-    const panelConstraintsArray = getPanelConstraintsInPercent()
-    if (!panelConstraintsArray) return
-    const panelIndex = findPanelDataIndex(panelDataArray, panelData)
     const panelUnit = panelData.constraints.sizeUnit ?? '%'
     let sizeInPercent = unsafePanelSize
     if (panelUnit === 'px') {
       const groupSize = getGroupSizeInPixels()
-      if (groupSize != null) sizeInPercent = (unsafePanelSize / groupSize) * 100
+      if (groupSize == null) return
+      sizeInPercent = (unsafePanelSize / groupSize) * 100
     }
+    resizePanelToPercent(panelData, sizeInPercent)
+  }
+
+  function resizePanelToPercent(panelData: PanelData, sizeInPercent: number) {
+    const { layout: prevLayout, panelDataArray } = store.eager
+    const panelConstraintsArray = getPanelConstraintsInPercent()
+    if (!panelConstraintsArray) return
+    const panelIndex = findPanelDataIndex(panelDataArray, panelData)
     const { panelSize, pivotIndices } = panelDataHelper(
       panelDataArray,
       panelData,
@@ -366,6 +372,80 @@ function createPanelGroup(
       trigger: 'imperative-api',
     })
     if (!compareLayouts(prevLayout, nextLayout)) commitLayout(nextLayout, panelDataArray)
+  }
+
+  function collapsePanel(panelData: PanelData) {
+    const { layout: prevLayout, panelDataArray } = store.eager
+    if (!panelData.constraints.collapsible) return
+    const panelConstraintsArray = getPanelConstraintsInPercent()
+    if (!panelConstraintsArray) return
+    const {
+      collapsedSize = 0,
+      panelSize,
+      pivotIndices,
+    } = panelDataHelper(panelDataArray, panelData, prevLayout, panelConstraintsArray)
+    assert(panelSize != null, `Panel size not found for panel "${panelData.id}"`)
+    if (panelSize === collapsedSize) return
+    const sizeUnit = panelData.constraints.sizeUnit ?? '%'
+    const groupSize = getGroupSizeInPixels()
+    const sizeBeforeCollapse =
+      sizeUnit === 'px' && groupSize ? (panelSize / 100) * groupSize : panelSize
+    store.panelSizeBeforeCollapse.set(panelData.id, sizeBeforeCollapse)
+    const isLastPanel = findPanelDataIndex(panelDataArray, panelData) === panelDataArray.length - 1
+    const delta = isLastPanel ? panelSize - collapsedSize : collapsedSize - panelSize
+    const nextLayout = adjustLayoutByDelta({
+      delta,
+      layout: prevLayout,
+      panelConstraints: panelConstraintsArray,
+      pivotIndices,
+      trigger: 'imperative-api',
+    })
+    if (!compareLayouts(prevLayout, nextLayout)) commitLayout(nextLayout, panelDataArray)
+  }
+
+  function expandPanel(panelData: PanelData) {
+    const { layout: prevLayout, panelDataArray } = store.eager
+    if (!panelData.constraints.collapsible) return
+    const panelConstraintsArray = getPanelConstraintsInPercent()
+    if (!panelConstraintsArray) return
+    const {
+      collapsedSize = 0,
+      panelSize = 0,
+      minSize = 0,
+      pivotIndices,
+    } = panelDataHelper(panelDataArray, panelData, prevLayout, panelConstraintsArray)
+    if (fuzzyCompareNumbers(panelSize, collapsedSize) > 0) return
+    const prevPanelSize = store.panelSizeBeforeCollapse.get(panelData.id)
+    const sizeUnit = panelData.constraints.sizeUnit ?? '%'
+    const groupSize = getGroupSizeInPixels()
+    const restoredSize =
+      sizeUnit === 'px' && groupSize
+        ? prevPanelSize != null
+          ? (prevPanelSize / groupSize) * 100
+          : null
+        : prevPanelSize
+    const baseSize = restoredSize != null && restoredSize >= minSize ? restoredSize : minSize
+    const isLastPanel = findPanelDataIndex(panelDataArray, panelData) === panelDataArray.length - 1
+    const delta = isLastPanel ? panelSize - baseSize : baseSize - panelSize
+    const nextLayout = adjustLayoutByDelta({
+      delta,
+      layout: prevLayout,
+      panelConstraints: panelConstraintsArray,
+      pivotIndices,
+      trigger: 'imperative-api',
+    })
+    if (!compareLayouts(prevLayout, nextLayout)) commitLayout(nextLayout, panelDataArray)
+  }
+
+  function getPanelSize(panelData: PanelData) {
+    const { layout, panelDataArray } = store.eager
+    const { panelSize } = panelDataHelper(panelDataArray, panelData, layout)
+    assert(panelSize != null, `Panel size not found for panel "${panelData.id}"`)
+    if ((panelData.constraints.sizeUnit ?? '%') === 'px') {
+      const groupSize = getGroupSizeInPixels()
+      if (groupSize != null) return (panelSize / 100) * groupSize
+    }
+    return panelSize
   }
 
   function isPanelCollapsed(panelData: PanelData) {
@@ -406,11 +486,11 @@ function createPanelGroup(
     const nextMaxSize = nextConstraints?.maxSize ?? 100
     const nextMinSize = nextConstraints?.minSize ?? 0
     if (nextConstraints?.collapsible && isPanelCollapsed(panelData)) {
-      if (prevPanelSize !== nextCollapsedSize) resizePanel(panelData, nextCollapsedSize)
+      if (prevPanelSize !== nextCollapsedSize) resizePanelToPercent(panelData, nextCollapsedSize)
     } else if ((prevPanelSize as number) < nextMinSize) {
-      resizePanel(panelData, nextMinSize)
+      resizePanelToPercent(panelData, nextMinSize)
     } else if ((prevPanelSize as number) > nextMaxSize) {
-      resizePanel(panelData, nextMaxSize)
+      resizePanelToPercent(panelData, nextMaxSize)
     }
   }
 
@@ -517,20 +597,11 @@ function createPanelGroup(
               const panelData = panelDataArrayWithPercentConstraints[index]
               assert(panelData)
               const size = store.layout[index]
-              const { collapsedSize = 0, collapsible, minSize = 0 } = panelData.constraints
-              if (size != null && collapsible) {
-                const nextLayout = adjustLayoutByDelta({
-                  delta: fuzzyNumbersEqual(size, collapsedSize)
-                    ? minSize - collapsedSize
-                    : collapsedSize - size,
-                  layout: store.layout,
-                  panelConstraints: panelDataArrayWithPercentConstraints.map(
-                    panelData => panelData.constraints,
-                  ),
-                  pivotIndices: determinePivotIndices(groupId, handleId, panelGroupElement),
-                  trigger: 'keyboard',
-                })
-                if (store.layout !== nextLayout) setLayout(nextLayout)
+              const { collapsedSize = 0, collapsible } = panelData.constraints
+              const original = store.eager.panelDataArray.find(panel => panel.id === panelData.id)
+              if (size != null && collapsible && original) {
+                if (fuzzyNumbersEqual(size, collapsedSize)) expandPanel(original)
+                else collapsePanel(original)
               }
             }
             break
@@ -570,6 +641,9 @@ function createPanelGroup(
   }
 
   const api: PanelGroupApi = {
+    collapsePanel,
+    expandPanel,
+    getPanelSize,
     getPanelStyle,
     isPanelCollapsed,
     reevaluatePanelConstraints,
@@ -657,7 +731,11 @@ export function SplitterGroup({
       const entry = entries[0]
       if (!entry) return
       const { height, width } = entry.contentRect
-      const nextSize = latest.current.direction === 'horizontal' ? width : height
+      const nextSize = getPanelSpaceInPixels(
+        el,
+        latest.current.direction,
+        latest.current.direction === 'horizontal' ? width : height,
+      )
       if (!Number.isNaN(nextSize)) {
         group.setGroupSizeInPixels(nextSize)
         setGroupSize(nextSize)

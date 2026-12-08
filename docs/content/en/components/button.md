@@ -85,7 +85,7 @@ Use `IconButton` when a button holds only an icon. That component requires `labe
 
 ### States {#states}
 
-With `loading` the button shows a spinner and refuses clicks; with `disabled` it is unavailable.
+With `loading` the button shows a spinner and refuses clicks, keyboard activation and form submission while keeping focus and its place in the tab order; with `disabled` it is unavailable.
 
 <Playground
   name="Button"
@@ -134,6 +134,12 @@ A click moves the button into the loading state, during which further clicks are
 />
 
 When the button's width is limited (for example with `max-w-full`), a `<Text truncate>` in the default slot is cut off with an ellipsis inside the button.
+
+### Edge alignment {#edge}
+
+`edge="start"` or `edge="end"` adds a negative margin on that side equal to the button's inline padding and border, so the label lines up with the content edge while the hover layer keeps its full size. On an icon-only button the margin equals the space between the box and the icon. It applies to every size and has no effect on the `link` variant.
+
+<Demo name="button/edge" />
 
 ### As a link {#link}
 
@@ -236,17 +242,17 @@ The compact density suits dense interfaces such as admin tables. Density does no
 
 ### State attributes {#state-attrs}
 
-When rendered as a native `button`, the native `disabled` is used directly. Other elements have no native disabled semantics, so the following attributes carry the state instead.
+`disabled` on a native `button` uses the native `disabled`. Loading buttons and other elements carry the state in the following attributes.
 
-| Attribute       | Meaning                                  |
-| --------------- | ---------------------------------------- |
-| `data-loading`  | Loading                                  |
-| `aria-busy`     | Loading, announced by screen readers     |
-| `data-disabled` | Unavailable                              |
-| `aria-disabled` | Unavailable, announced by screen readers |
-| `tabindex="-1"` | Unavailable, skipped by keyboard focus   |
+| Attribute       | Meaning                                                     |
+| --------------- | ----------------------------------------------------------- |
+| `data-loading`  | Loading                                                     |
+| `aria-busy`     | Loading, announced by screen readers                        |
+| `data-disabled` | Loading or unavailable                                      |
+| `aria-disabled` | Loading or unavailable, announced by screen readers         |
+| `tabindex="-1"` | Unavailable non-`button` element, skipped by keyboard focus |
 
-A loading button counts as unavailable.
+A loading button is never natively disabled: it keeps focus and stays in the tab order.
 
 ### Hover and press {#interaction}
 
@@ -257,7 +263,7 @@ A loading button counts as unavailable.
 ## Accessibility {#a11y}
 
 - An icon-only button must have an accessible name; without one, a warning is printed in development. Prefer `IconButton` directly.
-- A loading button carries `aria-busy`, which screen readers announce as busy.
+- A loading button carries `aria-busy` and `aria-disabled`, which screen readers announce as busy and unavailable. Focus stays on it while it loads.
 
 ## API {#api}
 
@@ -274,6 +280,7 @@ A loading button counts as unavailable.
 | `iconOnly` | `boolean`                                             | `false`    | Square button holding only an icon            |
 | `block`    | `boolean`                                             | `false`    | Fill the width of the container               |
 | `pill`     | `boolean`                                             | `false`    | Render with rounded ends                      |
+| `edge`     | `'start' \| 'end'`                                    | —          | Cancel the inline padding on that side        |
 | `loading`  | `boolean`                                             | `false`    | Whether it is loading                         |
 | `disabled` | `boolean`                                             | `false`    | Whether it is disabled                        |
 | `ripple`   | `boolean`                                             | `true`     | Enable the press ripple; no effect on `link`  |

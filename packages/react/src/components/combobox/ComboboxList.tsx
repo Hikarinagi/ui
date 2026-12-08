@@ -31,6 +31,7 @@ export interface ComboboxListProps<T extends SelectOption = SelectOption> {
   keyboard?: boolean
   virtualize?: VirtualizeOptions
   renderOption?: (props: { option: T }) => ReactNode
+  empty?: ReactNode
 }
 
 function ComboboxListItem<T extends SelectOption>({
@@ -77,6 +78,7 @@ export function ComboboxList<T extends SelectOption = SelectOption>({
   keyboard,
   virtualize,
   renderOption,
+  empty,
 }: ComboboxListProps<T>) {
   const t = useUiLocale()
   const root = useComboboxRootContext('ComboboxList')
@@ -111,6 +113,7 @@ export function ComboboxList<T extends SelectOption = SelectOption>({
                 inputElement: root.getInputElement(),
                 isVirtual: root.isVirtual,
               }}
+              empty={hasContent(empty) ? empty : undefined}
               className={comboboxList()}
             >
               {({ option, attrs }) => (
@@ -136,7 +139,9 @@ export function ComboboxList<T extends SelectOption = SelectOption>({
                     <ComboboxListItem key={item.value} option={item} renderOption={renderOption} />
                   ),
                 )}
-                <ComboboxEmpty className={selectEmpty()}>{t.select.empty}</ComboboxEmpty>
+                <ComboboxEmpty className={selectEmpty()}>
+                  {hasContent(empty) ? empty : t.select.empty}
+                </ComboboxEmpty>
               </div>
             </ScrollArea>
           )}

@@ -138,6 +138,7 @@ export interface SelectRootProps {
   disabled?: boolean
   name?: string
   required?: boolean
+  nativeOptions?: SelectOptionRecord[]
   children?: ReactNode
 }
 
@@ -156,6 +157,7 @@ export function SelectRoot({
   disabled = false,
   name,
   required = false,
+  nativeOptions: nativeOptionsProp,
   children,
 }: SelectRootProps) {
   const dir = useDirection(dirProp)
@@ -258,7 +260,8 @@ export function SelectRoot({
     ],
   )
 
-  const nativeSelectKey = optionsSet.map(option => String(option.value)).join(';')
+  const nativeOptions = nativeOptionsProp ?? optionsSet
+  const nativeSelectKey = nativeOptions.map(option => String(option.value)).join(';')
 
   return (
     <PopperRoot>
@@ -277,7 +280,7 @@ export function SelectRoot({
             value={modelValue}
           >
             {isNullish(modelValue) ? <option value={nullableValue} /> : null}
-            {optionsSet.map(option => (
+            {nativeOptions.map(option => (
               <option
                 key={String(option.value ?? '')}
                 value={option.value as string}
@@ -505,12 +508,9 @@ export interface SelectContentProps extends Omit<
 
 export function SelectContent({ forceMount, children, ...props }: SelectContentProps) {
   const context = useSelectRootContext('SelectContent')
-  const [fragment, setFragment] = useState<DocumentFragment>()
   const present = !!forceMount || context.open
   const [renderPresence, setRenderPresence] = useState(present)
   const [contentMounted, setContentMounted] = useState(false)
-
-  useLayoutEffect(() => setFragment(new DocumentFragment()), [])
 
   const firstRender = useRef(true)
   useEffect(() => {
@@ -530,14 +530,7 @@ export function SelectContent({ forceMount, children, ...props }: SelectContentP
         </SelectContentImpl>
       </Presence>
     )
-  if (!fragment) return null
-  return (
-    <div>
-      <HnPortal container={fragment}>
-        <SelectContentContext value={defaultContentContext}>{children}</SelectContentContext>
-      </HnPortal>
-    </div>
-  )
+  return null
 }
 
 interface SelectContentImplProps extends Omit<SelectContentProps, 'forceMount'> {

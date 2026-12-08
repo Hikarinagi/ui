@@ -1276,7 +1276,7 @@
     "  <!--]-->"
   ],
   "demo hero": [
-    "<div class=\"bg-surface border-line block rounded-lg border shadow-sm p-[var(--hn-panel-p)] w-full max-w-md\">",
+    "<div class=\"bg-surface border-line hn-link-box block rounded-lg border shadow-sm p-[var(--hn-panel-p)] w-full max-w-md\">",
     "  <!--[-->",
     "  <div class=\"divide-line flex flex-col divide-y\">",
     "    <!--[-->",

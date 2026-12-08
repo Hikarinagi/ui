@@ -43,11 +43,13 @@ export interface DrawerProps {
   header?: boolean
   closable?: boolean
   locked?: boolean
+  modal?: boolean
   className?: string
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   onInteractOutside?: (event: PointerDownOutsideEvent | FocusOutsideEvent) => void
+  onEscapeKeyDown?: (event: KeyboardEvent) => void
   children?: ReactNode
   icon?: ReactNode
   renderBody?: (props: DrawerSlotProps) => ReactNode
@@ -65,11 +67,13 @@ export function Drawer({
   header = true,
   closable = true,
   locked: lockedProp = false,
+  modal = true,
   className,
   open: openProp,
   defaultOpen,
   onOpenChange,
   onInteractOutside,
+  onEscapeKeyDown,
   children,
   icon,
   renderBody,
@@ -104,6 +108,12 @@ export function Drawer({
 
   function interactOutside(event: PointerDownOutsideEvent | FocusOutsideEvent) {
     onInteractOutside?.(event)
+    if (!modal) event.preventDefault()
+    guard(event)
+  }
+
+  function escapeKeyDown(event: KeyboardEvent) {
+    onEscapeKeyDown?.(event)
     guard(event)
   }
 
@@ -112,12 +122,16 @@ export function Drawer({
 
   return (
     <FormScopeContext value={scope}>
-      <DialogRoot open={open} onOpenChange={setOpen}>
+      <DialogRoot open={open} onOpenChange={setOpen} modal={modal}>
         {hasContent(children) && <DialogTrigger asChild>{children}</DialogTrigger>}
         {present && (
           <DialogPortal>
             <DialogOverlay className="hn-scrim" />
-            <DialogContent asChild onEscapeKeyDown={guard} onInteractOutside={interactOutside}>
+            <DialogContent
+              asChild
+              onEscapeKeyDown={escapeKeyDown}
+              onInteractOutside={interactOutside}
+            >
               <Card
                 ref={contentRef}
                 {...(description ? {} : { 'aria-describedby': undefined })}

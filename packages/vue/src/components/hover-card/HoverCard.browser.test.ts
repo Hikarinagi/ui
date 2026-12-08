@@ -107,4 +107,45 @@ describe('HoverCard', () => {
     open.value = false
     await vi.waitFor(() => expect(panel()).toBeNull())
   })
+
+  it('靠近视口边缘时与边缘保持 collisionPadding 的距离，默认 8px', async () => {
+    const content = '星见书音的资料，'.repeat(12)
+    async function measure(edge: 'left' | 'right', props: Record<string, unknown> = {}) {
+      document.body.innerHTML = ''
+      const host = document.createElement('div')
+      document.body.appendChild(host)
+      const w = mount(
+        defineComponent({
+          setup: () => () =>
+            h(
+              HoverCard,
+              { openDelay: 0, ...props },
+              {
+                default: () =>
+                  h('a', { href: '#', style: `position: fixed; top: 120px; ${edge}: 0` }, '@shion'),
+                content: () => h('p', content),
+              },
+            ),
+        }),
+        { attachTo: host },
+      )
+      mounted.push(w)
+      await userEvent.hover(w.find('a').element as HTMLElement)
+      await vi.waitFor(() => expect(panel()).toBeTruthy())
+      await Promise.all(
+        panel()!
+          .getAnimations()
+          .map(animation => animation.finished),
+      )
+      const rect = panel()!.getBoundingClientRect()
+      await userEvent.unhover(w.find('a').element as HTMLElement)
+      w.unmount()
+      mounted = mounted.filter(item => item !== w)
+      return edge === 'left' ? rect.left : window.innerWidth - rect.right
+    }
+    expect(await measure('left')).toBeGreaterThanOrEqual(7.5)
+    expect(await measure('right')).toBeGreaterThanOrEqual(7.5)
+    expect(await measure('left', { collisionPadding: 24 })).toBeGreaterThanOrEqual(23.5)
+    expect(await measure('left', { collisionPadding: { left: 0 } })).toBeLessThan(1)
+  })
 })

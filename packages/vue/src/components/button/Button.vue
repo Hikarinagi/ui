@@ -2,7 +2,7 @@
   import { computed, useSlots } from 'vue'
   import { cn } from '../../lib/cn'
   import { useAccessibleName } from '../../lib/a11y'
-  import { button, buttonIconBox, type ButtonVariants } from './button.variants'
+  import { button, buttonEdge, buttonIconBox, type ButtonVariants } from './button.variants'
   import IconSlot from './IconSlot.vue'
   import Ripple from '../ripple/Ripple.vue'
   import Spinner from '../spinner/Spinner.vue'
@@ -21,6 +21,7 @@
         iconOnly?: boolean
         block?: boolean
         pill?: boolean
+        edge?: 'start' | 'end'
         loading?: boolean
         disabled?: boolean
         ripple?: boolean
@@ -44,12 +45,14 @@
   const withRipple = computed(() => props.ripple && props.variant !== 'link')
 
   const nativeAttrs = computed(() => {
+    const busy = props.loading && !props.disabled
     if (isNativeButton.value) {
-      return { type: props.type, disabled: isDisabled.value }
+      return busy
+        ? { type: props.type, 'data-disabled': '', 'aria-disabled': 'true' }
+        : { type: props.type, disabled: props.disabled }
     }
-    return isDisabled.value
-      ? { 'data-disabled': '', 'aria-disabled': 'true', tabindex: -1 }
-      : undefined
+    if (props.disabled) return { 'data-disabled': '', 'aria-disabled': 'true', tabindex: -1 }
+    return busy ? { 'data-disabled': '', 'aria-disabled': 'true' } : undefined
   })
 
   const spinnerSize = computed<'sm' | 'md'>(() => (props.size === 'lg' ? 'md' : 'sm'))
@@ -79,6 +82,9 @@
           block: props.block,
           pill: props.pill,
         }),
+        props.edge &&
+          props.variant !== 'link' &&
+          buttonEdge({ edge: props.edge, size: props.size, iconOnly: !!props.iconOnly }),
         props.class,
       )
     "

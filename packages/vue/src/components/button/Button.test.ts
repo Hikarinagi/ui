@@ -86,7 +86,7 @@ describe('asChild 组合', () => {
     expect(link.classes()).toContain('test-button')
     expect(link.classes()).toContain('hn-interactive')
     expect(link.attributes('aria-disabled')).toBe('true')
-    expect(link.attributes('tabindex')).toBe('-1')
+    expect(link.attributes('tabindex')).toBe(state === 'disabled' ? '-1' : undefined)
     if (state === 'loading') expect(link.attributes('aria-busy')).toBe('true')
     await link.trigger('click')
     expect(onClick).not.toHaveBeenCalled()
@@ -119,10 +119,18 @@ describe('asChild 组合', () => {
 })
 
 describe('loading 与图标交接', () => {
-  it('loading 时置 aria-busy 并禁用', () => {
+  it('loading 时置 aria-busy 与 aria-disabled,不使用原生 disabled', () => {
     const w = mount(Button, { props: { loading: true } })
     expect(w.attributes('aria-busy')).toBe('true')
+    expect(w.attributes('aria-disabled')).toBe('true')
+    expect(w.attributes('data-disabled')).toBe('')
+    expect(w.attributes('disabled')).toBeUndefined()
+  })
+
+  it('同时 disabled 与 loading 时使用原生 disabled', () => {
+    const w = mount(Button, { props: { loading: true, disabled: true } })
     expect(w.attributes('disabled')).toBeDefined()
+    expect(w.attributes('aria-disabled')).toBeUndefined()
   })
 
   it('无图标位时 spinner 居中覆盖,正文淡出', () => {

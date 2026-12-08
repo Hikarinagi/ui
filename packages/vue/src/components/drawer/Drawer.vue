@@ -36,9 +36,10 @@
       header?: boolean
       closable?: boolean
       locked?: boolean
+      modal?: boolean
       class?: string
     }>(),
-    { side: 'end', size: 'md', header: true, closable: true, locked: false },
+    { side: 'end', size: 'md', header: true, closable: true, locked: false, modal: true },
   )
 
   const slots = defineSlots<{
@@ -59,10 +60,17 @@
 
   const emit = defineEmits<{
     interactOutside: [event: PointerDownOutsideEvent | FocusOutsideEvent]
+    escapeKeyDown: [event: KeyboardEvent]
   }>()
 
   function onInteractOutside(event: PointerDownOutsideEvent | FocusOutsideEvent) {
     emit('interactOutside', event)
+    if (!props.modal) event.preventDefault()
+    guard(event)
+  }
+
+  function onEscapeKeyDown(event: KeyboardEvent) {
+    emit('escapeKeyDown', event)
     guard(event)
   }
 
@@ -78,13 +86,17 @@
 </script>
 
 <template>
-  <DialogRoot v-model:open="open">
+  <DialogRoot v-model:open="open" :modal="props.modal">
     <DialogTrigger v-if="$slots.default" as-child>
       <slot />
     </DialogTrigger>
     <DialogPortal v-if="present">
       <DialogOverlay class="hn-scrim" />
-      <DialogContent as-child @escape-key-down="guard" @interact-outside="onInteractOutside">
+      <DialogContent
+        as-child
+        @escape-key-down="onEscapeKeyDown"
+        @interact-outside="onInteractOutside"
+      >
         <Card
           ref="content"
           v-bind="props.description ? {} : { 'aria-describedby': undefined }"

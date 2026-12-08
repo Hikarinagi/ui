@@ -1,6 +1,7 @@
 import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest'
 import { userEvent } from '@vitest/browser/context'
-import { defineComponent, h } from 'vue'
+import { createSSRApp, defineComponent, h } from 'vue'
+import { renderToString } from 'vue/server-renderer'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import Tabs from './Tabs.vue'
 import TabsList from './TabsList.vue'
@@ -236,5 +237,73 @@ describe('tabs · 分页签', () => {
     await userEvent.keyboard('{ArrowRight}')
     expect(document.activeElement).not.toBe(locked)
     expect(locked!.hasAttribute('disabled')).toBe(true)
+  })
+})
+
+describe('tabs · 服务端首帧到滚动区初始化', () => {
+  const labels = ['Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon', 'Zeta', 'Eta', 'Theta']
+  const frame = () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
+
+  it.each([
+    ['underline', 'horizontal'],
+    ['soft', 'horizontal'],
+    ['underline', 'vertical'],
+    ['soft', 'vertical'],
+  ] as const)('%s %s:服务端首帧与初始化之后的布局逐像素一致', async (variant, orientation) => {
+    const App = defineComponent({
+      render: () =>
+        h(
+          'div',
+          {
+            style:
+              orientation === 'horizontal'
+                ? 'width: 220px'
+                : 'display: flex; gap: 12px; height: 140px; width: 400px',
+          },
+          [
+            h(Tabs, { defaultValue: 'Gamma', variant, orientation }, () => [
+              h(TabsList, { label: '首帧' }, () =>
+                labels.map(label => h(TabsTrigger, { value: label }, () => label)),
+              ),
+              h(TabsContent, { value: 'Gamma' }, () => h('p', { 'data-probe': '' }, 'Gamma')),
+            ]),
+            h('p', { 'data-after': '' }, 'After'),
+          ],
+        ),
+    })
+    const host = document.createElement('div')
+    host.innerHTML = await renderToString(createSSRApp(App))
+    document.body.appendChild(host)
+    const shifts: PerformanceEntry[] = []
+    const observer = new PerformanceObserver(list => shifts.push(...list.getEntries()))
+    observer.observe({ type: 'layout-shift' })
+    await frame()
+    await frame()
+    const snapshot = () =>
+      [
+        '[role="tablist"]',
+        '[role="tab"][data-state="active"]',
+        '[role="tab"]:last-child',
+        '[data-hn-highlight]',
+        '[data-probe]',
+        '[data-after]',
+      ].map(selector => {
+        const box = host.querySelector(selector)!.getBoundingClientRect()
+        return [selector, box.x, box.y, box.width, box.height]
+      })
+    const painted = snapshot()
+    expect(host.querySelector('[data-overlayscrollbars]')).toBeNull()
+
+    const app = createSSRApp(App)
+    app.mount(host)
+    await vi.waitFor(() =>
+      expect(host.querySelector('[data-overlayscrollbars="host"]')).not.toBeNull(),
+    )
+    await frame()
+    await frame()
+    expect(snapshot()).toEqual(painted)
+    observer.disconnect()
+    expect(shifts).toEqual([])
+    app.unmount()
   })
 })

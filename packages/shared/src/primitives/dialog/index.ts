@@ -43,6 +43,11 @@ export function hideOutside(element: Element) {
   return insideClosedPopover ? undefined : hideOutsideLayers([element])
 }
 
+export function focusMovedAway(content: Element | null | undefined) {
+  const active = document.activeElement
+  return !!active && active !== document.body && !content?.contains(active)
+}
+
 interface OutsideEvent {
   defaultPrevented: boolean
   target: EventTarget | null

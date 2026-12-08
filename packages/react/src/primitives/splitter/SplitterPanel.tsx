@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useLayoutEffect, useMemo, useRef } from 'react'
+import { useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef } from 'react'
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from 'react'
 import { Primitive, type PrimitiveProps } from '../../lib/primitive'
 import { usePanelGroupContext } from './context'
@@ -10,6 +10,14 @@ import type {
   PanelData,
   SizeUnit,
 } from '../../../../shared/src/primitives/splitter/types'
+
+export interface SplitterPanelApi {
+  collapse: () => void
+  expand: () => void
+  resize: (size: number) => void
+  getSize: () => number
+  isCollapsed: () => boolean
+}
 
 export interface SplitterPanelProps
   extends PrimitiveProps, Omit<HTMLAttributes<HTMLElement>, 'onResize'> {
@@ -26,6 +34,7 @@ export interface SplitterPanelProps
   onResize?: (size: number, prevSize: number | undefined) => void
   children?: ReactNode
   ref?: Ref<HTMLElement>
+  api?: Ref<SplitterPanelApi>
 }
 
 export function SplitterPanel({
@@ -44,6 +53,7 @@ export function SplitterPanel({
   asChild,
   style,
   children,
+  api: apiRef,
   ...attrs
 }: SplitterPanelProps) {
   const { api, groupId } = usePanelGroupContext('SplitterPanel')
@@ -98,6 +108,18 @@ export function SplitterPanel({
     api.registerPanel(current.current)
     return () => api.unregisterPanel(current.current)
   }, [api])
+
+  useImperativeHandle(
+    apiRef,
+    () => ({
+      collapse: () => api.collapsePanel(current.current),
+      expand: () => api.expandPanel(current.current),
+      resize: (size: number) => api.resizePanel(current.current, size),
+      getSize: () => api.getPanelSize(current.current),
+      isCollapsed: () => api.isPanelCollapsed(current.current),
+    }),
+    [api],
+  )
 
   const panelStyle = api.getPanelStyle(panelData, defaultSize)
   const isCollapsed = api.isPanelCollapsed(panelData)

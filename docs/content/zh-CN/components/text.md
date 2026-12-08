@@ -26,13 +26,15 @@ import { Text } from '@hina-ui/vue'
 
 <Demo name="text/sizes" />
 
-### 继承字号 {#inherit}
+### 继承父级样式 {#inherit}
 
 `size="inherit"` 继承父元素的字号和行高，父级文字样式变化时会跟随更新。行内文字搭配 `as="span"`；单独设置 `as` 不会改变字号。
 
-颜色和字重仍分别由 `tone`、`weight` 控制，未设置 `size` 时仍使用 `base`。
-
 <Demo name="text/inherit" />
+
+`tone="inherit"` 继承父元素的颜色，`weight="inherit"` 继承父元素的字重。嵌套的 `Text` 未设置这些属性时使用自身默认值：`base`、`default` 和 `normal`。
+
+<Demo name="text/inherit-style" />
 
 ### 色调 {#tones}
 
@@ -42,7 +44,7 @@ import { Text } from '@hina-ui/vue'
 
 ### 字重 {#weight}
 
-三档字重。正文用常规，表头和标签用中等，需要强调时用半粗。
+四档字重。正文用常规，表头和标签用中等，需要强调时用半粗，强烈强调时用粗体。
 
 <Demo name="text/weight" />
 
@@ -67,15 +69,15 @@ import { Text } from '@hina-ui/vue'
 
 ### Props {#props}
 
-| 属性       | 类型                                                                                                        | 默认值      | 说明                           |
-| ---------- | ----------------------------------------------------------------------------------------------------------- | ----------- | ------------------------------ |
-| `size`     | `'xs' \| 'sm' \| 'base' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| 'inherit'`                                      | `'base'`    | 字号                           |
-| `tone`     | `'default' \| 'muted' \| 'faint' \| 'disabled' \| 'accent' \| 'success' \| 'warning' \| 'danger' \| 'info'` | `'default'` | 色调                           |
-| `weight`   | `'normal' \| 'medium' \| 'semibold'`                                                                        | `'normal'`  | 字重                           |
-| `truncate` | `boolean`                                                                                                   | `false`     | 是否单行截断并显示省略号       |
-| `as`       | `string \| Component`                                                                                       | `'p'`       | 渲染的元素或组件               |
-| `asChild`  | `boolean`                                                                                                   | `false`     | 不渲染自身，合并至唯一的子元素 |
-| `class`    | `string`                                                                                                    | —           | 追加至根元素的类名             |
+| 属性       | 类型                                                                                                                     | 默认值      | 说明                           |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------ | ----------- | ------------------------------ |
+| `size`     | `'xs' \| 'sm' \| 'base' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| 'inherit'`                                                   | `'base'`    | 字号                           |
+| `tone`     | `'default' \| 'muted' \| 'faint' \| 'disabled' \| 'accent' \| 'success' \| 'warning' \| 'danger' \| 'info' \| 'inherit'` | `'default'` | 色调                           |
+| `weight`   | `'normal' \| 'medium' \| 'semibold' \| 'bold' \| 'inherit'`                                                              | `'normal'`  | 字重                           |
+| `truncate` | `boolean`                                                                                                                | `false`     | 是否单行截断并显示省略号       |
+| `as`       | `string \| Component`                                                                                                    | `'p'`       | 渲染的元素或组件               |
+| `asChild`  | `boolean`                                                                                                                | `false`     | 不渲染自身，合并至唯一的子元素 |
+| `class`    | `string`                                                                                                                 | —           | 追加至根元素的类名             |
 
 ### Slots {#slots}
 

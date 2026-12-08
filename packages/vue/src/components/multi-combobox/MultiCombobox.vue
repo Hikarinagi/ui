@@ -60,7 +60,7 @@
   const search = defineModel<string>('search', { default: '' })
   const open = defineModel<boolean>('open', { default: false })
 
-  defineSlots<{ option?(props: { option: T }): unknown }>()
+  defineSlots<{ option?(props: { option: T }): unknown; empty?(): unknown }>()
 
   const t = useUiLocale()
 
@@ -173,6 +173,9 @@
     <ComboboxList :options="props.options" :keyboard="keyboard" :virtualize="props.virtualize">
       <template #option="slotProps">
         <slot name="option" v-bind="slotProps" />
+      </template>
+      <template v-if="$slots.empty" #empty>
+        <slot name="empty" />
       </template>
     </ComboboxList>
   </ComboboxRoot>

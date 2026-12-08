@@ -1,6 +1,7 @@
 import { computed } from 'vue'
 import type { MotionProps } from 'motion-v'
 import { TRANSITION, prefersReducedMotion } from '../../../motion'
+import { constrainTransform } from '../../../../../shared/src/lib/axis-transform'
 
 export function useHighlightMotion(axis: () => 'x' | 'y' | 'both') {
   const transition = computed(() => (prefersReducedMotion() ? { duration: 0 } : TRANSITION.layout))
@@ -8,14 +9,7 @@ export function useHighlightMotion(axis: () => 'x' | 'y' | 'both') {
     const direction = axis()
     if (direction === 'both') return undefined
 
-    return (_, generated) => {
-      if (!generated || generated === 'none' || typeof DOMMatrix === 'undefined') return generated
-
-      const matrix = new DOMMatrix(generated)
-      if (direction === 'x') matrix.m42 = 0
-      else matrix.m41 = 0
-      return matrix.toString()
-    }
+    return (_, generated) => constrainTransform(generated, direction)
   })
 
   return { transition, transformTemplate }

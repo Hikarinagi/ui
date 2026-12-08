@@ -7,11 +7,9 @@ import {
   h,
   mergeProps,
   normalizeProps,
-  onMounted,
   onUnmounted,
   ref,
   renderSlot,
-  Teleport,
   watch,
   watchEffect,
   withCtx,
@@ -38,13 +36,7 @@ import type { Direction } from '../utils/useDirection'
 import { useForwardProps } from '../utils/useForwardProps'
 import { useForwardPropsEmits } from '../utils/useForwardPropsEmits'
 import { useHideOthers } from '../utils/useHideOthers'
-import {
-  injectSelectRootContext,
-  provideSelectContentContext,
-  provideSelectRootContext,
-  SelectContentDefaultContextValue,
-  type SelectRootContext,
-} from './context'
+import { injectSelectRootContext, provideSelectContentContext } from './context'
 
 const contentEmits = ['closeAutoFocus', 'escapeKeyDown', 'pointerDownOutside']
 
@@ -248,17 +240,6 @@ const SelectContentImpl = defineComponent({
   },
 })
 
-const SelectProvider = defineComponent({
-  name: 'SelectProvider',
-  inheritAttrs: false,
-  props: { context: { type: Object as PropType<SelectRootContext>, required: true } },
-  setup(props, { slots }) {
-    provideSelectRootContext(props.context)
-    provideSelectContentContext(SelectContentDefaultContextValue)
-    return () => renderSlot(slots, 'default')
-  },
-})
-
 const { position: _position, bodyLock: _bodyLock, ...implTypeProps } = implProps
 
 export const SelectContent = defineComponent({
@@ -274,10 +255,6 @@ export const SelectContent = defineComponent({
   setup(props, { attrs, emit, slots }) {
     const forwarded = useForwardPropsEmits(props, emit as (name: string) => void)
     const rootContext = injectSelectRootContext()
-    const fragment = ref<DocumentFragment>()
-    onMounted(() => {
-      fragment.value = new DocumentFragment()
-    })
     const presenceRef = ref<{ present?: boolean }>()
     const present = computed(() => props.forceMount || rootContext.open.value)
     const renderPresence = ref(present.value)
@@ -315,16 +292,6 @@ export const SelectContent = defineComponent({
               ]),
             },
           )
-        : fragment.value
-          ? h('div', { key: 1 }, [
-              h(Teleport, { to: fragment.value as unknown as HTMLElement }, [
-                h(
-                  SelectProvider,
-                  { context: rootContext },
-                  { default: withCtx(() => [renderSlot(slots, 'default')]) },
-                ),
-              ]),
-            ])
-          : createCommentVNode('v-if', true)
+        : createCommentVNode('v-if', true)
   },
 })

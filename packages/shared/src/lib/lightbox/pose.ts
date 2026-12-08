@@ -1,5 +1,6 @@
 import type { ImageVariants } from '../../variants/image'
 import type { Corners } from './clip'
+import { objectPositionAxes } from '../image-placeholder'
 import { fitSize, rotatedSize, type Size } from './zoom'
 
 export interface Rect {
@@ -49,7 +50,12 @@ export function fitRect(
   }
 }
 
-export function renderedRect(box: Rect, natural: Size, fit: ImageVariants['fit'] = 'cover'): Rect {
+export function renderedRect(
+  box: Rect,
+  natural: Size,
+  fit: ImageVariants['fit'] = 'cover',
+  position = '50% 50%',
+): Rect {
   if (fit === 'fill' || natural.width <= 0 || natural.height <= 0) return { ...box }
   const contain = Math.min(box.width / natural.width, box.height / natural.height)
   const cover = Math.max(box.width / natural.width, box.height / natural.height)
@@ -63,9 +69,13 @@ export function renderedRect(box: Rect, natural: Size, fit: ImageVariants['fit']
           : Math.min(contain, 1)
   const width = natural.width * scale
   const height = natural.height * scale
+  const [x, y] = objectPositionAxes(position) ?? [
+    { ratio: 0.5, offset: 0 },
+    { ratio: 0.5, offset: 0 },
+  ]
   return {
-    x: box.x + (box.width - width) / 2,
-    y: box.y + (box.height - height) / 2,
+    x: box.x + x.ratio * (box.width - width) + x.offset,
+    y: box.y + y.ratio * (box.height - height) + y.offset,
     width,
     height,
   }
@@ -86,8 +96,9 @@ export function openPose(
   fit?: ImageVariants['fit'],
   radius: number | Corners = 0,
   clipBox = box,
+  position?: string,
 ): Pose {
-  const rendered = renderedRect(box, natural, fit)
+  const rendered = renderedRect(box, natural, fit, position)
   if (frame.width <= 0 || frame.height <= 0 || rendered.width <= 0) return REST_POSE
   const scale = rendered.width / frame.width
   const visible = intersect(intersect(box, clipBox), rendered)

@@ -108,6 +108,7 @@ Inside a [FormField](/components/form-field) the label points at the trigger, an
 - Page scrolling is locked while open; clicking outside or pressing Esc closes it.
 - Arrow keys, Home, End and typing the first letters move the highlight.
 - Choosing an option closes the list and returns focus to the trigger.
+- Options render only while the list is open. With `name`, the hidden native `select` carries every option from `options` while closed, or only the chosen one with `virtualize`.
 
 ## Accessibility {#a11y}
 

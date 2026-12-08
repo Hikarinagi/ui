@@ -8,8 +8,9 @@
     SelectItemText,
     SelectLabel,
     SelectPortal,
+    injectSelectRootContext,
   } from '../../primitives/select'
-  import { ref } from 'vue'
+  import { computed, ref, watch } from 'vue'
   import VirtualChoices from '../virtual-list/VirtualChoices.vue'
   import type { VirtualizeOptions } from '../../lib/virtual/types'
   import { rekaSelectStyle } from '../../lib/reka/styles'
@@ -34,7 +35,17 @@
     virtualize?: VirtualizeOptions
   }>()
 
-  const fresh = ref(false)
+  const root = injectSelectRootContext()
+  const moved = ref(false)
+  const fresh = computed(() => !props.keyboard && !moved.value)
+
+  watch(
+    root.open,
+    open => {
+      if (open) moved.value = false
+    },
+    { flush: 'sync' },
+  )
 
   defineSlots<{ option?(props: { option: T }): unknown }>()
 
@@ -50,9 +61,8 @@
         :data-hn-fresh="fresh ? '' : undefined"
         :class="selectContent()"
         :style="rekaSelectStyle"
-        @vue:mounted="fresh = !props.keyboard"
-        @keydown="fresh = false"
-        @pointermove="fresh = false"
+        @keydown="moved = true"
+        @pointermove="moved = true"
       >
         <VirtualChoices
           v-if="props.virtualize"

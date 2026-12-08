@@ -67,6 +67,7 @@
   --font-weight-normal: var(--hn-weight-normal);
   --font-weight-medium: var(--hn-weight-medium);
   --font-weight-semibold: var(--hn-weight-semibold);
+  --font-weight-bold: var(--hn-weight-bold);
 
   --tracking-tight: var(--hn-tracking-tight);
   --tracking-normal: var(--hn-tracking-normal);

@@ -319,7 +319,6 @@
   "hover opens the previous pages popup": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <div style=\"padding: #px #px; width: #px;\">",
     "    <div data-hn-pagination=\"\" class=\"max-w-full\">",
@@ -433,7 +432,7 @@
     "          <!--teleport end-->",
     "        <!--v-if-->",
     "<div data-reka-popper-content-wrapper=\"\" dir=\"ltr\" style=\"position: fixed; left: #px; top: #px; transform: translate(#px, #px); min-width: max-content; --reka-popper-transform-origin: #% #px; z-index: #; --reka-popper-available-width: #px; --reka-popper-available-height: #px; --reka-popper-anchor-width: #px; --reka-popper-anchor-height: #px;\">",
-    "  <div class=\"bg-surface border-line block rounded-lg border overflow-hidden hn-anim-pop z-(--hn-z-overlay) w-24 p-1 shadow-md outline-none\" data-dismissable-layer=\"\" tabindex=\"-1\" id=\"reka-popover-content-v-2\" aria-label=\"选择页码\" data-state=\"open\" aria-labelledby=\"\" role=\"dialog\" data-side=\"#\" data-align=\"#\" dir=\"ltr\" data-hn-pagination-popup=\"\" style=\"--reka-popover-content-transform-origin: var(--reka-popper-transform-origin); --reka-popover-content-available-width: var(--reka-popper-available-width); --reka-popover-content-available-height: var(--reka-popper-available-height); --reka-popover-trigger-width: var(--reka-popper-anchor-width); --reka-popover-trigger-height: var(--reka-popper-anchor-height);\">",
+    "  <div class=\"bg-surface border-line hn-link-box block rounded-lg border overflow-hidden hn-anim-pop z-(--hn-z-overlay) w-24 p-1 shadow-md outline-none\" data-dismissable-layer=\"\" tabindex=\"-1\" id=\"reka-popover-content-v-2\" aria-label=\"选择页码\" data-state=\"open\" aria-labelledby=\"\" role=\"dialog\" data-side=\"#\" data-align=\"#\" dir=\"ltr\" data-hn-pagination-popup=\"\" style=\"--reka-popover-content-transform-origin: var(--reka-popper-transform-origin); --reka-popover-content-available-width: var(--reka-popper-available-width); --reka-popover-content-available-height: var(--reka-popper-available-height); --reka-popover-trigger-width: var(--reka-popper-anchor-width); --reka-popover-trigger-height: var(--reka-popper-anchor-height);\">",
     "    <div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-h-56\">",
     "      <div data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\" data-overlayscrollbars=\"host\">",
     "        <div data-overlayscrollbars-contents=\"\" data-overlayscrollbars-viewport=\"scrollbarHidden overflowXHidden overflowYScroll\" tabindex=\"-1\" style=\"margin-right: #px; margin-bottom: #px; margin-left: #px; top: #px; right: auto; left: #px; width: calc(#% + #px); padding: #px;\">",
@@ -510,13 +509,11 @@
     "      <!--v-if-->",
     "      <!--v-if-->",
     "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\">",
-    "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\" data-visible=\"\">",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\" data-visible=\"\">"
   ],
   "hover opens the next pages popup on a large range": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <div style=\"padding: #px #px; width: #px;\">",
     "    <div data-hn-pagination=\"\" class=\"max-w-full\">",
@@ -630,7 +627,7 @@
     "          <!--teleport end-->",
     "        <!--v-if-->",
     "<div data-reka-popper-content-wrapper=\"\" dir=\"ltr\" style=\"position: fixed; left: #px; top: #px; transform: translate(#px, #px); min-width: max-content; --reka-popper-transform-origin: #% #px; z-index: #; --reka-popper-available-width: #px; --reka-popper-available-height: #px; --reka-popper-anchor-width: #px; --reka-popper-anchor-height: #px;\">",
-    "  <div class=\"bg-surface border-line block rounded-lg border overflow-hidden hn-anim-pop z-(--hn-z-overlay) w-24 p-1 shadow-md outline-none\" data-dismissable-layer=\"\" tabindex=\"-1\" id=\"reka-popover-content-v-2\" aria-label=\"选择页码\" data-state=\"open\" aria-labelledby=\"\" role=\"dialog\" data-side=\"#\" data-align=\"#\" dir=\"ltr\" data-hn-pagination-popup=\"\" style=\"--reka-popover-content-transform-origin: var(--reka-popper-transform-origin); --reka-popover-content-available-width: var(--reka-popper-available-width); --reka-popover-content-available-height: var(--reka-popper-available-height); --reka-popover-trigger-width: var(--reka-popper-anchor-width); --reka-popover-trigger-height: var(--reka-popper-anchor-height);\">",
+    "  <div class=\"bg-surface border-line hn-link-box block rounded-lg border overflow-hidden hn-anim-pop z-(--hn-z-overlay) w-24 p-1 shadow-md outline-none\" data-dismissable-layer=\"\" tabindex=\"-1\" id=\"reka-popover-content-v-2\" aria-label=\"选择页码\" data-state=\"open\" aria-labelledby=\"\" role=\"dialog\" data-side=\"#\" data-align=\"#\" dir=\"ltr\" data-hn-pagination-popup=\"\" style=\"--reka-popover-content-transform-origin: var(--reka-popper-transform-origin); --reka-popover-content-available-width: var(--reka-popper-available-width); --reka-popover-content-available-height: var(--reka-popper-available-height); --reka-popover-trigger-width: var(--reka-popper-anchor-width); --reka-popover-trigger-height: var(--reka-popper-anchor-height);\">",
     "    <div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-h-56\">",
     "      <div data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\" data-overlayscrollbars=\"host\">",
     "        <div data-overlayscrollbars-contents=\"\" data-overlayscrollbars-viewport=\"scrollbarHidden overflowXHidden overflowYScroll\" tabindex=\"-1\" style=\"margin-right: #px; margin-bottom: #px; margin-left: #px; top: #px; right: auto; left: #px; width: calc(#% + #px); padding: #px;\">",
@@ -761,13 +758,11 @@
     "      <!--v-if-->",
     "      <!--v-if-->",
     "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\">",
-    "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\" data-visible=\"\">",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\" data-visible=\"\">"
   ],
   "keyboard opens the list on the first hidden page": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <div style=\"padding: #px #px; width: #px;\">",
     "    <div data-hn-pagination=\"\" class=\"max-w-full\">",
@@ -881,7 +876,7 @@
     "          <!--teleport end-->",
     "        <!--v-if-->",
     "<div data-reka-popper-content-wrapper=\"\" dir=\"ltr\" style=\"position: fixed; left: #px; top: #px; transform: translate(#px, #px); min-width: max-content; --reka-popper-transform-origin: #% #px; z-index: #; --reka-popper-available-width: #px; --reka-popper-available-height: #px; --reka-popper-anchor-width: #px; --reka-popper-anchor-height: #px;\">",
-    "  <div class=\"bg-surface border-line block rounded-lg border overflow-hidden hn-anim-pop z-(--hn-z-overlay) w-24 p-1 shadow-md outline-none\" data-dismissable-layer=\"\" tabindex=\"-1\" id=\"reka-popover-content-v-2\" aria-label=\"选择页码\" data-state=\"open\" aria-labelledby=\"\" role=\"dialog\" data-side=\"#\" data-align=\"#\" dir=\"ltr\" data-hn-pagination-popup=\"\" style=\"--reka-popover-content-transform-origin: var(--reka-popper-transform-origin); --reka-popover-content-available-width: var(--reka-popper-available-width); --reka-popover-content-available-height: var(--reka-popper-available-height); --reka-popover-trigger-width: var(--reka-popper-anchor-width); --reka-popover-trigger-height: var(--reka-popper-anchor-height);\">",
+    "  <div class=\"bg-surface border-line hn-link-box block rounded-lg border overflow-hidden hn-anim-pop z-(--hn-z-overlay) w-24 p-1 shadow-md outline-none\" data-dismissable-layer=\"\" tabindex=\"-1\" id=\"reka-popover-content-v-2\" aria-label=\"选择页码\" data-state=\"open\" aria-labelledby=\"\" role=\"dialog\" data-side=\"#\" data-align=\"#\" dir=\"ltr\" data-hn-pagination-popup=\"\" style=\"--reka-popover-content-transform-origin: var(--reka-popper-transform-origin); --reka-popover-content-available-width: var(--reka-popper-available-width); --reka-popover-content-available-height: var(--reka-popper-available-height); --reka-popover-trigger-width: var(--reka-popper-anchor-width); --reka-popover-trigger-height: var(--reka-popper-anchor-height);\">",
     "    <div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-h-56\">",
     "      <div data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\" data-overlayscrollbars=\"host\">",
     "        <div data-overlayscrollbars-contents=\"\" data-overlayscrollbars-viewport=\"scrollbarHidden overflowXHidden overflowYScroll\" tabindex=\"-1\" style=\"margin-right: #px; margin-bottom: #px; margin-left: #px; top: #px; right: auto; left: #px; width: calc(#% + #px); padding: #px;\">",
@@ -958,13 +953,11 @@
     "      <!--v-if-->",
     "      <!--v-if-->",
     "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\">",
-    "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\" data-visible=\"\">",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\" data-visible=\"\">"
   ],
   "keyboard End reaches the last hidden page of a large range": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <div style=\"padding: #px #px; width: #px;\">",
     "    <div data-hn-pagination=\"\" class=\"max-w-full\">",
@@ -1078,7 +1071,7 @@
     "          <!--teleport end-->",
     "        <!--v-if-->",
     "<div data-reka-popper-content-wrapper=\"\" dir=\"ltr\" style=\"position: fixed; left: #px; top: #px; transform: translate(#px, #px); min-width: max-content; --reka-popper-transform-origin: #% #px; z-index: #; --reka-popper-available-width: #px; --reka-popper-available-height: #px; --reka-popper-anchor-width: #px; --reka-popper-anchor-height: #px;\">",
-    "  <div class=\"bg-surface border-line block rounded-lg border overflow-hidden hn-anim-pop z-(--hn-z-overlay) w-24 p-1 shadow-md outline-none\" data-dismissable-layer=\"\" tabindex=\"-1\" id=\"reka-popover-content-v-2\" aria-label=\"选择页码\" data-state=\"open\" aria-labelledby=\"\" role=\"dialog\" data-side=\"#\" data-align=\"#\" dir=\"ltr\" data-hn-pagination-popup=\"\" style=\"--reka-popover-content-transform-origin: var(--reka-popper-transform-origin); --reka-popover-content-available-width: var(--reka-popper-available-width); --reka-popover-content-available-height: var(--reka-popper-available-height); --reka-popover-trigger-width: var(--reka-popper-anchor-width); --reka-popover-trigger-height: var(--reka-popper-anchor-height);\">",
+    "  <div class=\"bg-surface border-line hn-link-box block rounded-lg border overflow-hidden hn-anim-pop z-(--hn-z-overlay) w-24 p-1 shadow-md outline-none\" data-dismissable-layer=\"\" tabindex=\"-1\" id=\"reka-popover-content-v-2\" aria-label=\"选择页码\" data-state=\"open\" aria-labelledby=\"\" role=\"dialog\" data-side=\"#\" data-align=\"#\" dir=\"ltr\" data-hn-pagination-popup=\"\" style=\"--reka-popover-content-transform-origin: var(--reka-popper-transform-origin); --reka-popover-content-available-width: var(--reka-popper-available-width); --reka-popover-content-available-height: var(--reka-popper-available-height); --reka-popover-trigger-width: var(--reka-popper-anchor-width); --reka-popover-trigger-height: var(--reka-popper-anchor-height);\">",
     "    <div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-h-56\">",
     "      <div data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\" data-overlayscrollbars=\"host\">",
     "        <div data-overlayscrollbars-contents=\"\" data-overlayscrollbars-viewport=\"scrollbarHidden overflowXHidden overflowYScroll\" tabindex=\"-1\" style=\"margin-right: #px; margin-bottom: #px; margin-left: #px; top: #px; right: auto; left: #px; width: calc(#% + #px); padding: #px;\">",
@@ -1209,8 +1202,7 @@
     "      <!--v-if-->",
     "      <!--v-if-->",
     "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\">",
-    "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\" data-visible=\"\">",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\" data-visible=\"\">"
   ],
   "escape closes the list and restores focus": [
     "<html-root style=\"\">",
@@ -1552,7 +1544,6 @@
   "touch opens the popup without skipping": [
     "<html-root style=\"\">",
     "<body-root>",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">",
     "<div id=\"parity-host\" data-v-app=\"\">",
     "  <div style=\"padding: #px #px; width: #px;\">",
     "    <div data-hn-pagination=\"\" class=\"max-w-full\">",
@@ -1666,7 +1657,7 @@
     "          <!--teleport end-->",
     "        <!--v-if-->",
     "<div data-reka-popper-content-wrapper=\"\" dir=\"ltr\" style=\"position: fixed; left: #px; top: #px; transform: translate(#px, #px); min-width: max-content; --reka-popper-transform-origin: #% #px; z-index: #; --reka-popper-available-width: #px; --reka-popper-available-height: #px; --reka-popper-anchor-width: #px; --reka-popper-anchor-height: #px;\">",
-    "  <div class=\"bg-surface border-line block rounded-lg border overflow-hidden hn-anim-pop z-(--hn-z-overlay) w-24 p-1 shadow-md outline-none\" data-dismissable-layer=\"\" tabindex=\"-1\" id=\"reka-popover-content-v-2\" aria-label=\"选择页码\" data-state=\"open\" aria-labelledby=\"\" role=\"dialog\" data-side=\"#\" data-align=\"#\" dir=\"ltr\" data-hn-pagination-popup=\"\" style=\"--reka-popover-content-transform-origin: var(--reka-popper-transform-origin); --reka-popover-content-available-width: var(--reka-popper-available-width); --reka-popover-content-available-height: var(--reka-popper-available-height); --reka-popover-trigger-width: var(--reka-popper-anchor-width); --reka-popover-trigger-height: var(--reka-popper-anchor-height);\">",
+    "  <div class=\"bg-surface border-line hn-link-box block rounded-lg border overflow-hidden hn-anim-pop z-(--hn-z-overlay) w-24 p-1 shadow-md outline-none\" data-dismissable-layer=\"\" tabindex=\"-1\" id=\"reka-popover-content-v-2\" aria-label=\"选择页码\" data-state=\"open\" aria-labelledby=\"\" role=\"dialog\" data-side=\"#\" data-align=\"#\" dir=\"ltr\" data-hn-pagination-popup=\"\" style=\"--reka-popover-content-transform-origin: var(--reka-popper-transform-origin); --reka-popover-content-available-width: var(--reka-popper-available-width); --reka-popover-content-available-height: var(--reka-popper-available-height); --reka-popover-trigger-width: var(--reka-popper-anchor-width); --reka-popover-trigger-height: var(--reka-popper-anchor-height);\">",
     "    <div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-h-56\">",
     "      <div data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\" data-overlayscrollbars=\"host\">",
     "        <div data-overlayscrollbars-contents=\"\" data-overlayscrollbars-viewport=\"scrollbarHidden overflowXHidden overflowYScroll\" tabindex=\"-1\" style=\"margin-right: #px; margin-bottom: #px; margin-left: #px; top: #px; right: auto; left: #px; width: calc(#% + #px); padding: #px;\">",
@@ -1743,8 +1734,7 @@
     "      <!--v-if-->",
     "      <!--v-if-->",
     "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\">",
-    "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\" data-visible=\"\">",
-    "<span data-reka-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: #; position: fixed; pointer-events: none;\">"
+    "      <div class=\"hn-scroll-shadow\" data-side=\"#\" aria-hidden=\"true\" data-visible=\"\">"
   ],
   "pending blocks the open popup": [
     "<html-root style=\"\">",
@@ -1993,7 +1983,7 @@
     "              <!--v-if-->",
     "              <!--v-if-->",
     "<div data-reka-popper-content-wrapper=\"\" dir=\"ltr\" style=\"position: fixed; left: #px; top: #px; transform: translate(#px, #px); min-width: max-content; --reka-popper-transform-origin: #% #px; z-index: #; --reka-popper-available-width: #px; --reka-popper-available-height: #px; --reka-popper-anchor-width: #px; --reka-popper-anchor-height: #px;\">",
-    "  <div class=\"bg-surface border-line rounded-lg border hn-anim-pop z-(--hn-z-overlay) flex w-[var(--hn-overlay-anchor-width)] min-w-40 flex-col overflow-hidden shadow-md outline-none [&[data-hn-fresh]_[data-highlighted]:not(:hover)]:[--hn-state-hover-opacity:0]\" data-dismissable-layer=\"\" tabindex=\"-1\" position=\"popper\" bodylock=\"true\" disableoutsidepointerevents=\"true\" id=\"reka-select-content-v-1\" role=\"listbox\" data-state=\"open\" data-side=\"#\" data-align=\"#\" dir=\"ltr\" data-hn-select-content=\"\" data-hn-fresh=\"\" style=\"box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; --hn-overlay-anchor-width: var(--reka-select-trigger-width); --hn-overlay-available-height: var(--reka-select-content-available-height); pointer-events: auto;\">",
+    "  <div class=\"bg-surface border-line hn-link-box rounded-lg border hn-anim-pop z-(--hn-z-overlay) flex w-[var(--hn-overlay-anchor-width)] min-w-40 flex-col overflow-hidden shadow-md outline-none [&[data-hn-fresh]_[data-highlighted]:not(:hover)]:[--hn-state-hover-opacity:0]\" data-dismissable-layer=\"\" tabindex=\"-1\" position=\"popper\" bodylock=\"true\" disableoutsidepointerevents=\"true\" id=\"reka-select-content-v-1\" role=\"listbox\" data-state=\"open\" data-side=\"#\" data-align=\"#\" dir=\"ltr\" data-hn-select-content=\"\" data-hn-fresh=\"\" style=\"box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; --hn-overlay-anchor-width: var(--reka-select-trigger-width); --hn-overlay-available-height: var(--reka-select-content-available-height); pointer-events: auto;\">",
     "    <div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-h-[min(20rem,var(--hn-overlay-available-height,20rem))]\">",
     "      <div data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\" data-overlayscrollbars=\"host\">",
     "        <div data-overlayscrollbars-contents=\"\" data-overlayscrollbars-viewport=\"scrollbarHidden overflowXHidden overflowYHidden\" tabindex=\"-1\" style=\"margin-right: #px; margin-bottom: #px; margin-left: #px; top: #px; right: auto; left: #px; width: calc(#% + #px); padding: #px;\">",
@@ -2163,9 +2153,7 @@
     "              <!--v-if-->",
     "              <!--v-if-->",
     "              <!--v-if-->",
-    "<div>",
-    "  <!--teleport start-->",
-    "  <!--teleport end-->"
+    "<!--v-if-->"
   ],
   "jump commits on Enter": [
     "<html-root style=\"\">",

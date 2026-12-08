@@ -19,6 +19,7 @@
       side?: 'top' | 'right' | 'bottom' | 'left'
       align?: 'start' | 'center' | 'end'
       sideOffset?: number
+      collisionPadding?: number | Partial<Record<'top' | 'right' | 'bottom' | 'left', number>>
       openDelay?: number
       closeDelay?: number
       padded?: boolean
@@ -30,6 +31,7 @@
       side: 'bottom',
       align: 'center',
       sideOffset: 8,
+      collisionPadding: 8,
       openDelay: 300,
       closeDelay: 150,
       padded: true,
@@ -62,6 +64,7 @@
           :side="props.side"
           :align="props.align"
           :side-offset="props.sideOffset"
+          :collision-padding="props.collisionPadding"
         >
           <Card
             :ref="contentRef"

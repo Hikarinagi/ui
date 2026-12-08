@@ -92,6 +92,16 @@ describe('icon button · 图标按钮惯例内置', () => {
     expect(onClick).toHaveBeenCalledOnce()
   })
 
+  it('edge 转发给 Button,以图标内缩量抵消外边距', async () => {
+    const w = mount(IconButton, {
+      props: { label: '更多', edge: 'end' },
+      slots: { default: () => h(Star) },
+      attachTo: attach(),
+    })
+    mounted.push(w)
+    expect(getComputedStyle(w.find('button').element).marginInlineEnd).toBe('-10px')
+  })
+
   it('loading 走 Button 的图标交接,禁点', async () => {
     const w = mount(IconButton, {
       props: { label: '保存', loading: true },
@@ -100,7 +110,8 @@ describe('icon button · 图标按钮惯例内置', () => {
     })
     mounted.push(w)
     const btn = w.find('button')
-    expect(btn.attributes('disabled')).toBeDefined()
+    expect(btn.attributes('aria-disabled')).toBe('true')
+    expect(btn.attributes('disabled')).toBeUndefined()
     expect(btn.find('[role="status"]').exists()).toBe(true)
   })
 })

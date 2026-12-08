@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
 import { userEvent } from '@vitest/browser/context'
 import { mount, type VueWrapper } from '@vue/test-utils'
-import { ref } from 'vue'
+import { h, ref } from 'vue'
 import Combobox from './Combobox.vue'
 import Input from '../input/Input.vue'
 import '../../../test/browser.css'
@@ -360,5 +360,32 @@ describe('combobox · 独立选中项资料', () => {
     expect(input.value).toBe('')
     await userEvent.keyboard('{Escape}')
     expect(value.value).toBeNull()
+  })
+
+  it.each([false, true])('empty 插槽替换无匹配时的空态文字（virtualize=%s）', async virtualize => {
+    const w = mount(Combobox, {
+      props: { options, virtualize },
+      slots: { empty: () => h('span', { 'data-custom-empty': '' }, '没有找到，换个词试试') },
+      attrs: { 'aria-label': '类型' },
+      attachTo: attach(),
+      global: { stubs: { transition: false } },
+    })
+    mounted.push(w)
+    const input = w.find('input').element as HTMLInputElement
+    await userEvent.click(input)
+    await vi.waitFor(() => expect(labels()).toContain('Galgame'))
+    expect(document.querySelector('[data-custom-empty]')).toBeNull()
+    await userEvent.keyboard('zz')
+    await vi.waitFor(() => expect(labels()).toEqual([]))
+    const content = document.querySelector('[data-hn-combobox-content]') as HTMLElement
+    await vi.waitFor(() =>
+      expect(content.querySelector('[data-custom-empty]')?.textContent).toBe(
+        '没有找到，换个词试试',
+      ),
+    )
+    expect(content.textContent).not.toContain('无匹配项')
+    await userEvent.keyboard('{Backspace}{Backspace}')
+    await vi.waitFor(() => expect(labels()).toContain('Galgame'))
+    expect(document.querySelector('[data-custom-empty]')).toBeNull()
   })
 })

@@ -22,7 +22,7 @@ import { Splitter, SplitterHandle, SplitterPanel } from '@hina-ui/vue'
 
 <Demo name="splitter/basic" />
 
-面板尺寸一律是百分比，取值 0 到 100，不接受像素值。
+面板尺寸默认是百分比，取值 0 到 100。`sizeUnit` 设为 `'px'` 时面板改用像素。
 
 ## 示例 {#examples}
 
@@ -34,7 +34,7 @@ import { Splitter, SplitterHandle, SplitterPanel } from '@hina-ui/vue'
 
 ### 尺寸约束 {#sizes}
 
-`defaultSize` 是面板的初始占比，`minSize` 与 `maxSize` 是拖动的下限与上限。三者都是百分比。不指定 `defaultSize` 时，剩余空间在未指定的面板之间均分。
+`defaultSize` 是面板的初始占比，`minSize` 与 `maxSize` 是拖动的下限与上限。三者的单位由面板的 `sizeUnit` 决定，默认是百分比。不指定 `defaultSize` 时，剩余空间在未指定的面板之间均分。
 
 约束用于防止面板被拖到不可用的宽度，例如目录窄到读不出条目。
 
@@ -49,6 +49,14 @@ import { Splitter, SplitterHandle, SplitterPanel } from '@hina-ui/vue'
 这与 `minSize` 是两件事：`minSize` 是拖动过程中的下限，`collapsible` 则是越过下限后吸附到收起态。
 
 <Demo name="splitter/collapsible" />
+
+### 像素尺寸与代码控制 {#pixel}
+
+`sizeUnit` 设为 `'px'` 时，`defaultSize`、`minSize`、`maxSize` 与 `collapsedSize` 都按像素计。容器尺寸变化时该面板保持像素宽度，百分比面板分配剩余空间。
+
+面板的 ref 提供 `collapse()`、`expand()`、`resize(size)`、`getSize()` 与 `isCollapsed()`。`resize` 与 `getSize` 使用面板自身的单位。`expand()` 恢复收起前的尺寸。拖动、键盘与代码引起的变化都会触发 `collapse`、`expand` 与 `resize` 事件。
+
+<Demo name="splitter/pixel" />
 
 ### 嵌套 {#nested}
 
@@ -93,18 +101,34 @@ import { Splitter, SplitterHandle, SplitterPanel } from '@hina-ui/vue'
 
 ### SplitterPanel {#panel}
 
-| 属性            | 类型      | 默认值  | 说明                       |
-| --------------- | --------- | ------- | -------------------------- |
-| `defaultSize`   | `number`  | —       | 初始占比，百分比           |
-| `minSize`       | `number`  | —       | 拖动下限，百分比           |
-| `maxSize`       | `number`  | `100`   | 拖动上限，百分比           |
-| `collapsible`   | `boolean` | `false` | 越过下限后是否吸附到收起态 |
-| `collapsedSize` | `number`  | `0`     | 收起态的占比，百分比       |
-| `class`         | `string`  | —       | 追加到根元素的类           |
+| 属性            | 类型          | 默认值  | 说明                          |
+| --------------- | ------------- | ------- | ----------------------------- |
+| `defaultSize`   | `number`      | —       | 初始尺寸，单位为 `sizeUnit`   |
+| `minSize`       | `number`      | —       | 拖动下限，单位为 `sizeUnit`   |
+| `maxSize`       | `number`      | `100%`  | 拖动上限，单位为 `sizeUnit`   |
+| `collapsible`   | `boolean`     | `false` | 越过下限后是否吸附到收起态    |
+| `collapsedSize` | `number`      | `0`     | 收起态尺寸，单位为 `sizeUnit` |
+| `sizeUnit`      | `'%' \| 'px'` | `'%'`   | 以上四个尺寸的单位            |
+| `class`         | `string`      | —       | 追加到根元素的类              |
 
 | 插槽      | 说明     |
 | --------- | -------- |
 | `default` | 面板内容 |
+
+| 事件       | 参数                                            | 说明                        |
+| ---------- | ----------------------------------------------- | --------------------------- |
+| `collapse` | —                                               | 面板收起                    |
+| `expand`   | —                                               | 面板从收起态展开            |
+| `resize`   | `(size: number, prevSize: number \| undefined)` | 尺寸变化，单位为 `sizeUnit` |
+
+| 暴露          | 类型                       | 说明                                       |
+| ------------- | -------------------------- | ------------------------------------------ |
+| `element`     | `HTMLElement \| undefined` | 根节点                                     |
+| `collapse`    | `() => void`               | 收起到 `collapsedSize`，需要 `collapsible` |
+| `expand`      | `() => void`               | 恢复收起前的尺寸                           |
+| `resize`      | `(size: number) => void`   | 在上下限内设置尺寸，单位为 `sizeUnit`      |
+| `getSize`     | `() => number`             | 当前尺寸，单位为 `sizeUnit`                |
+| `isCollapsed` | `() => boolean`            | 是否处于收起态                             |
 
 ### SplitterHandle {#handle}
 

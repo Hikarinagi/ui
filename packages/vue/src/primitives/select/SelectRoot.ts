@@ -124,6 +124,7 @@ export const SelectRoot = defineComponent({
     disabled: { type: Boolean, required: false },
     name: { type: String, required: false },
     required: { type: Boolean, required: false },
+    nativeOptions: { type: Array as PropType<SelectOptionRecord[]>, required: false },
   },
   emits: ['update:modelValue', 'update:open'],
   setup(props, { emit, slots }) {
@@ -149,10 +150,9 @@ export const SelectRoot = defineComponent({
     const dir = useDirection(propDir)
     const isFormControl = useFormControl(triggerElement)
     const optionsSet = ref(new Set<SelectOptionRecord>()) as Ref<Set<SelectOptionRecord>>
+    const nativeOptions = computed(() => props.nativeOptions ?? Array.from(optionsSet.value))
     const nativeSelectKey = computed(() =>
-      Array.from(optionsSet.value)
-        .map(option => option.value)
-        .join(';'),
+      nativeOptions.value.map(option => option.value).join(';'),
     )
 
     function handleValueChange(value: unknown) {
@@ -227,7 +227,7 @@ export const SelectRoot = defineComponent({
                     h(
                       Fragment,
                       null,
-                      Array.from(optionsSet.value).map(option =>
+                      nativeOptions.value.map(option =>
                         h(
                           'option',
                           mergeProps(

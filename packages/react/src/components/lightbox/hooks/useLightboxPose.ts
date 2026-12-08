@@ -1,7 +1,7 @@
 import type { LightboxFrames } from './useLightboxFrames'
 import { openPose, type Pose } from '../../../../../shared/src/lib/lightbox/pose'
 import { clipOf } from '../../../../../shared/src/lib/lightbox/clip'
-import { sourceRect } from '../../../../../shared/src/lib/lightbox/source'
+import { sourceImage, sourceRect } from '../../../../../shared/src/lib/lightbox/source'
 import type { LightboxItem } from '../types'
 
 export function createLightboxPose(
@@ -29,7 +29,16 @@ export function createLightboxPose(
     }
     const clip = clipOf(el, box)
     if (clip.rect.width <= 0 || clip.rect.height <= 0) return null
-    return openPose(frames.frameOf(item), box, natural, item?.fit, clip.corners, clip.rect)
+    const image = sourceImage(el, box, item?.fit)
+    return openPose(
+      frames.frameOf(item),
+      image.box,
+      natural,
+      image.fit,
+      clip.corners,
+      clip.rect,
+      image.position,
+    )
   }
 
   return { fromSource }

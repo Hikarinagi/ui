@@ -14,7 +14,9 @@ links:
 import { Prose } from '@hina-ui/vue'
 ```
 
-Put a fragment of HTML inside the container and its native tags pick up the typography styles. Use it for rendered Markdown, rich text from an API, or content produced by an editor.
+Native tags inside the container pick up the typography styles. Use it for rendered Markdown, rich text from an API, or content produced by an editor.
+
+Pass an HTML string through `html`. The string is rendered during server-side rendering as well, and it takes precedence over the default slot. Content from untrusted sources must be sanitised before it is passed in.
 
 <Demo name="prose/basic" />
 
@@ -47,11 +49,12 @@ Elements are spaced vertically, but the top margin of the first child and the bo
 
 ### Props {#props}
 
-| Prop      | Type                  | Default | Description                                   |
-| --------- | --------------------- | ------- | --------------------------------------------- |
-| `as`      | `string \| Component` | `'div'` | Element or component to render                |
-| `asChild` | `boolean`             | `false` | Render nothing, merging into the single child |
-| `class`   | `string`              | —       | Classes appended to the root                  |
+| Prop      | Type                  | Default | Description                                                    |
+| --------- | --------------------- | ------- | -------------------------------------------------------------- |
+| `html`    | `string`              | —       | HTML string rendered as the content; replaces the default slot |
+| `as`      | `string \| Component` | `'div'` | Element or component to render                                 |
+| `asChild` | `boolean`             | `false` | Render nothing, merging into the single child                  |
+| `class`   | `string`              | —       | Classes appended to the root                                   |
 
 ### Slots {#slots}
 

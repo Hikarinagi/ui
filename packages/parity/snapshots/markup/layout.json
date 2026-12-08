@@ -29,24 +29,24 @@
     "  <!--]-->"
   ],
   "Card": [
-    "<div class=\"bg-surface border-line block rounded-lg border shadow-sm p-[var(--hn-panel-p)]\">",
+    "<div class=\"bg-surface border-line hn-link-box block rounded-lg border shadow-sm p-[var(--hn-panel-p)]\">",
     "  <!--[-->",
     "  \"Body\"",
     "  <!--]-->"
   ],
   "Card as a link": [
-    "<a class=\"bg-surface border-line block rounded-lg border shadow-sm p-[var(--hn-panel-p)]\" href=\"/docs\" target=\"_blank\" rel=\"noopener\">",
+    "<a class=\"bg-surface border-line hn-link-box block rounded-lg border shadow-sm p-[var(--hn-panel-p)]\" href=\"/docs\" target=\"_blank\" rel=\"noopener\">",
     "  <!--[-->",
     "  \"Body\"",
     "  <!--]-->"
   ],
   "Card asChild lends its classes to the child": [
-    "<a class=\"bg-surface border-line block rounded-lg border shadow-sm overflow-hidden p-2 block\" href=\"/docs\">",
+    "<a class=\"bg-surface border-line hn-link-box block rounded-lg border shadow-sm overflow-hidden p-2 block\" href=\"/docs\">",
     "  \"Body\""
   ],
   "Card asChild with several children merges into the first, as Reka Slot does": [
     "<!--[-->",
-    "<a class=\"bg-surface border-line block rounded-lg border shadow-sm p-[var(--hn-panel-p)]\" href=\"/docs\">",
+    "<a class=\"bg-surface border-line hn-link-box block rounded-lg border shadow-sm p-[var(--hn-panel-p)]\" href=\"/docs\">",
     "  \"Docs\"",
     "<span>",
     "  \"tail\"",
@@ -59,7 +59,7 @@
     "  <!--]-->"
   ],
   "Card unpadded as article": [
-    "<article class=\"bg-surface border-line block rounded-lg border shadow-sm overflow-hidden\">",
+    "<article class=\"bg-surface border-line hn-link-box block rounded-lg border shadow-sm overflow-hidden\">",
     "  <!--[-->",
     "  \"Body\"",
     "  <!--]-->"

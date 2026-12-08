@@ -4,7 +4,7 @@ import {
   EXCEEDED_VERTICAL_MAX,
   EXCEEDED_VERTICAL_MIN,
 } from './flags'
-import type { DragState, PanelData } from './types'
+import type { DragState, PanelData, SizeUnit } from './types'
 
 type CursorState = 'horizontal' | 'intersection' | 'vertical'
 
@@ -72,6 +72,7 @@ export function computePanelFlexBoxStyle({
   panelData,
   panelIndex,
   precision = 3,
+  sizeUnit = '%',
 }: {
   defaultSize: number | undefined
   dragState: DragState | null
@@ -79,8 +80,17 @@ export function computePanelFlexBoxStyle({
   panelData: PanelData[]
   panelIndex: number
   precision?: number
+  sizeUnit?: SizeUnit
 }) {
   const size = layout[panelIndex]
+  if (size == null && sizeUnit === 'px' && defaultSize !== undefined)
+    return {
+      flexBasis: `${defaultSize}px`,
+      flexGrow: '0',
+      flexShrink: 0,
+      overflow: 'hidden',
+      pointerEvents: dragState !== null ? 'none' : undefined,
+    } as const
   let flexGrow: string
   if (size == null) flexGrow = defaultSize !== undefined ? defaultSize.toPrecision(precision) : '1'
   else if (panelData.length === 1) flexGrow = '1'

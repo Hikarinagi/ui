@@ -1,6 +1,6 @@
 {
   "basic demo": [
-    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-[0.75em] [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer w-full max-w-lg\">",
+    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-(--hn-table-edge,0.75em) [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer w-full max-w-lg\">",
     "  <div data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\">",
     "    <div data-overlayscrollbars-contents=\"\">",
     "      <!--[-->",
@@ -83,7 +83,7 @@
     "  <!--]-->"
   ],
   "unit harness with caption and end alignment": [
-    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-w-full rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-[0.75em] [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer\">",
+    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-w-full rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-(--hn-table-edge,0.75em) [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer\">",
     "  <div data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\">",
     "    <div data-overlayscrollbars-contents=\"\">",
     "      <!--[-->",
@@ -153,7 +153,7 @@
     "  <!--]-->"
   ],
   "align start center end": [
-    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-[0.75em] [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer w-full max-w-lg\">",
+    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-(--hn-table-edge,0.75em) [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer w-full max-w-lg\">",
     "  <div data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\">",
     "    <div data-overlayscrollbars-contents=\"\">",
     "      <!--[-->",
@@ -221,7 +221,7 @@
     "  <!--]-->"
   ],
   "explicit start alignment": [
-    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-w-full rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-[0.75em] [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer\">",
+    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-w-full rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-(--hn-table-edge,0.75em) [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer\">",
     "  <div data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\">",
     "    <div data-overlayscrollbars-contents=\"\">",
     "      <!--[-->",
@@ -274,7 +274,7 @@
     "  <!--]-->"
   ],
   "caption demo": [
-    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-[0.75em] [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer w-full max-w-lg\">",
+    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-(--hn-table-edge,0.75em) [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer w-full max-w-lg\">",
     "  <div data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\">",
     "    <div data-overlayscrollbars-contents=\"\">",
     "      <!--[-->",
@@ -332,7 +332,7 @@
     "  <!--]-->"
   ],
   "hover false": [
-    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-[0.75em] [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] w-full max-w-lg\">",
+    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-(--hn-table-edge,0.75em) [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] w-full max-w-lg\">",
     "  <div data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\">",
     "    <div data-overlayscrollbars-contents=\"\">",
     "      <!--[-->",
@@ -388,7 +388,7 @@
     "  <!--]-->"
   ],
   "row header scope": [
-    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-[0.75em] [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer w-full max-w-xl\">",
+    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-(--hn-table-edge,0.75em) [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer w-full max-w-xl\">",
     "  <div data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\">",
     "    <div data-overlayscrollbars-contents=\"\">",
     "      <!--[-->",
@@ -456,7 +456,7 @@
     "  <!--]-->"
   ],
   "sticky column head and cells": [
-    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-[0.75em] [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer w-full max-w-lg [&_td]:whitespace-nowrap [&_th]:whitespace-nowrap\">",
+    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-(--hn-table-edge,0.75em) [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer w-full max-w-lg [&_td]:whitespace-nowrap [&_th]:whitespace-nowrap\">",
     "  <div data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\">",
     "    <div data-overlayscrollbars-contents=\"\">",
     "      <!--[-->",
@@ -572,7 +572,7 @@
     "  <!--]-->"
   ],
   "sticky header scrolls both axes": [
-    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-[0.75em] [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer [&_thead_th]:sticky [&_thead_th]:top-0 [&_thead_th]:z-[2] max-h-72 w-full max-w-lg\">",
+    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-(--hn-table-edge,0.75em) [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer [&_thead_th]:sticky [&_thead_th]:top-0 [&_thead_th]:z-[2] max-h-72 w-full max-w-lg\">",
     "  <div data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\">",
     "    <div data-overlayscrollbars-contents=\"\">",
     "      <!--[-->",
@@ -700,7 +700,7 @@
     "  <!--]-->"
   ],
   "variant primary": [
-    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-w-full rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-[0.75em] [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer\">",
+    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-w-full rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-(--hn-table-edge,0.75em) [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer\">",
     "  <div data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\">",
     "    <div data-overlayscrollbars-contents=\"\">",
     "      <!--[-->",
@@ -756,7 +756,7 @@
     "  <!--]-->"
   ],
   "variant secondary": [
-    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-w-full rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-[0.75em] [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 [&_thead_th]:bg-inset [&_thead_th:first-child]:rounded-ss-md [&_thead_th:last-child]:rounded-se-md [--hn-table-bg:var(--hn-bg-canvas)] [--hn-table-head-bg:var(--hn-bg-inset)] [&_tbody_tr]:hn-state-layer\">",
+    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-w-full rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-(--hn-table-edge,0.75em) [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 [&_thead_th]:bg-inset [&_thead_th:first-child]:rounded-ss-(--hn-table-head-radius,var(--radius-md)) [&_thead_th:last-child]:rounded-se-(--hn-table-head-radius,var(--radius-md)) [--hn-table-bg:var(--hn-bg-canvas)] [--hn-table-head-bg:var(--hn-bg-inset)] [&_tbody_tr]:hn-state-layer\">",
     "  <div data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\">",
     "    <div data-overlayscrollbars-contents=\"\">",
     "      <!--[-->",
@@ -812,7 +812,7 @@
     "  <!--]-->"
   ],
   "cell class merges with variants": [
-    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-w-full rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-[0.75em] [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer\">",
+    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-w-full rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-(--hn-table-edge,0.75em) [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer\">",
     "  <div data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\">",
     "    <div data-overlayscrollbars-contents=\"\">",
     "      <!--[-->",
@@ -855,7 +855,7 @@
     "    <!--[-->",
     "    \"compact\"",
     "    <!--]-->",
-    "  <div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-w-full rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-[0.75em] [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer\">",
+    "  <div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-w-full rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-(--hn-table-edge,0.75em) [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer\">",
     "    <div data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\">",
     "      <div data-overlayscrollbars-contents=\"\">",
     "        <!--[-->",
@@ -901,7 +901,7 @@
     "  <!--]-->"
   ],
   "parts forward attributes and classes": [
-    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-w-full rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-[0.75em] [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer\">",
+    "<div class=\"hn-scroll-area relative grid grid-cols-1 grid-rows-1 overflow-hidden max-w-full rounded-lg [&_th]:h-(--hn-row-h) [&_td]:h-(--hn-row-h) [&_caption>span]:sticky [&_caption>span]:start-(--hn-table-edge,0.75em) [&_caption>span]:inline-block [&_tbody_tr:last-child_td]:border-b-0 bg-surface border-line border shadow-sm [&_thead_th]:bg-subtle [--hn-table-bg:var(--hn-surface)] [--hn-table-head-bg:var(--hn-bg-subtle)] [&_tbody_tr]:hn-state-layer\">",
     "  <div id=\"tbl\" data-x=\"1\" style=\"margin-top:4px;\" data-overlayscrollbars-initialize=\"\" class=\"min-h-0 w-full\">",
     "    <div data-overlayscrollbars-contents=\"\">",
     "      <!--[-->",

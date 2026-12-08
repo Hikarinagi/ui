@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { useId } from 'react'
+import { motion } from 'motion/react'
 import { Highlight } from './Highlight'
 import { Tabs } from '../tabs/Tabs'
 import { TabsList } from '../tabs/TabsList'
@@ -111,6 +112,74 @@ describe('Highlight 动画轴向', () => {
       )
     }
   })
+
+  it.each(['x', 'y'] as const)(
+    'axis=%s 的父级布局动画从零尺寸展开时不抛错，页面上其他动画继续',
+    async axis => {
+      const errors: unknown[] = []
+      const onError = (event: ErrorEvent) => errors.push(event.error)
+      window.addEventListener('error', onError)
+      const transforms: string[] = []
+      function Scene({ open, offset }: { open: boolean; offset: number }) {
+        return (
+          <div>
+            <motion.div
+              layout
+              style={{
+                position: 'relative',
+                overflow: 'hidden',
+                width: axis === 'y' && !open ? '0px' : '400px',
+                height: axis === 'x' && !open ? '0px' : '200px',
+              }}
+            >
+              <Highlight
+                axis={axis}
+                style={{
+                  position: 'absolute',
+                  left: axis === 'x' ? offset + 'px' : '0',
+                  top: axis === 'y' ? offset + 'px' : '0',
+                  width: '60px',
+                  height: '30px',
+                }}
+              />
+            </motion.div>
+            <motion.div
+              data-probe=""
+              style={{ width: '10px', height: '10px' }}
+              initial={{ x: 0 }}
+              animate={{ x: 300 }}
+              transition={{ duration: 3, ease: 'linear' }}
+            />
+          </div>
+        )
+      }
+      const wrapper = await mount(<Scene open offset={0} />)
+      const highlight = wrapper.container.querySelector('[data-hn-highlight]') as HTMLElement
+      const probe = () =>
+        wrapper.container.querySelector('[data-probe]')!.getBoundingClientRect().left
+      await frame()
+      await frame()
+      for (const [open, offset] of [
+        [false, 100],
+        [true, 0],
+        [false, 0],
+        [true, 120],
+      ] as const) {
+        await wrapper.rerender(<Scene open={open} offset={offset} />)
+        for (let index = 0; index < 4; index++) {
+          await frame()
+          transforms.push(highlight.style.transform)
+        }
+      }
+      const before = probe()
+      await new Promise(resolve => setTimeout(resolve, 200))
+      expect(probe()).toBeGreaterThan(before + 5)
+      window.removeEventListener('error', onError)
+      expect(errors).toEqual([])
+      expect(transforms.some(value => value.includes('scale'))).toBe(true)
+      expect(transforms.filter(value => /Infinity|NaN/.test(value))).toEqual([])
+    },
+  )
 
   describe.each([false, true])('共享布局 %s', shared => {
     it.each([undefined, 'x', 'y'] as const)('axis=%s 约束位移并保留宽高动画', async axis => {

@@ -44,6 +44,14 @@ A card carries no clickable styling of its own: no hover tint, no shadow step. W
 
 Don't do this when only one part of the card is clickable — put a `Button` or `Link` there and leave the card static.
 
+### Whole-card link {#link}
+
+When the card also holds buttons or links of its own, wrap the title in a `CardLink` instead. It renders an `a` and stretches a click layer over the nearest `Card`: a click anywhere on the card follows the link, hovering raises a state layer, and keyboard focus draws the focus ring around the whole card. Links, buttons, form controls, labels and elements with `tabindex` inside the card sit above the layer and act on their own.
+
+<Demo name="card/link" />
+
+`as="button"` renders a button instead of a link, and `asChild` merges the layer into a router link. To use it in a container other than `Card`, add the `hn-link-box` class to that container. Text under the layer cannot be selected with the pointer.
+
 ### Density {#density}
 
 Padding reads a density token, so setting `data-density="compact"` on any ancestor tightens every card inside it. Nothing needs to be passed to the card.
@@ -54,6 +62,7 @@ Padding reads a density token, so setting `data-density="compact"` on any ancest
 
 - A card renders a `div` by default. It carries no role, and screen readers announce its content as ordinary content.
 - When the whole card is clickable it must become a `button` or a link. Never attach a click handler to a `div`: the keyboard can't reach it and screen readers won't announce it as a control.
+- With `CardLink`, the link's accessible name is its own text, usually the title. The other controls in the card remain separate tab stops.
 - Use `Heading` for titles inside a card and pick a `level` that continues the page's existing heading outline.
 
 ## API {#api}
@@ -72,3 +81,15 @@ Padding reads a density token, so setting `data-density="compact"` on any ancest
 | Slot      | Description        |
 | --------- | ------------------ |
 | `default` | The card's content |
+
+### CardLink {#card-link}
+
+| Prop       | Type                  | Default | Description                                   |
+| ---------- | --------------------- | ------- | --------------------------------------------- |
+| `as`       | `string \| Component` | `'a'`   | Element or component to render                |
+| `as-child` | `boolean`             | `false` | Render nothing, merging into the single child |
+| `class`    | `string`              | —       | Classes appended to the root                  |
+
+| Slot      | Description                           |
+| --------- | ------------------------------------- |
+| `default` | The link text, usually the card title |

@@ -67,7 +67,7 @@
   "button variant loading with label": [
     "<div data-hn-file-upload=\"\" class=\"flex w-full min-w-0 flex-col gap-2\">",
     "  <input type=\"file\" class=\"hidden\" tabindex=\"-1\" aria-hidden=\"true\" disabled=\"\">",
-    "  <button type=\"button\" disabled=\"\" aria-busy=\"true\" data-loading=\"\" class=\"hn-interactive relative isolate inline-flex shrink-0 items-center justify-center gap-[var(--hn-control-gap)] rounded-md border font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 hn-state-layer border-line hover:border-line-strong h-[var(--hn-control-h-md)] px-[var(--hn-control-px-md)] text-base [&_svg]:size-4 text-fg self-start\">",
+    "  <button type=\"button\" data-disabled=\"\" aria-disabled=\"true\" aria-busy=\"true\" data-loading=\"\" class=\"hn-interactive relative isolate inline-flex shrink-0 items-center justify-center gap-[var(--hn-control-gap)] rounded-md border font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 hn-state-layer border-line hover:border-line-strong h-[var(--hn-control-h-md)] px-[var(--hn-control-px-md)] text-base [&_svg]:size-4 text-fg self-start\">",
     "    <!--[-->",
     "    <div aria-hidden=\"true\" class=\"hn-ripple\">",
     "      <div class=\"hn-ripple-surface\">",

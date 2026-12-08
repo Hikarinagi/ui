@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
-import { h, nextTick, reactive, useId } from 'vue'
+import { h, nextTick, reactive, useId, type Component } from 'vue'
+import { Motion as MotionView } from 'motion-v'
 import Highlight from './Highlight.vue'
 import SegmentedControl from '../segmented-control/SegmentedControl.vue'
 import Tabs from '../tabs/Tabs.vue'
@@ -16,6 +17,7 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
+const Motion = MotionView as Component
 const frame = () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
 const options = [
   { value: 'a', label: 'First' },
@@ -119,6 +121,83 @@ describe('Highlight 动画轴向', () => {
       )
     }
   })
+
+  it.each(['x', 'y'] as const)(
+    'axis=%s 的父级布局动画从零尺寸展开时不抛错，页面上其他动画继续',
+    async axis => {
+      const errors: unknown[] = []
+      const onError = (event: ErrorEvent) => errors.push(event.error)
+      window.addEventListener('error', onError)
+      const state = reactive({ open: true, offset: 0 })
+      const transforms: string[] = []
+      const wrapper = mount(
+        {
+          setup: () => () =>
+            h('div', [
+              h(
+                Motion,
+                {
+                  layout: true,
+                  style: {
+                    position: 'relative',
+                    overflow: 'hidden',
+                    width: axis === 'y' && !state.open ? '0px' : '400px',
+                    height: axis === 'x' && !state.open ? '0px' : '200px',
+                  },
+                },
+                () => [
+                  h(Highlight, {
+                    axis,
+                    style: {
+                      position: 'absolute',
+                      left: axis === 'x' ? state.offset + 'px' : '0',
+                      top: axis === 'y' ? state.offset + 'px' : '0',
+                      width: '60px',
+                      height: '30px',
+                    },
+                  }),
+                ],
+              ),
+              h('div', { 'data-probe': '' }, [
+                h(Motion, {
+                  style: { width: '10px', height: '10px' },
+                  initial: { x: 0 },
+                  animate: { x: 300 },
+                  transition: { duration: 3, ease: 'linear' },
+                }),
+              ]),
+            ]),
+        },
+        { attachTo: document.body },
+      )
+      mounted.push(wrapper)
+      const highlight = wrapper.get('[data-hn-highlight]').element as HTMLElement
+      const probe = () => wrapper.get('[data-probe] > *').element.getBoundingClientRect().left
+      await frame()
+      await frame()
+      for (const [open, offset] of [
+        [false, 100],
+        [true, 0],
+        [false, 0],
+        [true, 120],
+      ] as const) {
+        state.open = open
+        state.offset = offset
+        await nextTick()
+        for (let index = 0; index < 4; index++) {
+          await frame()
+          transforms.push(highlight.style.transform)
+        }
+      }
+      const before = probe()
+      await new Promise(resolve => setTimeout(resolve, 200))
+      expect(probe()).toBeGreaterThan(before + 5)
+      window.removeEventListener('error', onError)
+      expect(errors).toEqual([])
+      expect(transforms.some(value => value.includes('scale'))).toBe(true)
+      expect(transforms.filter(value => /Infinity|NaN/.test(value))).toEqual([])
+    },
+  )
 
   describe.each([false, true])('共享布局 %s', shared => {
     it.each([undefined, 'x', 'y'] as const)('axis=%s 约束位移并保留宽高动画', async axis => {

@@ -75,6 +75,108 @@ describe('键盘可达性', () => {
     await userEvent.keyboard('{Enter}')
     expect(onClick).not.toHaveBeenCalled()
   })
+
+  it('进入 loading 时保留焦点,点击、Enter、Space 与表单提交都被拦下', async () => {
+    const onClick = vi.fn()
+    const onSubmit = vi.fn((event: Event) => event.preventDefault())
+    const form = document.createElement('form')
+    form.addEventListener('submit', onSubmit)
+    const input = document.createElement('input')
+    form.appendChild(input)
+    document.body.appendChild(form)
+    const w = mount(Button, {
+      props: { type: 'submit', onClick },
+      slots: { default: () => '保存' },
+      attachTo: form,
+    })
+    const button = w.element as HTMLButtonElement
+    button.focus()
+    await w.setProps({ loading: true })
+    expect(document.activeElement).toBe(button)
+    expect(button.disabled).toBe(false)
+    expect(button.getAttribute('aria-disabled')).toBe('true')
+    await vi.waitFor(() => expect(getComputedStyle(button).opacity).toBe('0.5'))
+
+    await userEvent.keyboard('{Enter}')
+    await userEvent.keyboard(' ')
+    button.click()
+    input.focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onClick).not.toHaveBeenCalled()
+    expect(onSubmit).not.toHaveBeenCalled()
+
+    await userEvent.tab()
+    expect(document.activeElement).toBe(button)
+
+    await w.setProps({ loading: false })
+    expect(document.activeElement).toBe(button)
+    await userEvent.keyboard('{Enter}')
+    expect(onClick).toHaveBeenCalledOnce()
+    expect(onSubmit).toHaveBeenCalledOnce()
+  })
+})
+
+describe('edge 贴齐内容边缘', () => {
+  const sizes = ['xs', 'sm', 'md', 'lg'] as const
+
+  function row(edge: 'start' | 'end', size: (typeof sizes)[number], iconOnly: boolean) {
+    const host = attach()
+    host.style.cssText = 'display:flex;width:320px;justify-content:space-between'
+    host.dataset.edge = edge
+    const button = mount(Button, {
+      props: {
+        variant: 'ghost',
+        size,
+        edge,
+        iconOnly,
+        ...(iconOnly ? { 'aria-label': '更多' } : {}),
+      },
+      slots: {
+        default: () => (iconOnly ? h('svg', { viewBox: '0 0 16 16' }) : '查看全部'),
+      },
+      global: { stubs: { transition: false } },
+      attachTo: host,
+    })
+    if (edge === 'end') host.insertBefore(document.createElement('span'), host.firstChild)
+    else host.appendChild(document.createElement('span'))
+    return { host, element: button.element as HTMLElement }
+  }
+
+  it.each(sizes)('size=%s 的文字按钮,文字与容器边缘对齐', size => {
+    for (const edge of ['start', 'end'] as const) {
+      const { host, element } = row(edge, size, false)
+      const box = element.getBoundingClientRect()
+      const bounds = host.getBoundingClientRect()
+      const style = getComputedStyle(element)
+      const border = Number.parseFloat(style.borderLeftWidth)
+      if (edge === 'start')
+        expect(box.left + Number.parseFloat(style.paddingLeft) + border).toBeCloseTo(bounds.left, 1)
+      else
+        expect(box.right - Number.parseFloat(style.paddingRight) - border).toBeCloseTo(
+          bounds.right,
+          1,
+        )
+    }
+  })
+
+  it.each(sizes)('size=%s 的图标按钮,图标与容器边缘对齐', size => {
+    for (const edge of ['start', 'end'] as const) {
+      const { host, element } = row(edge, size, true)
+      const icon = element.querySelector('svg')!.getBoundingClientRect()
+      const bounds = host.getBoundingClientRect()
+      if (edge === 'start') expect(icon.left).toBeCloseTo(bounds.left, 1)
+      else expect(icon.right).toBeCloseTo(bounds.right, 1)
+    }
+  })
+
+  it('link 变体没有内边距,edge 不改变外边距', () => {
+    const w = mount(Button, {
+      props: { variant: 'link', edge: 'end' },
+      slots: { default: () => '链接' },
+      attachTo: attach(),
+    })
+    expect(getComputedStyle(w.element as HTMLElement).marginInlineEnd).toBe('0px')
+  })
 })
 
 describe('尺寸', () => {

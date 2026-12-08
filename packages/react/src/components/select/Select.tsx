@@ -115,7 +115,13 @@ export function Select<T extends SelectOption = SelectOption>({
     },
     attrs,
   )
-  const selected = flattenOptions(options).find(option => option.value === model)
+  const flat = flattenOptions(options)
+  const selected = flat.find(option => option.value === model)
+  const nativeOptions = (virtualize ? (selected ? [selected] : []) : flat).map(option => ({
+    value: option.value,
+    disabled: option.disabled,
+    textContent: option.label,
+  }))
   const clearing = !!clearable && model != null && model !== '' && !disabled
   const { reserved: clearSpace, hooks: clearTransition } = useClearTransition(clearing)
 
@@ -142,6 +148,7 @@ export function Select<T extends SelectOption = SelectOption>({
       name={name}
       required={required}
       autocomplete={autocomplete}
+      nativeOptions={nativeOptions}
     >
       <div
         ref={setHost}

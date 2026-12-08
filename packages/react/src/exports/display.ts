@@ -1,5 +1,7 @@
 export { Card } from '../components/card/Card'
 export type { CardProps } from '../components/card/Card'
+export { CardLink } from '../components/card/CardLink'
+export type { CardLinkProps } from '../components/card/CardLink'
 export type { CardVariants } from '../components/card/card.variants'
 export { Callout } from '../components/callout/Callout'
 export type { CalloutProps } from '../components/callout/Callout'

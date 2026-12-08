@@ -20,7 +20,7 @@ import { useBodyScrollLock } from '../body-scroll-lock'
 import { usePortalContainer } from '../../lib/config'
 import { focus, focusFirst, getActiveElement, getTabbableCandidates } from './focus'
 import { guardLayer } from '../utils/dismissable'
-import { hideOutside } from '../../../../shared/src/primitives/dialog'
+import { focusMovedAway, hideOutside } from '../../../../shared/src/primitives/dialog'
 import { DismissableLayer } from '../dismissable-layer'
 import { FocusScope } from '../focus-scope'
 import { Portal as HnPortal } from '../portal'
@@ -353,7 +353,8 @@ function DialogContentNonModal({
 
   useEffect(() => {
     if (!present && wasPresent.current) {
-      if (!interacted.current) context.triggerElement.current?.focus()
+      if (!interacted.current && !focusMovedAway(context.contentElement.current))
+        context.triggerElement.current?.focus()
       interacted.current = false
       pointerDown.current = false
     }
@@ -370,7 +371,8 @@ function DialogContentNonModal({
       onCloseAutoFocus={event => {
         onCloseAutoFocus?.(event)
         if (!event.defaultPrevented) {
-          if (!interacted.current) context.triggerElement.current?.focus()
+          if (!interacted.current && !focusMovedAway(context.contentElement.current))
+            context.triggerElement.current?.focus()
           event.preventDefault()
         }
         interacted.current = false

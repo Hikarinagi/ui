@@ -108,6 +108,7 @@ import { Select } from '@hina-ui/vue'
 - 打开期间页面锁定滚动，点击外部或者按 Esc 关闭。
 - 支持方向键、Home、End 以及输入首字母快速定位。
 - 选中后浮层关闭，焦点回到触发器。
+- 选项只在列表打开时渲染。设置 `name` 后，隐藏的原生 `select` 在关闭时也带有 `options` 中的全部选项；开启 `virtualize` 时只带已选项。
 
 ## 无障碍 {#a11y}
 

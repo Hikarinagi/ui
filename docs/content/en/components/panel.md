@@ -44,6 +44,10 @@ With `padded` set to `false` the body has no padding, so lists and tables that c
 
 <Demo name="panel/unpadded" />
 
+A `Table` placed in an unpadded body takes the panel padding as the inline padding of its first and last columns, lining them up with the title, and its header corners become square. Use the `secondary` variant there.
+
+<Demo name="panel/table" />
+
 ### Heading level {#level}
 
 `level` decides whether the title renders as `h2`, `h3` or `h4`, `h2` by default; a page has a single `h1`, so panel titles start at level two and step down one level when nested in another block.

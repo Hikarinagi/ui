@@ -53,6 +53,7 @@ import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '@hina-ui/vu
 ## 行为 {#behavior}
 
 - 展开与收起时内容区的高度随之变化，两个方向使用同一组过渡参数。
+- 内容区只在动画期间裁切。展开后，子元素的焦点环与阴影可以超出内容区边缘。
 - 收起时内容从无障碍树中移除，键盘焦点不会进入其中。
 
 ## API {#api}

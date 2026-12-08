@@ -124,4 +124,34 @@ describe('popover · 驻留型小浮层', () => {
     await vi.waitFor(() => expect(panel()).toBeTruthy())
     expect(panel()!.dataset.side).toBe('right')
   })
+
+  it('非模态不插入焦点哨兵,Tab 不会落到哨兵上;模态插入首尾两个', async () => {
+    const guards = () => document.querySelectorAll('[data-reka-focus-guard]')
+    const loose = await harness({ modal: false, onOpenAutoFocus: event => event.preventDefault() })
+    const trigger = loose.container.querySelector('button') as HTMLElement
+    await userEvent.click(trigger)
+    await vi.waitFor(() => expect(panel()).toBeTruthy())
+    expect(guards()).toHaveLength(0)
+    expect(document.activeElement).toBe(trigger)
+    const visited: Element[] = []
+    for (let i = 0; i < 3; i++) {
+      await userEvent.keyboard('{Tab}')
+      if (document.activeElement) visited.push(document.activeElement)
+    }
+    await userEvent.keyboard('{Shift>}{Tab}{/Shift}')
+    if (document.activeElement) visited.push(document.activeElement)
+    expect(visited.some(element => element.hasAttribute('data-reka-focus-guard'))).toBe(false)
+    await loose.unmount()
+    mounted = mounted.filter(w => w !== loose)
+    document.body.innerHTML = ''
+
+    const strict = await harness()
+    await userEvent.click(strict.container.querySelector('button') as HTMLElement)
+    await vi.waitFor(() => expect(panel()).toBeTruthy())
+    expect(guards()).toHaveLength(2)
+    expect(document.body.firstElementChild?.hasAttribute('data-reka-focus-guard')).toBe(true)
+    expect(document.body.lastElementChild?.hasAttribute('data-reka-focus-guard')).toBe(true)
+    await userEvent.keyboard('{Escape}')
+    await vi.waitFor(() => expect(guards()).toHaveLength(0))
+  })
 })

@@ -26,6 +26,8 @@ import { HoverCard } from '@hina-ui/vue'
 
 `side` 指定卡片朝哪个方向浮出，`align` 指定它与触发器的对齐方式，与 [Popover](/components/popover) 相同，默认在正下方。
 
+靠近视口边缘时，卡片会平移或翻转，与边缘保持 `collisionPadding` 像素的距离，默认 8。传入 `{ top: 64 }` 这样的对象可以分别设置每一边。
+
 <Demo name="hover-card/placement" />
 
 ### 延时 {#delay}
@@ -92,19 +94,20 @@ import { HoverCard } from '@hina-ui/vue'
 
 ### Props {#props}
 
-| 属性                     | 类型                                     | 默认值        | 说明                                   |
-| ------------------------ | ---------------------------------------- | ------------- | -------------------------------------- |
-| `anchor`                 | `OverlayAnchor \| null`                  | —             | 定位元素或虚拟锚点，默认插槽为空时使用 |
-| `updatePositionStrategy` | `'optimized' \| 'always'`                | `'optimized'` | 定位更新策略                           |
-| `side`                   | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'`    | 浮出的方向                             |
-| `align`                  | `'start' \| 'center' \| 'end'`           | `'center'`    | 与触发器的对齐方式                     |
-| `sideOffset`             | `number`                                 | `8`           | 与触发器的距离，像素                   |
-| `openDelay`              | `number`                                 | `300`         | 停留多久后浮出，毫秒                   |
-| `closeDelay`             | `number`                                 | `150`         | 移开多久后收回，毫秒                   |
-| `padded`                 | `boolean`                                | `true`        | 卡片是否带内边距                       |
-| `open`                   | `boolean`                                | —             | 是否打开，支持双向绑定                 |
-| `class`                  | `string`                                 | —             | 追加至卡片的类名                       |
-| `positionerClass`        | `string`                                 | —             | 追加至外层定位节点的类名               |
+| 属性                     | 类型                                                                        | 默认值        | 说明                                   |
+| ------------------------ | --------------------------------------------------------------------------- | ------------- | -------------------------------------- |
+| `anchor`                 | `OverlayAnchor \| null`                                                     | —             | 定位元素或虚拟锚点，默认插槽为空时使用 |
+| `updatePositionStrategy` | `'optimized' \| 'always'`                                                   | `'optimized'` | 定位更新策略                           |
+| `side`                   | `'top' \| 'right' \| 'bottom' \| 'left'`                                    | `'bottom'`    | 浮出的方向                             |
+| `align`                  | `'start' \| 'center' \| 'end'`                                              | `'center'`    | 与触发器的对齐方式                     |
+| `sideOffset`             | `number`                                                                    | `8`           | 与触发器的距离，像素                   |
+| `collisionPadding`       | `number \| Partial<Record<'top' \| 'right' \| 'bottom' \| 'left', number>>` | `8`           | 与视口边缘的最小距离，像素             |
+| `openDelay`              | `number`                                                                    | `300`         | 停留多久后浮出，毫秒                   |
+| `closeDelay`             | `number`                                                                    | `150`         | 移开多久后收回，毫秒                   |
+| `padded`                 | `boolean`                                                                   | `true`        | 卡片是否带内边距                       |
+| `open`                   | `boolean`                                                                   | —             | 是否打开，支持双向绑定                 |
+| `class`                  | `string`                                                                    | —             | 追加至卡片的类名                       |
+| `positionerClass`        | `string`                                                                    | —             | 追加至外层定位节点的类名               |
 
 ### 插槽 {#slots}
 

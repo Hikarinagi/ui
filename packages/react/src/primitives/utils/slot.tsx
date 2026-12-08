@@ -5,12 +5,12 @@ import {
   Fragment,
   cloneElement,
   isValidElement,
-  use,
   type HTMLAttributes,
   type ReactElement,
   type ReactNode,
   type Ref,
 } from 'react'
+import { resolveChild } from '../../lib/children'
 import { useComposedRefs } from './compose-refs'
 
 type AnyProps = Record<string, unknown>
@@ -18,18 +18,6 @@ type AnyProps = Record<string, unknown>
 export interface SlotProps extends HTMLAttributes<HTMLElement> {
   children?: ReactNode
   ref?: Ref<HTMLElement>
-}
-
-const LAZY = Symbol.for('react.lazy')
-
-function lazyPayload(node: unknown): PromiseLike<ReactNode> | undefined {
-  if (node == null || typeof node !== 'object') return undefined
-  const lazy = node as { $$typeof?: symbol; _payload?: unknown }
-  if (lazy.$$typeof !== LAZY) return undefined
-  const payload = lazy._payload
-  return payload != null && typeof payload === 'object' && 'then' in payload
-    ? (payload as PromiseLike<ReactNode>)
-    : undefined
 }
 
 function elementRef(element: ReactElement): Ref<unknown> | undefined {
@@ -60,8 +48,7 @@ function mergeProps(slot: AnyProps, child: AnyProps) {
 }
 
 export function Slot({ children, ref, ...slotProps }: SlotProps) {
-  const payload = lazyPayload(children)
-  const resolved = payload ? use(payload) : children
+  const resolved = resolveChild(children)
   const element =
     Children.count(resolved) === 1 && isValidElement(resolved)
       ? (resolved as ReactElement<AnyProps>)

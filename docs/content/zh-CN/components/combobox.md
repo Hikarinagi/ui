@@ -48,6 +48,22 @@ import { Combobox } from '@hina-ui/vue'
 
 <Demo name="combobox/clearable" />
 
+### 无匹配 {#empty}
+
+::: vue
+
+`#empty` 插槽替换输入文字没有匹配项时显示的提示。
+
+:::
+
+::: react
+
+`empty` 替换输入文字没有匹配项时显示的提示。
+
+:::
+
+<Demo name="combobox/empty" />
+
 ### 尺寸 {#sizes}
 
 三档尺寸与输入框相同。
@@ -128,9 +144,10 @@ import { Combobox } from '@hina-ui/vue'
 
 ### 插槽 {#slots}
 
-| 插槽     | 参数            | 说明               |
-| -------- | --------------- | ------------------ |
-| `option` | `{ option: T }` | 列表中每一项的内容 |
+| 插槽     | 参数            | 说明                   |
+| -------- | --------------- | ---------------------- |
+| `option` | `{ option: T }` | 列表中每一项的内容     |
+| `empty`  | —               | 没有匹配项时显示的提示 |
 
 ### 事件 {#events}
 

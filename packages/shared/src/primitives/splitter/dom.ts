@@ -1,4 +1,20 @@
+import type { Direction } from './types'
+
 const isBrowser = typeof document !== 'undefined'
+
+export function getPanelSpaceInPixels(
+  groupElement: HTMLElement,
+  direction: Direction,
+  groupSize = direction === 'horizontal' ? groupElement.offsetWidth : groupElement.offsetHeight,
+): number {
+  let size = groupSize
+  for (const child of groupElement.children) {
+    if (!(child instanceof HTMLElement) || !child.hasAttribute('data-panel-resize-handle-id'))
+      continue
+    size -= direction === 'horizontal' ? child.offsetWidth : child.offsetHeight
+  }
+  return Math.max(0, size)
+}
 
 export function getPanelGroupElement(
   id: string,
